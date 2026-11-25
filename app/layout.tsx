@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, IBM_Plex_Sans_KR, Rubik } from "next/font/google";
+import { BackToTop } from "@/components/ui/BackToTop";
+import { ToastProvider } from "@/components/ui/Toast";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const rubik = Rubik({
   subsets: ["latin"],
+  weight: ["500", "700", "800", "900"],
+  variable: "--font-rubik",
+  display: "swap",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// next/font only offers the Latin cut of IBM Plex Sans KR. Hangul comes from the Google Fonts
+// stylesheet below, which the browser fetches in small slices only when a page shows Korean text.
+const plex = IBM_Plex_Sans_KR({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex",
+  display: "swap",
+});
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-caveat",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -18,17 +31,38 @@ export const metadata: Metadata = {
     "Unofficial fan site for ILLIT and GLLIT. Not affiliated with BELIFT LAB.",
 };
 
+// Runs before first paint so the saved (or system) theme shows without a flash.
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}`;
+
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html
+      lang="en"
+      className={`${rubik.variable} ${plex.variable} ${caveat.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin=""
+        />
+        {/* The root layout wraps every page, so this loads site-wide (the rule targets pages/). */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+        />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>
+        <ToastProvider>
+          {children}
+          <BackToTop />
+        </ToastProvider>
       </body>
     </html>
   );

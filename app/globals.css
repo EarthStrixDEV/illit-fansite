@@ -1,26 +1,41 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/components.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-pop: var(--pop);
+  --color-pop-ink: var(--pop-ink);
+  --color-blue: var(--blue);
+  --color-blue-ink: var(--blue-ink);
+  --color-mint: var(--mint);
+  --color-butter: var(--butter);
+  --color-blush: var(--blush);
+  --color-sky: var(--sky);
+  --color-line: var(--line);
+  --shadow-sticker: var(--sticker);
+  --font-display: var(--display);
+  --font-body: var(--body);
+  --font-signature: var(--signature);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  background-color: var(--ground);
+  /* Blue dot grid, 22px. */
+  background-image: radial-gradient(
+    rgba(77, 124, 255, 0.16) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--body);
+  transition:
+    background-color 400ms ease,
+    color 400ms ease;
 }

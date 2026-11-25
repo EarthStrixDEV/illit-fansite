@@ -3,6 +3,7 @@
 //
 // Everything is seeded as draft. Facts carry no source_url yet; fill sources in the CMS before publishing.
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import { DEFAULT_FOOTER_TEXT, DEFAULT_NAV } from "../lib/site";
 import {
   albums,
   memberFacts,
@@ -120,19 +121,8 @@ const SETTINGS: Record<string, unknown> = {
       url: "https://beliftlab.com/artist/profile/Illit",
     },
   ],
-  nav: [
-    { label: "Home", href: "/" },
-    { label: "Members", href: "/members" },
-    { label: "Music", href: "/music" },
-    { label: "Photo", href: "/photo" },
-    { label: "Blog", href: "/blog" },
-    { label: "Game", href: "/game" },
-    { label: "Schedule", href: "/schedule" },
-    { label: "Mini City", href: "/city" },
-    { label: "About", href: "/about" },
-    { label: "Fan", href: "/fan" },
-  ],
-  footer: { text: "Unofficial fan site. Not affiliated with BELIFT LAB." },
+  nav: DEFAULT_NAV,
+  footer: { text: DEFAULT_FOOTER_TEXT },
   ai_prompt: AI_PROMPT,
   fandom: {
     name: "GLLIT",

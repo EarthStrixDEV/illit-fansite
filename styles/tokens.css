@@ -1,0 +1,139 @@
+/* IllitKit tokens. Light on :root, dark on .dark (set on <html> by the theme script). */
+:root {
+  --ground: #f6f8ff;
+  --surface: #ffffff;
+  --ink: #1e1b3a;
+  --muted: #5e5a78;
+  --pop: #ff4f9a;
+  --pop-ink: #c0156a;
+  --blue: #4d7cff;
+  --blue-ink: #2f5be0;
+  --mint: #8be8d4;
+  --butter: #ffe66d;
+  --blush: #ffe3ee;
+  --sky: #dce6ff;
+  --line: rgba(30, 27, 58, 0.1);
+  --sticker: 0 0 0 4px #fff, 0 10px 24px rgba(30, 27, 58, 0.14);
+
+  /* Text on bright fills (pop, butter, mint) stays dark in both themes. */
+  --on-bright: #1e1b3a;
+  /* Primary button flips in dark mode. */
+  --primary: #1e1b3a;
+  --on-primary: #ffffff;
+
+  --shimmer-a: #eef1fb;
+  --shimmer-b: #ffe3ee;
+  --shimmer-c: #dce6ff;
+
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --display: var(--font-rubik), system-ui, sans-serif;
+  --body: var(--font-plex), "IBM Plex Sans KR", system-ui, sans-serif;
+  --signature: var(--font-caveat), cursive;
+}
+
+.dark {
+  color-scheme: dark;
+  --ground: #14122b;
+  --surface: #221f42;
+  --ink: #f4f2ff;
+  --muted: #b6b1d6;
+  --pop-ink: #ff8cc0;
+  --blue-ink: #9db6ff;
+  --line: rgba(255, 255, 255, 0.12);
+  --sticker: 0 0 0 4px #2f2b56, 0 10px 24px rgba(0, 0, 0, 0.35);
+
+  --primary: #ffffff;
+  --on-primary: #1e1b3a;
+
+  --shimmer-a: #2a2750;
+  --shimmer-b: #3a2a55;
+  --shimmer-c: #2f3566;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+@keyframes dropin {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheetin {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes popin {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+@keyframes autotilt {
+  0%,
+  100% {
+    transform: rotateY(-6deg) rotateX(3deg);
+  }
+  50% {
+    transform: rotateY(6deg) rotateX(-3deg);
+  }
+}
+
+/* Reduced motion turns off tilt, spin, carousel motion, shake and confetti. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

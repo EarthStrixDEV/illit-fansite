@@ -1,0 +1,417 @@
+/*
+ * IllitKit component styles. Hover/pressed/focus rules also match .is-hover / .is-pressed / .is-focus
+ * so /kit can show every state without a pointer. Motion lives inside no-preference queries.
+ */
+@layer components {
+  /* ---------- Button ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: 0;
+    font: 700 16px/1 var(--display);
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 150ms var(--spring),
+      box-shadow 150ms ease;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 4px 4px 0 var(--pop);
+  }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+  }
+  .btn:disabled:not([aria-busy="true"]) {
+    opacity: 0.4;
+    box-shadow: none;
+  }
+  .btn[aria-busy="true"] {
+    cursor: progress;
+  }
+  .btn-spinner {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid color-mix(in srgb, var(--on-primary) 30%, transparent);
+    border-top-color: var(--pop);
+    animation: spin 900ms linear infinite;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:not(:disabled):is(:hover, .is-hover) {
+      transform: translateY(-2px) rotate(-1deg);
+    }
+    .btn-primary:not(:disabled):is(:hover, .is-hover) {
+      box-shadow: 6px 6px 0 var(--pop);
+    }
+    .btn:not(:disabled):is(:active, .is-pressed) {
+      transform: scale(0.96);
+    }
+    .btn-primary:not(:disabled):is(:active, .is-pressed) {
+      box-shadow: 1px 1px 0 var(--pop);
+    }
+  }
+
+  /* ---------- Icon button ---------- */
+  .ibtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform 150ms var(--spring);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ibtn:is(:hover, .is-hover) {
+      transform: scale(1.1);
+    }
+    .ibtn:is(:active, .is-pressed) {
+      transform: scale(0.96);
+    }
+  }
+
+  /* ---------- Focus ring: 3px blue, 44px-friendly offset ---------- */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+  .is-focus {
+    outline: 3px solid var(--blue-ink);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Chip ---------- */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--on-bright);
+  }
+  .chip-blush {
+    background: var(--blush);
+  }
+  .chip-sky {
+    background: var(--sky);
+  }
+  .chip-pop {
+    background: var(--pop);
+  }
+  .chip-butter {
+    background: var(--butter);
+  }
+  .chip-mint {
+    background: var(--mint);
+  }
+  .chip-white {
+    background: #fff;
+  }
+  .chip-soldout {
+    background: #6e6a86;
+    color: #fff;
+  }
+  .chip-past {
+    background: var(--line);
+    color: var(--muted);
+  }
+  .chip-ink {
+    background: #1e1b3a;
+    color: #fff;
+  }
+
+  /* ---------- Tab ---------- */
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 14px/1 var(--display);
+    cursor: pointer;
+  }
+  .tab[aria-pressed="true"] {
+    background: var(--pop);
+    border-color: var(--pop);
+    color: var(--on-bright);
+  }
+
+  /* ---------- Nav link: the active one is a tilted butter sticker ---------- */
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: transform 150ms var(--spring);
+  }
+  .nav-link:hover {
+    color: var(--ink);
+  }
+  .nav-link[aria-current="page"] {
+    background: var(--butter);
+    color: var(--on-bright);
+    transform: rotate(-2deg);
+  }
+
+  /* ---------- Sticker card ---------- */
+  .sticker-card {
+    background: var(--surface);
+    border-radius: 22px;
+    box-shadow: var(--sticker);
+  }
+
+  /* ---------- Game answer ---------- */
+  .answer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 58px;
+    padding: 0 20px;
+    border-radius: 999px;
+    border: 3px solid #1e1b3a;
+    background: #fff;
+    color: #1e1b3a;
+    font: 800 17px/1 var(--display);
+    box-shadow: 4px 4px 0 #1e1b3a;
+    cursor: pointer;
+    transition:
+      transform 150ms var(--spring),
+      box-shadow 150ms ease;
+  }
+  .answer[data-state="correct"] {
+    background: var(--mint);
+    color: #0e3d33;
+    border-color: #0e3d33;
+    box-shadow: 4px 4px 0 #0e3d33;
+  }
+  .answer[data-state="wrong"] {
+    background: #ffd0e3;
+    color: #7a0e40;
+    border-color: #7a0e40;
+    box-shadow: 4px 4px 0 #7a0e40;
+    animation: shake 400ms ease;
+  }
+  .answer:disabled {
+    cursor: default;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .answer:not(:disabled):is(:hover, .is-hover) {
+      transform: translateY(-2px);
+    }
+    .answer:not(:disabled):is(:active, .is-pressed) {
+      transform: scale(0.97);
+      box-shadow: 1px 1px 0 #1e1b3a;
+    }
+  }
+
+  /* ---------- Skeleton ---------- */
+  .skeleton {
+    border-radius: 22px;
+    background: linear-gradient(
+      90deg,
+      var(--shimmer-a) 0%,
+      var(--shimmer-b) 40%,
+      var(--shimmer-c) 60%,
+      var(--shimmer-a) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+
+  /* ---------- Photocard ---------- */
+  .photocard {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    border-radius: 22px;
+    cursor: pointer;
+    perspective: 1000px;
+  }
+  .photocard-stage {
+    display: block;
+    transform-style: preserve-3d;
+  }
+  @media (hover: none) and (prefers-reduced-motion: no-preference) {
+    .photocard-stage {
+      animation: autotilt 7s ease-in-out infinite;
+    }
+  }
+  .photocard-face {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 5px solid #fff;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* ---------- Carousel ---------- */
+  .dot-hit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .dot {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--line);
+    box-sizing: border-box;
+    transition:
+      width 300ms var(--spring),
+      background 300ms;
+  }
+  .dot[data-active="true"] {
+    width: 32px;
+    background: var(--pop);
+  }
+
+  /* ---------- Dialog: centered modal on desktop, bottom sheet on phones ---------- */
+  .dialog {
+    margin: auto;
+    padding: 0;
+    width: min(720px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    border: 0;
+    border-radius: 28px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--sticker);
+    overflow: auto;
+  }
+  .dialog::backdrop {
+    background: rgba(30, 27, 58, 0.6);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dialog[open] {
+      animation: popin 220ms var(--spring);
+    }
+  }
+  @media (max-width: 640px) {
+    .dialog {
+      margin: auto 0 0;
+      width: 100%;
+      max-width: 100%;
+      max-height: 90dvh;
+      border-radius: 28px 28px 0 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .dialog[open] {
+        animation: sheetin 280ms ease-out;
+      }
+    }
+  }
+
+  /* ---------- Full-screen mobile menu ---------- */
+  .menu-sheet {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    background-color: var(--ground);
+    color: var(--ink);
+  }
+  .menu-sheet::backdrop {
+    background: transparent;
+  }
+  .dot-grid {
+    background-image: radial-gradient(
+      rgba(77, 124, 255, 0.16) 1.2px,
+      transparent 1.2px
+    );
+    background-size: 22px 22px;
+  }
+  .menu-link {
+    animation: dropin 420ms var(--spring) both;
+  }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: #1e1b3a;
+    color: #fff;
+    box-shadow: 4px 4px 0 var(--pop);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .dark .toast {
+    background: #fff;
+    color: #1e1b3a;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .toast {
+      animation: popin 220ms var(--spring);
+    }
+  }
+
+  /* ---------- Tooltip ---------- */
+  .tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    translate: -50% 0;
+    z-index: 30;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--butter);
+    color: var(--on-bright);
+    font: 800 14px/1 var(--display);
+    white-space: nowrap;
+    box-shadow:
+      0 0 0 3px #1e1b3a,
+      3px 3px 0 #1e1b3a;
+    pointer-events: none;
+  }
+}
