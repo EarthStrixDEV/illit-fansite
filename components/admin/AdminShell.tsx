@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { AdminBreadcrumb } from "./AdminBreadcrumb";
+import { AdminSignOut } from "./AdminSignOut";
 import { AdminNav } from "./AdminNav";
 import { AdminThemeToggle } from "./AdminThemeToggle";
 import { adminFontVars } from "./fonts";
@@ -66,6 +67,7 @@ export function AdminShell({
             </svg>
             View live site
           </Link>
+          <AdminSignOut />
         </div>
       </aside>
       <div className="adm-body">

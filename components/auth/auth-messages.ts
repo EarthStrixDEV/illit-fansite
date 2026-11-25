@@ -30,7 +30,8 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  */
 export function authErrorMessage(error: unknown): string {
   const raw = isRecord(error) && isRecord(error.error) ? error.error : error;
-  const code = isRecord(raw) && typeof raw.code === "string" ? raw.code : undefined;
+  const code =
+    isRecord(raw) && typeof raw.code === "string" ? raw.code : undefined;
   const status =
     isRecord(raw) && typeof raw.status === "number" ? raw.status : undefined;
 

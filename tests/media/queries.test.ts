@@ -130,42 +130,36 @@ describe("getMediaUsage", () => {
       label: "Yunah (avatar)",
       href: "/admin/members",
       use: (id) =>
-        db()
-          .insert(schema.members)
-          .values({
-            slug: "yunah",
-            stageName: "Yunah",
-            colorHex: "#fff",
-            avatarId: id,
-          }),
+        db().insert(schema.members).values({
+          slug: "yunah",
+          stageName: "Yunah",
+          colorHex: "#fff",
+          avatarId: id,
+        }),
     },
     {
       entity: "member",
       label: "Yunah (cover)",
       href: "/admin/members",
       use: (id) =>
-        db()
-          .insert(schema.members)
-          .values({
-            slug: "yunah",
-            stageName: "Yunah",
-            colorHex: "#fff",
-            coverId: id,
-          }),
+        db().insert(schema.members).values({
+          slug: "yunah",
+          stageName: "Yunah",
+          colorHex: "#fff",
+          coverId: id,
+        }),
     },
     {
       entity: "album",
       label: "Bomb (cover)",
       href: "/admin/releases",
       use: (id) =>
-        db()
-          .insert(schema.albums)
-          .values({
-            slug: "bomb",
-            title: "Bomb",
-            albumType: "ep",
-            coverId: id,
-          }),
+        db().insert(schema.albums).values({
+          slug: "bomb",
+          title: "Bomb",
+          albumType: "ep",
+          coverId: id,
+        }),
     },
     {
       entity: "photo",

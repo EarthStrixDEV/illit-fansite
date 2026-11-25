@@ -190,7 +190,9 @@ export function AuthForm({
           id="password"
           label="Password"
           type="password"
-          autoComplete={mode === "sign-in" ? "current-password" : "new-password"}
+          autoComplete={
+            mode === "sign-in" ? "current-password" : "new-password"
+          }
           required
           minLength={mode === "sign-up" ? 8 : undefined}
           maxLength={128}

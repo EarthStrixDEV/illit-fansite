@@ -1,40 +1,22 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState, type ComponentProps } from "react";
+import type { ComponentProps } from "react";
 import { Button } from "@/components/ui/Button";
-import { authClient } from "@/lib/auth-client";
+import { useSignOut } from "./useSignOut";
 
-/** Signs out through Neon Auth, then returns to the home page with fresh server data. */
+/** IllitKit sign-out button for public pages. The admin sidebar has its own (components/admin/AdminSignOut). */
 export function SignOutButton({
   variant = "secondary",
   className,
 }: Pick<ComponentProps<typeof Button>, "variant" | "className">) {
-  const router = useRouter();
-  const [pending, setPending] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  async function onClick() {
-    if (pending) return;
-    setFailed(false);
-    setPending(true);
-    try {
-      const { error } = await authClient.signOut();
-      if (error) throw error;
-      router.push("/");
-      router.refresh();
-    } catch {
-      setFailed(true);
-      setPending(false);
-    }
-  }
+  const { signOut, pending, failed } = useSignOut();
 
   return (
     <>
       <Button
         variant={variant}
         className={className}
-        onClick={onClick}
+        onClick={signOut}
         loading={pending}
       >
         {failed ? "Try signing out again" : "Sign out"}
