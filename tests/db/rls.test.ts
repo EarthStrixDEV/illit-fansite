@@ -19,13 +19,16 @@ beforeAll(async () => {
       ('u-promote','Promote','fan',    false),
       ('u-demote', 'Demote', 'editor', false);
 
-    insert into media (id, path, url, mime_type, credit) values
-      ('00000000-0000-0000-0000-00000000000a', 'a.jpg', 'https://blob/a.jpg', 'image/jpeg', 'Credit A'),
-      ('00000000-0000-0000-0000-00000000000b', 'b.jpg', 'https://blob/b.jpg', 'image/jpeg', 'Credit B');
+    -- a: licensed and used by a published member. b: licensed, unused.
+    -- c: used by a published member but its license is unknown, so it stays hidden.
+    insert into media (id, path, url, mime_type, credit, license) values
+      ('00000000-0000-0000-0000-00000000000a', 'a.jpg', 'https://blob/a.jpg', 'image/jpeg', 'Credit A', 'own'),
+      ('00000000-0000-0000-0000-00000000000b', 'b.jpg', 'https://blob/b.jpg', 'image/jpeg', 'Credit B', 'own'),
+      ('00000000-0000-0000-0000-00000000000c', 'c.jpg', 'https://blob/c.jpg', 'image/jpeg', 'Credit C', 'todo');
 
-    insert into members (id, slug, stage_name, color_hex, status, avatar_id) values
-      ('10000000-0000-0000-0000-000000000001', 'pub-member',   'Pub',   '#FFFFFF', 'published', '00000000-0000-0000-0000-00000000000a'),
-      ('10000000-0000-0000-0000-000000000002', 'draft-member', 'Draft', '#000000', 'draft',     null);
+    insert into members (id, slug, stage_name, color_hex, status, avatar_id, cover_id) values
+      ('10000000-0000-0000-0000-000000000001', 'pub-member',   'Pub',   '#FFFFFF', 'published', '00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000c'),
+      ('10000000-0000-0000-0000-000000000002', 'draft-member', 'Draft', '#000000', 'draft',     null, null);
     insert into member_facts (member_id, label, value) values
       ('10000000-0000-0000-0000-000000000001', 'Fact', 'public fact'),
       ('10000000-0000-0000-0000-000000000002', 'Fact', 'draft fact');
@@ -101,7 +104,7 @@ describe("guest", () => {
     });
   });
 
-  it("sees only media used by published content", async () => {
+  it("sees only licensed media used by published content", async () => {
     await as(db, null, async (tx) => {
       expect(
         (await tx.query<{ path: string }>("select path from media")).rows,
@@ -274,7 +277,7 @@ describe("editor", () => {
           (await tx.query<{ slug: string }>("select slug from members")).rows,
         ),
       ).toEqual(["draft-member", "pub-member"]);
-      expect((await tx.query("select 1 from media")).rows).toHaveLength(2);
+      expect((await tx.query("select 1 from media")).rows).toHaveLength(3);
       expect(
         (await tx.query("select 1 from profiles")).rows.length,
       ).toBeGreaterThanOrEqual(7);

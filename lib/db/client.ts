@@ -1,6 +1,7 @@
 import { neonConfig, Pool } from "@neondatabase/serverless";
 import { drizzle, type NeonDatabase } from "drizzle-orm/neon-serverless";
 import ws from "ws";
+import { requireEnv as need } from "../env";
 import * as schema from "./schema";
 
 export type Db = NeonDatabase<typeof schema>;
@@ -9,12 +10,6 @@ neonConfig.webSocketConstructor = ws;
 
 let appPool: Pool | undefined;
 let ownerPool: Pool | undefined;
-
-function need(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`${name} is not set`);
-  return value;
-}
 
 /**
  * Runs `fn` in one transaction on the `site_app` role with `app.user_id` set,

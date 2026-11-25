@@ -45,7 +45,11 @@ create table media (
   mime_type text not null,
   width int, height int,
   alt text,
-  credit text not null,
+  credit text not null check (char_length(btrim(credit)) > 0),
+  kind text not null default 'photos' check (kind in ('photos', 'covers', 'graphics')),
+  -- 'todo' means the license is unknown: the file stays hidden on the live site until it is set.
+  license text not null default 'todo' check (license in ('own', 'licensed', 'press', 'todo')),
+  source_url text,
   uploaded_by text references profiles,
   created_at timestamptz not null default now()
 );
@@ -360,7 +364,7 @@ create policy read_published on post_tags for select
 
 create policy read_all on tags for select using (true);
 create policy read_active on game_items for select using (is_active);
-create policy read_public on media for select using (app.media_is_public(id));
+create policy read_public on media for select using (license <> 'todo' and app.media_is_public(id));
 
 -- Game scores: everyone reads, editors delete. Inserts go through /api/game/score (owner client).
 grant select, delete on game_scores to site_app;

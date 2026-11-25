@@ -1,19 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+// One tick per second. The snapshot is rounded to the second so it is stable between reads.
+function subscribeToClock(onTick: () => void) {
+  const timer = setInterval(onTick, 1000);
+  return () => clearInterval(timer);
+}
+const currentSecond = () => Math.floor(Date.now() / 1000) * 1000;
 
 const UNITS = ["Days", "Hours", "Min", "Sec"] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Four boxes counting down to `target`. Shows dashes until mounted so server and client markup match. */
 export function Countdown({ target }: { target: string | Date }) {
-  const [now, setNow] = useState<number | null>(null);
-
-  useEffect(() => {
-    setNow(Date.now());
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, []);
+  const now = useSyncExternalStore(subscribeToClock, currentSecond, () => null);
 
   const left =
     now === null

@@ -49,6 +49,9 @@ export const media = pgTable("media", {
   height: integer("height"),
   alt: text("alt"),
   credit: text("credit").notNull(),
+  kind: text("kind").notNull().default("photos"),
+  license: text("license").notNull().default("todo"),
+  sourceUrl: text("source_url"),
   uploadedBy: text("uploaded_by").references(() => profiles.id),
   createdAt: createdAt(),
 });
