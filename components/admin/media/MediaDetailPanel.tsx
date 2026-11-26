@@ -22,6 +22,7 @@ import {
   patchMedia,
   replaceMediaFile,
 } from "./api";
+import { PhotoSection } from "./PhotoSection";
 
 type Props = {
   item: MediaItem;
@@ -53,6 +54,8 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
   const [busy, setBusy] = useState<"save" | "delete" | "replace" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [confirming, setConfirming] = useState(false);
+  // Bumped when the file joins or leaves Photo, so "Used in" is read again.
+  const [usageVersion, setUsageVersion] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -62,7 +65,7 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [item.id]);
+  }, [item.id, usageVersion]);
 
   const saved = toDraft(item);
   const changed = (Object.keys(draft) as (keyof Draft)[]).filter(
@@ -286,6 +289,14 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
           <span className="adm-hint">Not used on any page yet.</span>
         )}
       </div>
+
+      <PhotoSection
+        item={item}
+        onChanged={(message) => {
+          setUsageVersion((v) => v + 1);
+          onSaved(item, message);
+        }}
+      />
 
       <div role="alert" className="adm-hint" style={{ color: "var(--bad)" }}>
         {error}

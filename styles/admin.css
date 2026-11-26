@@ -1030,3 +1030,69 @@ button.adm-nav-link:disabled {
 .adm-s-editor .adm-check {
   min-height: 44px;
 }
+
+/* ---------- Photo section of the media detail panel (Phase 7) ---------- */
+.adm-p-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+.adm-p-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.adm-p-members {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.adm-p-members legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+.adm-p-member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.adm-p-member {
+  min-height: 44px;
+}
+.adm-p-dot {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.adm-p-blockers {
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.adm-p-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+/* Server messages and long titles wrap instead of widening the panel. */
+.adm-p-section .adm-hint,
+.adm-p-error {
+  overflow-wrap: anywhere;
+}
+.adm-p-error {
+  color: var(--bad);
+}
+.adm-p-error:empty {
+  display: none;
+}
