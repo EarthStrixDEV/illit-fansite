@@ -1,0 +1,40 @@
+import { revalidateTag } from "next/cache";
+
+/** Cache tags for public pages (spec section 3). A CMS save revalidates the tags of what it changed. */
+export const TAG = {
+  home: "home",
+  members: "members",
+  member: (slug: string) => `member:${slug}`,
+  music: "music",
+  posts: "posts",
+  post: (slug: string) => `post:${slug}`,
+  events: "events",
+  photos: "photos",
+  city: "city",
+  pages: "pages",
+  settings: "settings",
+  game: "game",
+} as const;
+
+/** Everything that shows a member: the list, the home page strip and the member's own page. */
+export const memberTags = (...slugs: string[]) => [
+  TAG.members,
+  TAG.home,
+  ...slugs.map(TAG.member),
+];
+
+/** A tag is a known name, or a `member:slug` / `post:slug` page tag. */
+export function isKnownTag(tag: string): boolean {
+  const fixed = Object.entries(TAG)
+    .filter(([, v]) => typeof v === "string")
+    .map(([, v]) => v as string);
+  return fixed.includes(tag) || /^(member|post):[a-z0-9][a-z0-9-]*$/.test(tag);
+}
+
+/**
+ * Expires the tags now, so the next request renders fresh data (publishing shows up within one request).
+ * Call it after the database write has committed.
+ */
+export function revalidate(tags: string[]): void {
+  for (const tag of new Set(tags)) revalidateTag(tag, { expire: 0 });
+}

@@ -284,6 +284,30 @@ do $$ declare t text; begin
   end loop;
 end $$;
 
+-- Every fact on a published member needs a source URL. Enforced here so no code path can skip it:
+-- publishing a member checks all its facts, and a fact saved on a published member needs its own.
+create or replace function app.require_fact_sources() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if tg_table_name = 'members' then
+    if exists (
+      select 1 from member_facts f
+      where f.member_id = new.id and btrim(coalesce(f.source_url, '')) = ''
+    ) then
+      raise exception 'Every fact needs a source URL before the member is published' using errcode = '23514';
+    end if;
+  elsif exists (select 1 from members m where m.id = new.member_id and m.status = 'published')
+        and btrim(coalesce(new.source_url, '')) = '' then
+    raise exception 'A fact on a published member needs a source URL' using errcode = '23514';
+  end if;
+  return new;
+end $$;
+
+create trigger require_fact_sources before insert or update on members
+  for each row when (new.status = 'published') execute function app.require_fact_sources();
+create trigger require_fact_sources before insert or update on member_facts
+  for each row execute function app.require_fact_sources();
+
 -- ---------------------------------------------------------------- admin-only user management
 -- Column grants cannot tell an admin from a fan (both connect as site_app),
 -- so role and ban changes go through functions that check app.is_admin().

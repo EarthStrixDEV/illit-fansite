@@ -29,9 +29,10 @@ beforeAll(async () => {
     insert into members (id, slug, stage_name, color_hex, status, avatar_id, cover_id) values
       ('10000000-0000-0000-0000-000000000001', 'pub-member',   'Pub',   '#FFFFFF', 'published', '00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-00000000000c'),
       ('10000000-0000-0000-0000-000000000002', 'draft-member', 'Draft', '#000000', 'draft',     null, null);
-    insert into member_facts (member_id, label, value) values
-      ('10000000-0000-0000-0000-000000000001', 'Fact', 'public fact'),
-      ('10000000-0000-0000-0000-000000000002', 'Fact', 'draft fact');
+    -- A published member's facts must have a source; the draft member's may not.
+    insert into member_facts (member_id, label, value, source_url) values
+      ('10000000-0000-0000-0000-000000000001', 'Fact', 'public fact', 'https://example.com/source'),
+      ('10000000-0000-0000-0000-000000000002', 'Fact', 'draft fact', null);
 
     insert into albums (id, slug, title, album_type, status) values
       ('20000000-0000-0000-0000-000000000001', 'pub-album',   'Pub Album',   'ep', 'published'),
