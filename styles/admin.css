@@ -876,3 +876,107 @@ button.adm-nav-link:disabled {
     padding: 14px;
   }
 }
+
+/* ===================== Releases admin (phase 5) · .adm-r-* ===================== */
+.adm-r-filter {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.adm-r-sub-sm {
+  display: none;
+}
+.adm-r-track {
+  background: var(--surface);
+}
+.adm-r-track-drag {
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.adm-r-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.adm-r-track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+}
+.adm-r-lead {
+  align-self: start;
+  min-height: 44px;
+  padding-top: 20px;
+}
+.adm-r-members {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.adm-r-members legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+.adm-r-member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.adm-r-member {
+  min-height: 44px;
+}
+.adm-r-dot {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.adm-r-theme {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.adm-r-theme legend {
+  padding: 0;
+  margin-bottom: 4px;
+}
+.adm-r-theme-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.adm-r-theme-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.adm-r-theme-preview[data-empty="true"] {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--soft) 0 10px,
+    var(--surface) 10px 20px
+  );
+}
+@media (max-width: 640px) {
+  .adm-r-sub-sm {
+    display: block;
+  }
+}
+/* Embed notes and errors quote pasted URLs: let them wrap instead of widening the page. */
+.adm-r-editor .adm-hint,
+.adm-r-editor .adm-m-error {
+  overflow-wrap: anywhere;
+}
