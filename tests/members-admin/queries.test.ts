@@ -42,7 +42,11 @@ function input(over: Partial<CreateMember> & { slug: string }): CreateMember {
     ...over,
   });
 }
-const fact = (label: string, value: string, sourceUrl: string | null = null) => ({
+const fact = (
+  label: string,
+  value: string,
+  sourceUrl: string | null = null,
+) => ({
   label,
   value,
   sourceUrl,
@@ -83,10 +87,18 @@ describe("createMember and listMembers", () => {
     expect(created.avatarUrl).toBe("https://blob.test/media/a.webp");
     expect(created.coverUrl).toBeNull();
     expect(created.status).toBe("draft");
-    expect(created.facts.map((f) => f.label)).toEqual(["Height", "MBTI", "Hobby"]);
+    expect(created.facts.map((f) => f.label)).toEqual([
+      "Height",
+      "MBTI",
+      "Hobby",
+    ]);
 
     const [listed] = await run((db) => listMembers(db));
-    expect(listed.facts.map((f) => f.value)).toEqual(["165 cm", "INFP", "Piano"]);
+    expect(listed.facts.map((f) => f.value)).toEqual([
+      "165 cm",
+      "INFP",
+      "Piano",
+    ]);
   });
 
   it("puts new members at the end and lists in that order", async () => {
@@ -127,20 +139,31 @@ describe("updateMember", () => {
         stageName: "Moka!",
         bio: "Hello",
         coverId: COVER,
-        facts: [fact("MBTI", "ENFP"), fact("Height", "161"), fact("Hobby", "Dance")],
+        facts: [
+          fact("MBTI", "ENFP"),
+          fact("Height", "161"),
+          fact("Hobby", "Dance"),
+        ],
       }),
     );
     if (result.status !== "ok") throw new Error("expected ok");
     expect(result.previousSlug).toBe("moka");
     expect(result.member.stageName).toBe("Moka!");
     expect(result.member.coverUrl).toBe("https://blob.test/media/b.webp");
-    expect(result.member.facts.map((f) => f.label)).toEqual(["MBTI", "Height", "Hobby"]);
+    expect(result.member.facts.map((f) => f.label)).toEqual([
+      "MBTI",
+      "Height",
+      "Hobby",
+    ]);
     expect(await sqlRows("select 1 from member_facts")).toHaveLength(3);
   });
 
   it("keeps facts when the patch has none, and clears them when it sends an empty list", async () => {
     const m = await run((db) =>
-      createMember(db, input({ slug: "iroha", facts: [fact("Height", "157")] })),
+      createMember(
+        db,
+        input({ slug: "iroha", facts: [fact("Height", "157")] }),
+      ),
     );
     await run((db) => updateMember(db, m.id, { bio: "Bio" }));
     expect((await run((db) => getMember(db, m.id)))!.facts).toHaveLength(1);
@@ -150,7 +173,10 @@ describe("updateMember", () => {
 
   it("is atomic: a refused publish leaves the member fields and the facts as they were", async () => {
     const m = await run((db) =>
-      createMember(db, input({ slug: "wonhee", facts: [fact("Height", "170", SRC)] })),
+      createMember(
+        db,
+        input({ slug: "wonhee", facts: [fact("Height", "170", SRC)] }),
+      ),
     );
     const failure = await failureOf(
       run((db) =>
@@ -170,14 +196,18 @@ describe("updateMember", () => {
 
   it("blocks publishing while a fact has no source, and allows it once every fact has one", async () => {
     const m = await run((db) =>
-      createMember(db, input({ slug: "yunah", facts: [fact("Height", "165")] })),
+      createMember(
+        db,
+        input({ slug: "yunah", facts: [fact("Height", "165")] }),
+      ),
     );
     const blocked = await failureOf(
       run((db) => updateMember(db, m.id, { status: "published" })),
     );
     expect(blocked).toEqual({
       status: 409,
-      error: "Every fact needs a source URL before this member can be published.",
+      error:
+        "Every fact needs a source URL before this member can be published.",
     });
     expect((await run((db) => getMember(db, m.id)))!.status).toBe("draft");
 
@@ -195,7 +225,11 @@ describe("updateMember", () => {
     const m = await run((db) =>
       createMember(
         db,
-        input({ slug: "minju", status: "published", facts: [fact("Height", "164", SRC)] }),
+        input({
+          slug: "minju",
+          status: "published",
+          facts: [fact("Height", "164", SRC)],
+        }),
       ),
     );
     const failure = await failureOf(
@@ -213,11 +247,18 @@ describe("updateMember", () => {
     const m = await run((db) =>
       createMember(
         db,
-        input({ slug: "iroha", status: "published", facts: [fact("Height", "157", SRC)] }),
+        input({
+          slug: "iroha",
+          status: "published",
+          facts: [fact("Height", "157", SRC)],
+        }),
       ),
     );
     const result = await run((db) =>
-      updateMember(db, m.id, { status: "archived", facts: [fact("Height", "157")] }),
+      updateMember(db, m.id, {
+        status: "archived",
+        facts: [fact("Height", "157")],
+      }),
     );
     expect(result.status === "ok" && result.member.status).toBe("archived");
   });
@@ -263,7 +304,9 @@ describe("reorderMembers", () => {
 
   it("sets the order of the whole list", async () => {
     const [a, b, c] = await three();
-    expect(await run((db) => reorderMembers(db, [c, a, b]))).toEqual({ status: "ok" });
+    expect(await run((db) => reorderMembers(db, [c, a, b]))).toEqual({
+      status: "ok",
+    });
     const list = await run((db) => listMembers(db));
     expect(list.map((m) => m.slug)).toEqual(["c", "a", "b"]);
     expect(list.map((m) => m.sortOrder)).toEqual([0, 1, 2]);
@@ -271,11 +314,17 @@ describe("reorderMembers", () => {
 
   it("refuses a list that misses a member or has an unknown id, and changes nothing", async () => {
     const [a, b, c] = await three();
-    expect(await run((db) => reorderMembers(db, [c, a]))).toEqual({ status: "mismatch" });
+    expect(await run((db) => reorderMembers(db, [c, a]))).toEqual({
+      status: "mismatch",
+    });
     expect(await run((db) => reorderMembers(db, [c, a, MISSING]))).toEqual({
       status: "mismatch",
     });
-    expect((await run((db) => listMembers(db))).map((m) => m.id)).toEqual([a, b, c]);
+    expect((await run((db) => listMembers(db))).map((m) => m.id)).toEqual([
+      a,
+      b,
+      c,
+    ]);
   });
 });
 
@@ -293,20 +342,28 @@ describe("deleteMember", () => {
   });
 
   it("deletes an archived member", async () => {
-    const m = await run((db) => createMember(db, input({ slug: "z", status: "archived" })));
+    const m = await run((db) =>
+      createMember(db, input({ slug: "z", status: "archived" })),
+    );
     expect((await run((db) => deleteMember(db, m.id))).status).toBe("deleted");
   });
 
   it("refuses to delete a published member until it is archived", async () => {
-    const m = await run((db) => createMember(db, input({ slug: "p", status: "published" })));
-    expect(await run((db) => deleteMember(db, m.id))).toEqual({ status: "published" });
+    const m = await run((db) =>
+      createMember(db, input({ slug: "p", status: "published" })),
+    );
+    expect(await run((db) => deleteMember(db, m.id))).toEqual({
+      status: "published",
+    });
     expect(await sqlRows("select 1 from members")).toHaveLength(1);
     await run((db) => updateMember(db, m.id, { status: "archived" }));
     expect((await run((db) => deleteMember(db, m.id))).status).toBe("deleted");
   });
 
   it("says not_found for an unknown id, and explains a member that a post still uses", async () => {
-    expect((await run((db) => deleteMember(db, MISSING))).status).toBe("not_found");
+    expect((await run((db) => deleteMember(db, MISSING))).status).toBe(
+      "not_found",
+    );
     const m = await run((db) => createMember(db, input({ slug: "w" })));
     await pg.exec(
       `insert into posts (slug, title, member_id) values ('post', 'Post', '${m.id}')`,

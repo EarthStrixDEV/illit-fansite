@@ -15,10 +15,7 @@ export function MemberTracks({
   name: string;
 }) {
   return (
-    <section
-      aria-labelledby="tracks-heading"
-      className="flex flex-wrap gap-8"
-    >
+    <section aria-labelledby="tracks-heading" className="flex flex-wrap gap-8">
       <div className="flex flex-[1_1_260px] flex-col gap-2.5">
         <h2
           id="tracks-heading"

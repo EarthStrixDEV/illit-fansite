@@ -105,104 +105,108 @@ const photosFor = (seed: Seed): MemberPhoto[] =>
   }));
 
 /** Wonhee has everything, Moka and Iroha have nothing extra, so the empty states show. */
-export const SAMPLE_MEMBERS: MemberProfile[] = SEEDS.map((seed): MemberProfile => {
-  const full = seed.slug === "wonhee";
-  return {
-    slug: seed.slug,
-    stageName: seed.stageName,
-    nameNative: seed.nameNative,
-    colorHex: seed.colorHex,
-    birthDate: seed.birthDate,
-    nationality: seed.nationality,
-    positions: [],
-    avatar: seed.withAvatar
-      ? sampleImage(seed.colorHex, seed.stageName, 600, 800)
-      : null,
-    fact: seed.fact,
-    realName: null,
-    bio: null,
-    facts: [
-      {
-        id: `${seed.slug}-fact-1`,
-        label: "Background",
-        value: seed.fact,
-        sourceUrl: `https://example.com/sources/${seed.slug}-background`,
-      },
-      ...(full
+export const SAMPLE_MEMBERS: MemberProfile[] = SEEDS.map(
+  (seed): MemberProfile => {
+    const full = seed.slug === "wonhee";
+    return {
+      slug: seed.slug,
+      stageName: seed.stageName,
+      nameNative: seed.nameNative,
+      colorHex: seed.colorHex,
+      birthDate: seed.birthDate,
+      nationality: seed.nationality,
+      positions: [],
+      avatar: seed.withAvatar
+        ? sampleImage(seed.colorHex, seed.stageName, 600, 800)
+        : null,
+      fact: seed.fact,
+      realName: null,
+      bio: null,
+      facts: [
+        {
+          id: `${seed.slug}-fact-1`,
+          label: "Background",
+          value: seed.fact,
+          sourceUrl: `https://example.com/sources/${seed.slug}-background`,
+        },
+        ...(full
+          ? [
+              {
+                id: `${seed.slug}-fact-2`,
+                label: "Sample",
+                value: "A placeholder fact so the preview shows a second card.",
+                sourceUrl: "https://example.com/sources/sample-2",
+              },
+              {
+                id: `${seed.slug}-fact-3`,
+                label: "Sample",
+                value: "Another placeholder fact, without a source link.",
+                sourceUrl: null,
+              },
+            ]
+          : []),
+      ],
+      tracks: full
         ? [
             {
-              id: `${seed.slug}-fact-2`,
-              label: "Sample",
-              value: "A placeholder fact so the preview shows a second card.",
-              sourceUrl: "https://example.com/sources/sample-2",
+              id: "t-1",
+              title: "Sample title track",
+              trackNo: 1,
+              isTitleTrack: true,
+              albumSlug: "sample-album",
+              albumTitle: "Sample EP",
+              albumReleaseDate: "2025-06-16",
+              spotifyUrl: "https://open.spotify.com/search/example",
+              youtubeUrl: null,
             },
             {
-              id: `${seed.slug}-fact-3`,
-              label: "Sample",
-              value: "Another placeholder fact, without a source link.",
-              sourceUrl: null,
+              id: "t-2",
+              title: "Sample b-side",
+              trackNo: 3,
+              isTitleTrack: false,
+              albumSlug: "sample-album",
+              albumTitle: "Sample EP",
+              albumReleaseDate: "2025-06-16",
+              spotifyUrl: null,
+              youtubeUrl:
+                "https://www.youtube.com/results?search_query=example",
+            },
+            {
+              id: "t-3",
+              title: "Sample earlier track",
+              trackNo: 2,
+              isTitleTrack: false,
+              albumSlug: "sample-first",
+              albumTitle: "Sample First EP",
+              albumReleaseDate: "2024-03-25",
+              spotifyUrl: null,
+              youtubeUrl: null,
             },
           ]
-        : []),
-    ],
-    tracks: full
-      ? [
-          {
-            id: "t-1",
-            title: "Sample title track",
-            trackNo: 1,
-            isTitleTrack: true,
-            albumSlug: "sample-album",
-            albumTitle: "Sample EP",
-            albumReleaseDate: "2025-06-16",
-            spotifyUrl: "https://open.spotify.com/search/example",
-            youtubeUrl: null,
-          },
-          {
-            id: "t-2",
-            title: "Sample b-side",
-            trackNo: 3,
-            isTitleTrack: false,
-            albumSlug: "sample-album",
-            albumTitle: "Sample EP",
-            albumReleaseDate: "2025-06-16",
-            spotifyUrl: null,
-            youtubeUrl: "https://www.youtube.com/results?search_query=example",
-          },
-          {
-            id: "t-3",
-            title: "Sample earlier track",
-            trackNo: 2,
-            isTitleTrack: false,
-            albumSlug: "sample-first",
-            albumTitle: "Sample First EP",
-            albumReleaseDate: "2024-03-25",
-            spotifyUrl: null,
-            youtubeUrl: null,
-          },
-        ]
-      : [],
-    posts: full
-      ? [
-          {
-            slug: "sample-post-one",
-            title: "Sample post about this member",
-            excerpt: "A short excerpt so the card has some body text.",
-            publishedAt: "2026-05-01T09:00:00.000Z",
-            readMinutes: 3,
-          },
-          {
-            slug: "sample-post-two",
-            title: "A second sample post with a longer title that wraps",
-            excerpt: null,
-            publishedAt: "2026-03-12T09:00:00.000Z",
-            readMinutes: null,
-          },
-        ]
-      : [],
-    photos: seed.slug === "iroha" || seed.slug === "moka" ? [] : photosFor(seed),
-  };
-});
+        : [],
+      posts: full
+        ? [
+            {
+              slug: "sample-post-one",
+              title: "Sample post about this member",
+              excerpt: "A short excerpt so the card has some body text.",
+              publishedAt: "2026-05-01T09:00:00.000Z",
+              readMinutes: 3,
+            },
+            {
+              slug: "sample-post-two",
+              title: "A second sample post with a longer title that wraps",
+              excerpt: null,
+              publishedAt: "2026-03-12T09:00:00.000Z",
+              readMinutes: null,
+            },
+          ]
+        : [],
+      photos:
+        seed.slug === "iroha" || seed.slug === "moka" ? [] : photosFor(seed),
+    };
+  },
+);
 
 /** `withPositions` adds fake positions so the filter can be tried; the real data has none yet. */
 export const sampleSummaries = (withPositions = false): MemberSummary[] =>

@@ -16,11 +16,7 @@ import {
   tracks,
 } from "../db/schema";
 import type * as schema from "../db/schema";
-import type {
-  MemberImage,
-  MemberProfile,
-  MemberSummary,
-} from "./public-types";
+import type { MemberImage, MemberProfile, MemberSummary } from "./public-types";
 import { safeColor, safeHttpUrl } from "./public-view";
 
 export type ReadDb = PgDatabase<PgQueryResultHKT, typeof schema>;
@@ -219,9 +215,7 @@ export async function readMemberProfile(
       youtubeUrl: safeHttpUrl(t.youtubeUrl),
     })),
     posts: postRows.flatMap((p) =>
-      p.publishedAt
-        ? [{ ...p, publishedAt: p.publishedAt.toISOString() }]
-        : [],
+      p.publishedAt ? [{ ...p, publishedAt: p.publishedAt.toISOString() }] : [],
     ),
     photos: photoRows.flatMap((p) => {
       const image = toImage(p, `Photo of ${row.stageName}`);

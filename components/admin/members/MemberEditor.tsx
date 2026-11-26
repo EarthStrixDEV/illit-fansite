@@ -66,7 +66,9 @@ function Field({
           {required ? " *" : ""}
         </label>
         {badge ??
-          (empty ? <span className="adm-badge adm-badge-neutral">Empty</span> : null)}
+          (empty ? (
+            <span className="adm-badge adm-badge-neutral">Empty</span>
+          ) : null)}
       </div>
       {children}
       {hint ? (
@@ -84,8 +86,9 @@ function Field({
 }
 
 const describedBy = (id: string, hint: unknown, error: unknown) =>
-  [hint ? `${id}-hint` : "", error ? `${id}-err` : ""].filter(Boolean).join(" ") ||
-  undefined;
+  [hint ? `${id}-hint` : "", error ? `${id}-err` : ""]
+    .filter(Boolean)
+    .join(" ") || undefined;
 
 function ImageField({
   label,
@@ -164,10 +167,12 @@ export function MemberEditor({
         ?.focus();
   }, [focusTick]);
 
-  const update = (patch: Partial<MemberDraft>) => onChange({ ...draft, ...patch });
+  const update = (patch: Partial<MemberDraft>) =>
+    onChange({ ...draft, ...patch });
   const id = (name: string) => `${uid}-${name}`;
-  const err = <K extends "stageName" | "slug" | "birthDate" | "colorHex">(k: K) =>
-    showErrors ? errors[k] : undefined;
+  const err = <K extends "stageName" | "slug" | "birthDate" | "colorHex">(
+    k: K,
+  ) => (showErrors ? errors[k] : undefined);
 
   const progress = draftCompleteness(draft);
   const savedStatus: MemberStatus | null = saved?.status ?? null;
@@ -192,7 +197,9 @@ export function MemberEditor({
           className="adm-m-swatch adm-m-swatch-lg"
           style={{
             backgroundColor: draft.colorHex,
-            backgroundImage: draft.avatar ? `url("${draft.avatar.url}")` : undefined,
+            backgroundImage: draft.avatar
+              ? `url("${draft.avatar.url}")`
+              : undefined,
           }}
           aria-hidden="true"
         />
@@ -213,7 +220,11 @@ export function MemberEditor({
         {dirty && <span className="adm-badge adm-badge-warn">Unsaved</span>}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2" aria-label="Completeness" role="group">
+      <div
+        className="flex flex-wrap items-center gap-2"
+        aria-label="Completeness"
+        role="group"
+      >
         <span className="adm-mono text-xs text-[var(--muted)]">
           Complete {progress.filled}/{progress.total}
         </span>
@@ -274,7 +285,11 @@ export function MemberEditor({
         />
       </Field>
 
-      <Field id={id("native")} label="Native name" empty={!draft.nameNative.trim()}>
+      <Field
+        id={id("native")}
+        label="Native name"
+        empty={!draft.nameNative.trim()}
+      >
         <input
           id={id("native")}
           className="adm-input"
@@ -301,7 +316,11 @@ export function MemberEditor({
             aria-describedby={describedBy(id("born"), false, err("birthDate"))}
           />
         </Field>
-        <Field id={id("nat")} label="Nationality" empty={!draft.nationality.trim()}>
+        <Field
+          id={id("nat")}
+          label="Nationality"
+          empty={!draft.nationality.trim()}
+        >
           <input
             id={id("nat")}
             className="adm-input"
@@ -416,14 +435,22 @@ export function MemberEditor({
           className="adm-input"
           value={draft.status}
           onChange={(e) => update({ status: e.target.value as MemberStatus })}
-          aria-describedby={describedBy(id("status"), true, showErrors && errors.publish)}
+          aria-describedby={describedBy(
+            id("status"),
+            true,
+            showErrors && errors.publish,
+          )}
           aria-invalid={showErrors && !!errors.publish}
         >
           {MEMBER_STATUSES.map((s) => (
             <option
               key={s}
               value={s}
-              disabled={s === "published" && publishBlocked && draft.status !== "published"}
+              disabled={
+                s === "published" &&
+                publishBlocked &&
+                draft.status !== "published"
+              }
             >
               {STATUS_LABEL[s]}
             </option>
@@ -443,7 +470,11 @@ export function MemberEditor({
           disabled={!dirty || busyNow}
           aria-busy={busy === "save"}
         >
-          {busy === "save" ? "Saving…" : saved ? "Save changes" : "Create member"}
+          {busy === "save"
+            ? "Saving…"
+            : saved
+              ? "Save changes"
+              : "Create member"}
         </button>
         <button
           type="button"
@@ -459,7 +490,9 @@ export function MemberEditor({
             className="adm-btn"
             onClick={onPublish}
             disabled={publishBlocked || busyNow}
-            aria-describedby={publishBlocked ? `${id("status")}-hint` : undefined}
+            aria-describedby={
+              publishBlocked ? `${id("status")}-hint` : undefined
+            }
           >
             Publish
           </button>
@@ -481,7 +514,8 @@ export function MemberEditor({
           {confirming ? (
             <>
               <span className="text-[13px]">
-                Delete {saved.stageName} and all their facts? This can’t be undone.
+                Delete {saved.stageName} and all their facts? This can’t be
+                undone.
               </span>
               <span className="flex flex-wrap items-center gap-2">
                 <button
@@ -529,7 +563,9 @@ export function MemberEditor({
       {picking && (
         <MediaPickerDialog
           title={picking === "avatar" ? "Choose an avatar" : "Choose a cover"}
-          currentId={(picking === "avatar" ? draft.avatar : draft.cover)?.id ?? null}
+          currentId={
+            (picking === "avatar" ? draft.avatar : draft.cover)?.id ?? null
+          }
           onPick={(image) =>
             update(picking === "avatar" ? { avatar: image } : { cover: image })
           }

@@ -133,7 +133,9 @@ function Row({
           <span className={`adm-badge adm-badge-${tone}`}>
             {STATUS_LABEL[member.status]}
           </span>
-          <span className={`adm-badge ${ready ? "adm-badge-ok" : "adm-badge-warn"}`}>
+          <span
+            className={`adm-badge ${ready ? "adm-badge-ok" : "adm-badge-warn"}`}
+          >
             {ready ? "Ready" : "Needs data"}
           </span>
         </span>
@@ -200,7 +202,9 @@ export function MemberTable({
 }: Props) {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
   );
 
   const name = (id: unknown) =>
@@ -208,7 +212,8 @@ export function MemberTable({
   const place = (id: unknown) =>
     `position ${items.findIndex((m) => m.id === id) + 1} of ${items.length}`;
   const announcements: Announcements = {
-    onDragStart: ({ active }) => `Picked up ${name(active.id)}, at ${place(active.id)}.`,
+    onDragStart: ({ active }) =>
+      `Picked up ${name(active.id)}, at ${place(active.id)}.`,
     onDragOver: ({ active, over }) =>
       over ? `${name(active.id)} is over ${place(over.id)}.` : undefined,
     onDragEnd: ({ active, over }) =>

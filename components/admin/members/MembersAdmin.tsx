@@ -4,12 +4,7 @@ import { arrayMove } from "@dnd-kit/sortable";
 import { useEffect, useRef, useState } from "react";
 import { PageHeader } from "@/components/admin/PageHeader";
 import type { AdminMember } from "@/lib/members/admin-view";
-import {
-  createMember,
-  deleteMember,
-  saveOrder,
-  updateMember,
-} from "./api";
+import { createMember, deleteMember, saveOrder, updateMember } from "./api";
 import {
   emptyDraft,
   isDirty,
@@ -72,7 +67,8 @@ export function MembersAdmin({ initial }: { initial: AdminMember[] }) {
   }, [dirty, orderDirty]);
 
   function open(next: Target, list: AdminMember[] = items) {
-    const member = next && next !== "new" ? list.find((m) => m.id === next) : null;
+    const member =
+      next && next !== "new" ? list.find((m) => m.id === next) : null;
     const d = member ? toDraft(member) : emptyDraft();
     setTarget(member || next === "new" ? next : null);
     setDraft(d);
@@ -90,7 +86,9 @@ export function MembersAdmin({ initial }: { initial: AdminMember[] }) {
   }
 
   async function save(publish: boolean) {
-    const next: MemberDraft = publish ? { ...draft, status: "published" } : draft;
+    const next: MemberDraft = publish
+      ? { ...draft, status: "published" }
+      : draft;
     if (publish) setDraft(next);
     const found = validate(next);
     if (found.any) {
@@ -104,7 +102,9 @@ export function MembersAdmin({ initial }: { initial: AdminMember[] }) {
     try {
       const body = toBody(next);
       const result =
-        saved === null ? await createMember(body) : await updateMember(saved.id, body);
+        saved === null
+          ? await createMember(body)
+          : await updateMember(saved.id, body);
       const list =
         saved === null
           ? [...items, result]
@@ -206,7 +206,9 @@ export function MembersAdmin({ initial }: { initial: AdminMember[] }) {
             </p>
             {orderDirty && (
               <span className="flex flex-wrap items-center gap-2">
-                <span className="adm-badge adm-badge-warn">Order not saved</span>
+                <span className="adm-badge adm-badge-warn">
+                  Order not saved
+                </span>
                 <button
                   type="button"
                   className="adm-btn adm-btn-primary"
@@ -221,7 +223,9 @@ export function MembersAdmin({ initial }: { initial: AdminMember[] }) {
                   className="adm-btn"
                   onClick={() =>
                     setItems((list) =>
-                      savedIds.flatMap((id) => list.find((m) => m.id === id) ?? []),
+                      savedIds.flatMap(
+                        (id) => list.find((m) => m.id === id) ?? [],
+                      ),
                     )
                   }
                   disabled={busy !== null}
@@ -272,7 +276,8 @@ export function MembersAdmin({ initial }: { initial: AdminMember[] }) {
                 pending !== undefined && (
                   <div className="adm-m-banner" role="alert">
                     <span>
-                      You have unsaved changes. Discard them and open {pendingName}?
+                      You have unsaved changes. Discard them and open{" "}
+                      {pendingName}?
                     </span>
                     <span className="flex flex-wrap gap-2">
                       <button

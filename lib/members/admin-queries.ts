@@ -51,7 +51,11 @@ function toAdmin(
     status: row.status,
     updatedAt: row.updatedAt.toISOString(),
     facts: mapped,
-    completeness: completeness({ ...row, position: row.position ?? [], facts: mapped }),
+    completeness: completeness({
+      ...row,
+      position: row.position ?? [],
+      facts: mapped,
+    }),
   };
 }
 
@@ -92,7 +96,11 @@ export async function getMember(
   return (await load(db, id))[0] ?? null;
 }
 
-async function insertFacts(db: MembersDb, memberId: string, facts: FactInput[]) {
+async function insertFacts(
+  db: MembersDb,
+  memberId: string,
+  facts: FactInput[],
+) {
   if (facts.length === 0) return;
   await db.insert(memberFacts).values(
     facts.map((f, i) => ({

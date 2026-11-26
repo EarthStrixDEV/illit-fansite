@@ -19,7 +19,12 @@ type Props = {
 };
 
 /** Pick one file from the media library (GET /api/admin/media). Uploading stays on the Media page. */
-export function MediaPickerDialog({ title, currentId, onPick, onClose }: Props) {
+export function MediaPickerDialog({
+  title,
+  currentId,
+  onPick,
+  onClose,
+}: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const [items, setItems] = useState<MediaItem[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +38,9 @@ export function MediaPickerDialog({ title, currentId, onPick, onClose }: Props) 
       .catch(
         (e) =>
           !cancelled &&
-          setError(e instanceof Error ? e.message : "Could not load the library"),
+          setError(
+            e instanceof Error ? e.message : "Could not load the library",
+          ),
       );
     return () => {
       cancelled = true;

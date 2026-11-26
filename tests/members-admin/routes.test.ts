@@ -50,8 +50,7 @@ vi.mock("@/lib/db/client", async () => {
     withUser: (
       id: string | null,
       fn: Parameters<typeof import("./helpers").withUserOn>[2],
-    ) =>
-      withUserOn(world.pg as PGlite, id, fn),
+    ) => withUserOn(world.pg as PGlite, id, fn),
   };
 });
 
@@ -117,14 +116,17 @@ describe("who may call", () => {
     ["PUT reorder", () => reorder(json("PUT", { ids: [MISSING] }))],
   ];
 
-  it.each(calls)("%s answers 401 to a guest and writes nothing", async (_n, call) => {
-    world.user = null;
-    const res = await call();
-    expect(res.status).toBe(401);
-    expect(await res.json()).toEqual({ error: "Unauthorized" });
-    expect(revalidate).not.toHaveBeenCalled();
-    expect((await pg.query("select 1 from members")).rows).toHaveLength(0);
-  });
+  it.each(calls)(
+    "%s answers 401 to a guest and writes nothing",
+    async (_n, call) => {
+      world.user = null;
+      const res = await call();
+      expect(res.status).toBe(401);
+      expect(await res.json()).toEqual({ error: "Unauthorized" });
+      expect(revalidate).not.toHaveBeenCalled();
+      expect((await pg.query("select 1 from members")).rows).toHaveLength(0);
+    },
+  );
 
   it.each(calls)("%s answers 403 to a fan", async (_n, call) => {
     world.user = { id: "u-fan", role: "fan", isBanned: false };
@@ -149,7 +151,10 @@ describe("POST /api/admin/members", () => {
         nameNative: "윤아",
         position: ["Vocal"],
         avatarId: AVATAR,
-        facts: [{ label: "Height", value: "165 cm", sourceUrl: SRC }, { label: "MBTI", value: "INFP", sourceUrl: "" }],
+        facts: [
+          { label: "Height", value: "165 cm", sourceUrl: SRC },
+          { label: "MBTI", value: "INFP", sourceUrl: "" },
+        ],
       }),
     );
     expect(res.status).toBe(201);
@@ -164,8 +169,16 @@ describe("POST /api/admin/members", () => {
       ["Height", SRC],
       ["MBTI", null],
     ]);
-    expect(body.completeness).toMatchObject({ filled: 5, total: 10, ready: false });
-    expect(revalidate).toHaveBeenCalledWith(["members", "home", "member:yunah"]);
+    expect(body.completeness).toMatchObject({
+      filled: 5,
+      total: 10,
+      ready: false,
+    });
+    expect(revalidate).toHaveBeenCalledWith([
+      "members",
+      "home",
+      "member:yunah",
+    ]);
 
     const listed = (await (await list()).json()) as { items: AdminMember[] };
     expect(listed.items.map((m) => m.slug)).toEqual(["yunah"]);
@@ -177,8 +190,17 @@ describe("POST /api/admin/members", () => {
     ["a bad color", { slug: "x", colorHex: "pink" }],
     ["an impossible date", { slug: "x", birthDate: "2004-02-31" }],
     ["an unknown status", { slug: "x", status: "live" }],
-    ["a fact with no value", { slug: "x", facts: [{ label: "Height", value: " " }] }],
-    ["a fact source that is not http(s)", { slug: "x", facts: [{ label: "A", value: "B", sourceUrl: "javascript:alert(1)" }] }],
+    [
+      "a fact with no value",
+      { slug: "x", facts: [{ label: "Height", value: " " }] },
+    ],
+    [
+      "a fact source that is not http(s)",
+      {
+        slug: "x",
+        facts: [{ label: "A", value: "B", sourceUrl: "javascript:alert(1)" }],
+      },
+    ],
     ["an avatar id that is not a uuid", { slug: "x", avatarId: "nope" }],
   ])("answers 400 for %s", async (_name, over) => {
     const res = await create(json("POST", { ...base, ...over }));
@@ -224,20 +246,32 @@ describe("POST /api/admin/members", () => {
 
 describe("GET /api/admin/members/[id]", () => {
   it("returns the member with its facts", async () => {
-    const m = await add({ slug: "minju", facts: [{ label: "MBTI", value: "ISTP" }] });
+    const m = await add({
+      slug: "minju",
+      facts: [{ label: "MBTI", value: "ISTP" }],
+    });
     const res = await detail(new Request("http://test"), ctx(m.id));
     expect(res.status).toBe(200);
-    expect(await res.json()).toMatchObject({ id: m.id, slug: "minju", facts: [{ label: "MBTI" }] });
+    expect(await res.json()).toMatchObject({
+      id: m.id,
+      slug: "minju",
+      facts: [{ label: "MBTI" }],
+    });
   });
 
   it.each([MISSING, "not-a-uuid"])("answers 404 for %s", async (id) => {
-    expect((await detail(new Request("http://test"), ctx(id))).status).toBe(404);
+    expect((await detail(new Request("http://test"), ctx(id))).status).toBe(
+      404,
+    );
   });
 });
 
 describe("PATCH /api/admin/members/[id]", () => {
   it("updates fields and facts and revalidates the slug once when it did not change", async () => {
-    const m = await add({ slug: "moka", facts: [{ label: "Height", value: "160" }] });
+    const m = await add({
+      slug: "moka",
+      facts: [{ label: "Height", value: "160" }],
+    });
     vi.mocked(revalidate).mockReset();
     const res = await patch(
       json("PATCH", {
@@ -251,7 +285,11 @@ describe("PATCH /api/admin/members/[id]", () => {
     expect(body.bio).toBe("Hello");
     expect(body.facts.map((f) => f.label)).toEqual(["MBTI"]);
     expect(revalidate).toHaveBeenCalledTimes(1);
-    expect(vi.mocked(revalidate).mock.calls[0][0]).toEqual(["members", "home", "member:moka"]);
+    expect(vi.mocked(revalidate).mock.calls[0][0]).toEqual([
+      "members",
+      "home",
+      "member:moka",
+    ]);
   });
 
   it("revalidates both the old and the new slug when the slug changed", async () => {
@@ -268,10 +306,16 @@ describe("PATCH /api/admin/members/[id]", () => {
   });
 
   it("publishes once every fact has a source", async () => {
-    const m = await add({ slug: "iroha", facts: [{ label: "Height", value: "157" }] });
+    const m = await add({
+      slug: "iroha",
+      facts: [{ label: "Height", value: "157" }],
+    });
     vi.mocked(revalidate).mockReset();
 
-    const blocked = await patch(json("PATCH", { status: "published" }), ctx(m.id));
+    const blocked = await patch(
+      json("PATCH", { status: "published" }),
+      ctx(m.id),
+    );
     expect(blocked.status).toBe(409);
     expect((await blocked.json()).error).toMatch(/source URL/);
     expect(revalidate).not.toHaveBeenCalled();
@@ -301,7 +345,10 @@ describe("PATCH /api/admin/members/[id]", () => {
     ["a bad slug", { slug: "Bad Slug" }],
     ["a bad color", { colorHex: "#12345" }],
     ["a null stage name", { stageName: null }],
-    ["a fact source that is not a URL", { facts: [{ label: "A", value: "B", sourceUrl: "nope" }] }],
+    [
+      "a fact source that is not a URL",
+      { facts: [{ label: "A", value: "B", sourceUrl: "nope" }] },
+    ],
     ["duplicate positions", { position: ["Vocal", "Vocal"] }],
   ])("answers 400 for %s", async (_name, body) => {
     const m = await add({ slug: "yunah" });
@@ -325,7 +372,11 @@ describe("DELETE /api/admin/members/[id]", () => {
     const res = await remove(new Request("http://test"), ctx(m.id));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ deleted: true });
-    expect(vi.mocked(revalidate).mock.calls[0][0]).toEqual(["members", "home", "member:gone"]);
+    expect(vi.mocked(revalidate).mock.calls[0][0]).toEqual([
+      "members",
+      "home",
+      "member:gone",
+    ]);
     expect((await pg.query("select 1 from member_facts")).rows).toHaveLength(0);
   });
 
@@ -334,15 +385,21 @@ describe("DELETE /api/admin/members/[id]", () => {
     vi.mocked(revalidate).mockReset();
     const res = await remove(new Request("http://test"), ctx(m.id));
     expect(res.status).toBe(409);
-    expect(await res.json()).toEqual({ error: "Archive this member before deleting it." });
+    expect(await res.json()).toEqual({
+      error: "Archive this member before deleting it.",
+    });
     expect(revalidate).not.toHaveBeenCalled();
 
     await patch(json("PATCH", { status: "archived" }), ctx(m.id));
-    expect((await remove(new Request("http://test"), ctx(m.id))).status).toBe(200);
+    expect((await remove(new Request("http://test"), ctx(m.id))).status).toBe(
+      200,
+    );
   });
 
   it.each([MISSING, "not-a-uuid"])("answers 404 for %s", async (id) => {
-    expect((await remove(new Request("http://test"), ctx(id))).status).toBe(404);
+    expect((await remove(new Request("http://test"), ctx(id))).status).toBe(
+      404,
+    );
     expect(revalidate).not.toHaveBeenCalled();
   });
 });

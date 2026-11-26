@@ -159,12 +159,17 @@ describe("member detail", () => {
   it("returns only live posts about the member, newest first", async () => {
     const alpha = (await asGuest((db) => readMemberProfile(db, "alpha")))!;
     expect(alpha.posts.map((p) => p.slug)).toEqual(["newer", "older"]);
-    expect(alpha.posts[1]).toMatchObject({ excerpt: "about alpha", readMinutes: 3 });
+    expect(alpha.posts[1]).toMatchObject({
+      excerpt: "about alpha",
+      readMinutes: 3,
+    });
     expect(typeof alpha.posts[0].publishedAt).toBe("string");
   });
 
   it("returns nothing for a draft or unknown slug", async () => {
-    expect(await asGuest((db) => readMemberProfile(db, "draft-one"))).toBeNull();
+    expect(
+      await asGuest((db) => readMemberProfile(db, "draft-one")),
+    ).toBeNull();
     expect(await asGuest((db) => readMemberProfile(db, "nobody"))).toBeNull();
   });
 
@@ -179,6 +184,11 @@ describe("member detail", () => {
       `insert into members (slug, stage_name, color_hex, status) values ('bare', 'Bare', '#A8EBD9', 'published')`,
     );
     const bare = (await asGuest((db) => readMemberProfile(db, "bare")))!;
-    expect(bare).toMatchObject({ facts: [], tracks: [], posts: [], photos: [] });
+    expect(bare).toMatchObject({
+      facts: [],
+      tracks: [],
+      posts: [],
+      photos: [],
+    });
   });
 });

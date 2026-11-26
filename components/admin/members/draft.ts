@@ -94,7 +94,8 @@ export function toDraft(m: AdminMember): MemberDraft {
     positionText: m.position.join(", "),
     colorHex: m.colorHex,
     bio: m.bio ?? "",
-    avatar: m.avatarId && m.avatarUrl ? { id: m.avatarId, url: m.avatarUrl } : null,
+    avatar:
+      m.avatarId && m.avatarUrl ? { id: m.avatarId, url: m.avatarUrl } : null,
     cover: m.coverId && m.coverUrl ? { id: m.coverId, url: m.coverUrl } : null,
     status: m.status,
     facts: m.facts.map((f) => ({
@@ -170,7 +171,9 @@ function isRealDate(v: string) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
   if (!m) return false;
   const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  return d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
+  return (
+    d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3])
+  );
 }
 
 export type FactErrors = { label?: string; value?: string; sourceUrl?: string };
@@ -217,7 +220,12 @@ export function validate(d: MemberDraft): DraftErrors {
       "Every fact needs a source URL before this member can be published.";
 
   errors.any =
-    !!(errors.stageName || errors.slug || errors.birthDate || errors.colorHex || errors.publish) ||
-    Object.keys(errors.facts).length > 0;
+    !!(
+      errors.stageName ||
+      errors.slug ||
+      errors.birthDate ||
+      errors.colorHex ||
+      errors.publish
+    ) || Object.keys(errors.facts).length > 0;
   return errors;
 }

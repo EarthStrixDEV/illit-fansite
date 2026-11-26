@@ -27,7 +27,8 @@ export function FactsEditor({ facts, onChange, errors }: Props) {
     <fieldset className="adm-m-facts">
       <legend className="adm-label">Facts</legend>
       <p className="adm-hint">
-        Each fact needs its own source URL. A member can be published only when every fact has one.
+        Each fact needs its own source URL. A member can be published only when
+        every fact has one.
       </p>
       <datalist id={listId}>
         {FACT_LABEL_SUGGESTIONS.map((l) => (
@@ -35,9 +36,7 @@ export function FactsEditor({ facts, onChange, errors }: Props) {
         ))}
       </datalist>
 
-      {facts.length === 0 && (
-        <p className="adm-hint">No facts yet.</p>
-      )}
+      {facts.length === 0 && <p className="adm-hint">No facts yet.</p>}
 
       <ul className="adm-m-fact-list">
         {facts.map((f, i) => {
@@ -59,7 +58,9 @@ export function FactsEditor({ facts, onChange, errors }: Props) {
                     type="button"
                     className="adm-ibtn"
                     aria-label={`Remove fact ${n}`}
-                    onClick={() => onChange(facts.filter((x) => x.key !== f.key))}
+                    onClick={() =>
+                      onChange(facts.filter((x) => x.key !== f.key))
+                    }
                   >
                     <svg
                       width="16"

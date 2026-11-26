@@ -37,7 +37,9 @@ export function safeHttpUrl(url: string | null | undefined): string | null {
 
 /** Same hue as `hex`, dark and saturated enough for large text on the member's pale tint. */
 export function accentDeep(hex: string): string {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const [r, g, b] = [1, 3, 5].map(
+    (i) => parseInt(hex.slice(i, i + 2), 16) / 255,
+  );
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
   const d = max - min;
@@ -121,8 +123,7 @@ export function sortMembers(
 }
 
 /** Same shape the CMS allows for a slug (see isKnownTag), so a random URL never reaches the database or the cache. */
-export const isMemberSlug = (slug: string) =>
-  /^[a-z0-9][a-z0-9-]*$/.test(slug);
+export const isMemberSlug = (slug: string) => /^[a-z0-9][a-z0-9-]*$/.test(slug);
 
 /** The members before and after `slug` in the list, wrapping around. Null with fewer than two members. */
 export function neighbours(

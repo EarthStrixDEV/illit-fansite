@@ -36,7 +36,9 @@ export async function PATCH(request: Request, { params }: Ctx) {
   const id = idSchema.safeParse((await params).id);
   if (!id.success) return notFound();
 
-  const body = patchMemberSchema.safeParse(await request.json().catch(() => null));
+  const body = patchMemberSchema.safeParse(
+    await request.json().catch(() => null),
+  );
   if (!body.success) return invalidBody(body.error);
 
   let result;
@@ -47,14 +49,15 @@ export async function PATCH(request: Request, { params }: Ctx) {
   } catch (e) {
     const failure = writeFailure(e);
     if (failure)
-      return Response.json({ error: failure.error }, { status: failure.status });
+      return Response.json(
+        { error: failure.error },
+        { status: failure.status },
+      );
     throw e;
   }
   if (result.status === "not_found") return notFound();
 
-  revalidate(
-    memberTags(...new Set([result.member.slug, result.previousSlug])),
-  );
+  revalidate(memberTags(...new Set([result.member.slug, result.previousSlug])));
   return Response.json(result.member);
 }
 
@@ -72,7 +75,10 @@ export async function DELETE(_request: Request, { params }: Ctx) {
   } catch (e) {
     const failure = writeFailure(e);
     if (failure)
-      return Response.json({ error: failure.error }, { status: failure.status });
+      return Response.json(
+        { error: failure.error },
+        { status: failure.status },
+      );
     throw e;
   }
   if (result.status === "not_found") return notFound();

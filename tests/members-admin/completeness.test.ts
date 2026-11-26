@@ -49,11 +49,15 @@ describe("completeness", () => {
   it("counts a fact without a source as a fact but not as sourced", () => {
     const mixed = [{ sourceUrl: "https://a.b" }, { sourceUrl: " " }];
     expect(completeness({ ...full, facts: mixed }).filled).toBe(9);
-    expect(completeness({ ...full, facts: [{ sourceUrl: null }] }).filled).toBe(9);
+    expect(completeness({ ...full, facts: [{ sourceUrl: null }] }).filled).toBe(
+      9,
+    );
   });
 
   it("does not count blank text or an all-blank position", () => {
-    expect(completeness({ ...full, nameNative: "  ", position: [" "] }).filled).toBe(8);
+    expect(
+      completeness({ ...full, nameNative: "  ", position: [" "] }).filled,
+    ).toBe(8);
   });
 });
 

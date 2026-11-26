@@ -20,7 +20,13 @@ function member(
   n: number,
   m: Omit<
     AdminMember,
-    "id" | "sortOrder" | "updatedAt" | "completeness" | "avatarUrl" | "coverUrl" | "coverId"
+    | "id"
+    | "sortOrder"
+    | "updatedAt"
+    | "completeness"
+    | "avatarUrl"
+    | "coverUrl"
+    | "coverId"
   > & { avatarUrl?: string | null },
 ): AdminMember {
   const base = {

@@ -2,7 +2,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 // Replace the cached-read helper with a recorder, so the test can read the tags each page registers.
 vi.mock("@/lib/db/public", () => ({
-  cachedRead: (name: string, tags: unknown, _read: unknown, empty: unknown) => ({
+  cachedRead: (
+    name: string,
+    tags: unknown,
+    _read: unknown,
+    empty: unknown,
+  ) => ({
     name,
     tags,
     empty,
@@ -27,8 +32,16 @@ describe("cache tags", () => {
   });
 
   it("a member page refreshes when its member, or any track, post or photo is saved", () => {
-    const tags = registered(queries.getMemberProfile).tags as (s: string) => string[];
-    expect(tags("yunah")).toEqual(["members", "member:yunah", "music", "posts", "photos"]);
+    const tags = registered(queries.getMemberProfile).tags as (
+      s: string,
+    ) => string[];
+    expect(tags("yunah")).toEqual([
+      "members",
+      "member:yunah",
+      "music",
+      "posts",
+      "photos",
+    ]);
   });
 
   it("without a database a page reads as empty instead of failing", () => {

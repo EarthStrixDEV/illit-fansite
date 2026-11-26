@@ -24,7 +24,9 @@ export async function POST(request: Request) {
   const check = await checkRole("editor");
   if (!check.ok) return check.response;
 
-  const body = createMemberSchema.safeParse(await request.json().catch(() => null));
+  const body = createMemberSchema.safeParse(
+    await request.json().catch(() => null),
+  );
   if (!body.success) return invalidBody(body.error);
 
   let member;
@@ -33,7 +35,10 @@ export async function POST(request: Request) {
   } catch (e) {
     const failure = writeFailure(e);
     if (failure)
-      return Response.json({ error: failure.error }, { status: failure.status });
+      return Response.json(
+        { error: failure.error },
+        { status: failure.status },
+      );
     throw e;
   }
 

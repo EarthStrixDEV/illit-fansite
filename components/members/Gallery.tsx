@@ -25,8 +25,7 @@ export function Gallery({
   const isOpen = open !== null;
   const count = photos.length;
   const step = useCallback(
-    (d: number) =>
-      setOpen((i) => (i === null ? i : (i + d + count) % count)),
+    (d: number) => setOpen((i) => (i === null ? i : (i + d + count) % count)),
     [count],
   );
 
@@ -63,10 +62,10 @@ export function Gallery({
       ) : (
         <ul className="m-0 list-none columns-2 gap-4 p-0 sm:columns-3">
           {photos.map((photo, i) => {
-            const { width, height } = photo.image.width &&
-              photo.image.height
-              ? { width: photo.image.width, height: photo.image.height }
-              : DEFAULT_RATIO;
+            const { width, height } =
+              photo.image.width && photo.image.height
+                ? { width: photo.image.width, height: photo.image.height }
+                : DEFAULT_RATIO;
             return (
               <li key={photo.id} className="mb-4 break-inside-avoid">
                 <button

@@ -20,7 +20,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const member = isMemberSlug(slug) ? await getMemberProfile(slug) : null;
-  if (!member) return { title: "Member not found | ILLIT Fan Site (unofficial)" };
+  if (!member)
+    return { title: "Member not found | ILLIT Fan Site (unofficial)" };
   const name = member.nameNative
     ? `${member.stageName} (${member.nameNative})`
     : member.stageName;
