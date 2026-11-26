@@ -178,17 +178,32 @@ create table ai_jobs (
 create table events (
   id uuid primary key default gen_random_uuid(),
   title text not null,
-  event_type text not null check (event_type in ('concert', 'fanmeet', 'broadcast', 'release', 'other')),
+  -- Keep in step with EVENT_TYPES in lib/schedule/types.ts. 'broadcast' is shown as "Music Show".
+  event_type text not null check (event_type in ('concert', 'fanmeet', 'broadcast', 'festival', 'showcase', 'release', 'other')),
+  -- One row is one stop (a city and venue). starts_at and ends_at span its shows, which live in event_shows;
+  -- the admin queries keep them in step in the same transaction.
   starts_at timestamptz not null,
   ends_at timestamptz,
+  timezone text not null default 'Asia/Seoul',   -- IANA zone of the venue, to show the times back in the admin form
   venue text, city text, country text,
   ticket_url text,
+  source_url text,                         -- official notice or post the dates came from
   poster_id uuid references media,
   is_cancelled boolean not null default false,
   status content_status not null default 'draft',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  updated_by text references profiles
+  updated_by text references profiles,
+  -- Official dates only: nothing goes live without the notice it came from.
+  constraint published_event_has_source check (status <> 'published' or btrim(coalesce(source_url, '')) <> '')
+);
+
+-- Each show date of an event (a tour stop can have several, not always on consecutive days).
+create table event_shows (
+  id uuid primary key default gen_random_uuid(),
+  event_id uuid not null references events on delete cascade,
+  starts_at timestamptz not null,
+  unique (event_id, starts_at)
 );
 
 create table game_items (
@@ -352,7 +367,7 @@ grant execute on all functions in schema app to site_app;
 do $$ declare t text; begin
   foreach t in array array[
     'profiles', 'media', 'members', 'member_facts', 'albums', 'tracks', 'track_members', 'photos',
-    'posts', 'tags', 'post_tags', 'ai_jobs', 'events', 'game_items', 'game_scores', 'city_spots',
+    'posts', 'tags', 'post_tags', 'ai_jobs', 'events', 'event_shows', 'game_items', 'game_scores', 'city_spots',
     'hero_slides', 'pages', 'site_settings', 'activity_log'
   ] loop
     execute format('alter table %I enable row level security', t);
@@ -363,7 +378,7 @@ end $$;
 do $$ declare t text; begin
   foreach t in array array[
     'media', 'members', 'member_facts', 'albums', 'tracks', 'track_members', 'photos', 'posts',
-    'tags', 'post_tags', 'events', 'game_items', 'city_spots', 'hero_slides', 'pages'
+    'tags', 'post_tags', 'events', 'event_shows', 'game_items', 'city_spots', 'hero_slides', 'pages'
   ] loop
     execute format('grant select, insert, update, delete on %I to site_app', t);
     execute format('create policy editor_all on %I for all using (app.is_editor()) with check (app.is_editor())', t);
@@ -387,6 +402,9 @@ create policy read_published on track_members for select
     select 1 from tracks t join albums a on a.id = t.album_id
     where t.id = track_id and a.status = 'published'
   ));
+
+create policy read_published on event_shows for select
+  using (exists (select 1 from events e where e.id = event_id and e.status = 'published'));
 
 create policy read_published on post_tags for select
   using (exists (select 1 from posts p where p.id = post_id and p.status = 'published' and p.published_at <= now()));

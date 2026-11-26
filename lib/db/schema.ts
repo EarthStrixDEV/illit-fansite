@@ -204,10 +204,12 @@ export const events = pgTable("events", {
   eventType: text("event_type").notNull(),
   startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
   endsAt: timestamp("ends_at", { withTimezone: true }),
+  timezone: text("timezone").notNull().default("Asia/Seoul"),
   venue: text("venue"),
   city: text("city"),
   country: text("country"),
   ticketUrl: text("ticket_url"),
+  sourceUrl: text("source_url"),
   posterId: uuid("poster_id").references(() => media.id),
   isCancelled: boolean("is_cancelled").notNull().default(false),
   status: status(),
@@ -215,6 +217,18 @@ export const events = pgTable("events", {
   updatedAt: updatedAt(),
   updatedBy: text("updated_by").references(() => profiles.id),
 });
+
+export const eventShows = pgTable(
+  "event_shows",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    eventId: uuid("event_id")
+      .notNull()
+      .references(() => events.id, { onDelete: "cascade" }),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [unique().on(t.eventId, t.startsAt)],
+);
 
 export const gameItems = pgTable("game_items", {
   id: uuid("id").primaryKey().defaultRandom(),
