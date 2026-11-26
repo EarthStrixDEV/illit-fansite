@@ -62,7 +62,7 @@ const ALBUMS = [
   {
     slug: "super-real-me",
     title: "Super Real Me",
-    albumType: "ep",
+    albumType: "mini_album",
     releaseDate: "2024-03-25",
     lead: "Magnetic",
     themeFrom: "#FFE3EE",
@@ -71,7 +71,7 @@ const ALBUMS = [
   {
     slug: "ill-like-you",
     title: "I'll Like You",
-    albumType: "ep",
+    albumType: "mini_album",
     releaseDate: "2024-10-21",
     lead: "Cherish (My Love)",
     themeFrom: "#FFE3EE",
@@ -80,7 +80,7 @@ const ALBUMS = [
   {
     slug: "bomb",
     title: "bomb",
-    albumType: "ep",
+    albumType: "mini_album",
     releaseDate: "2025-06-16",
     lead: "Do the Dance",
     themeFrom: "#FFF6C2",
@@ -89,7 +89,7 @@ const ALBUMS = [
   {
     slug: "not-cute-anymore",
     title: "Not Cute Anymore",
-    albumType: "single",
+    albumType: "single_album",
     releaseDate: "2025-11-24",
     lead: "Not Cute Anymore",
     themeFrom: "#DCE6FF",
@@ -98,7 +98,7 @@ const ALBUMS = [
   {
     slug: "mamihlapinatapai",
     title: "Mamihlapinatapai",
-    albumType: "ep",
+    albumType: "mini_album",
     releaseDate: "2026-04-30",
     lead: "It's Me",
     themeFrom: "#DDF7F1",

@@ -48,9 +48,9 @@ beforeAll(async () => {
       ('${M(3)}', 'Draft fact', 'secret', null, 1);
 
     insert into albums (id, slug, title, album_type, release_date, status) values
-      ('${ALBUM(1)}', 'new-ep', 'New EP', 'ep', '2025-06-16', 'published'),
-      ('${ALBUM(2)}', 'old-ep', 'Old EP', 'ep', '2024-03-25', 'published'),
-      ('${ALBUM(3)}', 'draft-ep', 'Draft EP', 'ep', '2026-01-01', 'draft');
+      ('${ALBUM(1)}', 'new-ep', 'New EP', 'mini_album', '2025-06-16', 'published'),
+      ('${ALBUM(2)}', 'old-ep', 'Old EP', 'mini_album', '2024-03-25', 'published'),
+      ('${ALBUM(3)}', 'draft-ep', 'Draft EP', 'mini_album', '2026-01-01', 'draft');
     insert into tracks (id, album_id, track_no, title, is_title_track, spotify_url) values
       ('${TRACK(1)}', '${ALBUM(1)}', 1, 'New Title', true, 'https://open.spotify.com/track/x'),
       ('${TRACK(2)}', '${ALBUM(1)}', 2, 'New B-side', false, null),

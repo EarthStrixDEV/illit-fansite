@@ -157,7 +157,7 @@ describe("getMediaUsage", () => {
         db().insert(schema.albums).values({
           slug: "bomb",
           title: "Bomb",
-          albumType: "ep",
+          albumType: "mini_album",
           coverId: id,
         }),
     },

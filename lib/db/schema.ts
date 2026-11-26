@@ -98,6 +98,7 @@ export const albums = pgTable("albums", {
   spotifyUrl: text("spotify_url"),
   themeFrom: text("theme_from"),
   themeTo: text("theme_to"),
+  tracklistComplete: boolean("tracklist_complete").notNull().default(false),
   status: status(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),

@@ -35,8 +35,8 @@ beforeAll(async () => {
       ('10000000-0000-0000-0000-000000000002', 'Fact', 'draft fact', null);
 
     insert into albums (id, slug, title, album_type, status) values
-      ('20000000-0000-0000-0000-000000000001', 'pub-album',   'Pub Album',   'ep', 'published'),
-      ('20000000-0000-0000-0000-000000000002', 'draft-album', 'Draft Album', 'ep', 'draft');
+      ('20000000-0000-0000-0000-000000000001', 'pub-album',   'Pub Album',   'mini_album', 'published'),
+      ('20000000-0000-0000-0000-000000000002', 'draft-album', 'Draft Album', 'mini_album', 'draft');
     insert into tracks (id, album_id, track_no, title) values
       ('30000000-0000-0000-0000-000000000001', '20000000-0000-0000-0000-000000000001', 1, 'Pub Track'),
       ('30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 1, 'Draft Track');

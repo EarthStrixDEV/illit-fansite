@@ -87,12 +87,16 @@ create table albums (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,
   title text not null,
-  album_type text not null check (album_type in ('single', 'ep', 'album')),
+  -- Keep in step with ALBUM_TYPES in lib/music/types.ts (tests/db/music-schema.test.ts checks it).
+  album_type text not null check (album_type in (
+    'mini_album', 'single_album', 'digital_single', 'japanese_single', 'collab_ost', 'promo_single'
+  )),
   release_date date,
   cover_id uuid references media,
   description text,
   spotify_url text,
   theme_from text, theme_to text,          -- era theming
+  tracklist_complete boolean not null default false,  -- an editor checked the tracklist against official pages
   status content_status not null default 'draft',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -108,7 +112,8 @@ create table tracks (
   is_title_track boolean not null default false,
   spotify_url text,
   youtube_url text,
-  unique (album_id, track_no)
+  -- Checked at commit, so one UPDATE can reorder tracks (swap two track numbers) without a clash.
+  unique (album_id, track_no) deferrable initially deferred
 );
 
 create table track_members (
