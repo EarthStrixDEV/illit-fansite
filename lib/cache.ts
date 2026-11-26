@@ -26,6 +26,9 @@ export const memberTags = (...slugs: string[]) => [
 /** Everything that shows releases: /music and the home page. Member pages list tracks, so they carry TAG.music too. */
 export const musicTags = () => [TAG.music, TAG.home];
 
+/** Everything that shows events: /schedule and the home page's next-event strip. */
+export const eventTags = () => [TAG.events, TAG.home];
+
 /** A tag is a known name, or a `member:slug` / `post:slug` page tag. */
 export function isKnownTag(tag: string): boolean {
   const fixed = Object.entries(TAG)

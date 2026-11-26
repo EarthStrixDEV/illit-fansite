@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isKnownTag, memberTags, TAG } from "@/lib/cache";
+import { eventTags, isKnownTag, memberTags, TAG } from "@/lib/cache";
 
 describe("cache tags", () => {
   it("accepts the fixed tags and page tags with a slug", () => {
@@ -22,6 +22,10 @@ describe("cache tags", () => {
     ]) {
       expect(isKnownTag(tag), tag).toBe(false);
     }
+  });
+
+  it("an event save touches the schedule and the home page", () => {
+    expect(eventTags()).toEqual([TAG.events, TAG.home]);
   });
 
   it("a member save touches the list, the home page and the member's own page", () => {
