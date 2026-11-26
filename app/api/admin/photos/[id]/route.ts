@@ -57,7 +57,9 @@ export async function DELETE(_request: Request, { params }: Ctx) {
   const id = idSchema.safeParse((await params).id);
   if (!id.success) return notFound();
 
-  const result = await withUser(check.user.id, (db) => deletePhoto(db, id.data));
+  const result = await withUser(check.user.id, (db) =>
+    deletePhoto(db, id.data),
+  );
   if (result.status === "not_found") return notFound();
 
   revalidate(photoTags());

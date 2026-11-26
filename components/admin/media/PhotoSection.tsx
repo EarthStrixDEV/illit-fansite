@@ -113,7 +113,10 @@ export function PhotoSection({ item, onChanged }: Props) {
   const set = <K extends keyof PhotoFields>(key: K, value: PhotoFields[K]) =>
     setDraft((d) => ({ ...d, [key]: value }));
 
-  async function run(kind: NonNullable<typeof busy>, work: () => Promise<void>) {
+  async function run(
+    kind: NonNullable<typeof busy>,
+    work: () => Promise<void>,
+  ) {
     setBusy(kind);
     setError(null);
     try {
@@ -221,7 +224,11 @@ export function PhotoSection({ item, onChanged }: Props) {
               pickersError ? (
                 <p className="adm-hint">
                   <span style={{ color: "var(--bad)" }}>{pickersError}</span>{" "}
-                  <button type="button" className="adm-btn" onClick={loadPickers}>
+                  <button
+                    type="button"
+                    className="adm-btn"
+                    onClick={loadPickers}
+                  >
                     Try again
                   </button>
                 </p>
@@ -326,7 +333,9 @@ export function PhotoSection({ item, onChanged }: Props) {
                 onChange={(e) =>
                   set("status", e.target.value as PhotoFields["status"])
                 }
-                aria-describedby={publishLocked ? "photo-publish-blockers" : undefined}
+                aria-describedby={
+                  publishLocked ? "photo-publish-blockers" : undefined
+                }
               >
                 <option value="draft">Draft (not shown)</option>
                 <option value="published" disabled={publishLocked}>

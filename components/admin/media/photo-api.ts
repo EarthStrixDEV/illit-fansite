@@ -43,7 +43,10 @@ export const fetchPhotoForMedia = (mediaId: string) =>
   request<AdminPhotoResult>(`/api/admin/photos?mediaId=${mediaId}`);
 
 export const createPhoto = (mediaId: string, fields: PhotoFields) =>
-  request<AdminPhoto>("/api/admin/photos", jsonInit("POST", { mediaId, ...fields }));
+  request<AdminPhoto>(
+    "/api/admin/photos",
+    jsonInit("POST", { mediaId, ...fields }),
+  );
 
 export const updatePhoto = (id: string, fields: PhotoFields) =>
   request<AdminPhoto>(`/api/admin/photos/${id}`, jsonInit("PATCH", fields));

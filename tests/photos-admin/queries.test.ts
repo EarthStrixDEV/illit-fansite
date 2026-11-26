@@ -22,8 +22,7 @@ import {
 } from "./helpers";
 
 let pg: PGlite;
-const run = <T>(fn: (db: PhotosDb) => Promise<T>) =>
-  withUserOn(pg, EDITOR, fn);
+const run = <T>(fn: (db: PhotosDb) => Promise<T>) => withUserOn(pg, EDITOR, fn);
 
 beforeAll(async () => {
   pg = await createMigratedDb();
@@ -41,7 +40,9 @@ beforeEach(async () => {
 });
 
 /** Create a photo for READY and return it (fails the test when creation is refused). */
-async function add(over: Parameters<typeof createPhoto>[1] = { mediaId: READY }) {
+async function add(
+  over: Parameters<typeof createPhoto>[1] = { mediaId: READY },
+) {
   const result = await run((db) => createPhoto(db, over));
   if (result.status !== "ok") throw new Error(`create: ${result.status}`);
   return result.photo;
@@ -126,18 +127,21 @@ describe("createPhoto / getPhotoByMedia", () => {
   it.each([
     ["has no alt text", NO_ALT, ["Alt text is missing"]],
     ["has license TODO", TODO_LICENSE, ["License is still TODO"]],
-  ])("refuses to publish a file that %s, but saves it as a draft", async (_n, mediaId, blockers) => {
-    const blocked = await run((db) =>
-      createPhoto(db, { mediaId, status: "published" }),
-    );
-    expect(blocked).toEqual({ status: "blocked", blockers });
-    expect((await pg.query("select 1 from photos")).rows).toHaveLength(0);
+  ])(
+    "refuses to publish a file that %s, but saves it as a draft",
+    async (_n, mediaId, blockers) => {
+      const blocked = await run((db) =>
+        createPhoto(db, { mediaId, status: "published" }),
+      );
+      expect(blocked).toEqual({ status: "blocked", blockers });
+      expect((await pg.query("select 1 from photos")).rows).toHaveLength(0);
 
-    const draft = await run((db) =>
-      createPhoto(db, { mediaId, status: "draft" }),
-    );
-    expect(draft.status).toBe("ok");
-  });
+      const draft = await run((db) =>
+        createPhoto(db, { mediaId, status: "draft" }),
+      );
+      expect(draft.status).toBe("ok");
+    },
+  );
 });
 
 describe("updatePhoto", () => {
@@ -185,7 +189,10 @@ describe("updatePhoto", () => {
   });
 
   it("drops dangling member ids when saving", async () => {
-    const photo = await add({ mediaId: READY, memberIds: [MEMBER_A, MEMBER_B] });
+    const photo = await add({
+      mediaId: READY,
+      memberIds: [MEMBER_A, MEMBER_B],
+    });
     await pg.exec(
       `insert into members (id, slug, stage_name, color_hex) values ('${MISSING}', 'gone', 'Gone', '#000000')`,
     );
@@ -229,7 +236,9 @@ describe("updatePhoto", () => {
       "draft",
     );
 
-    await pg.exec(`update media set alt = 'Now described' where id = '${NO_ALT}'`);
+    await pg.exec(
+      `update media set alt = 'Now described' where id = '${NO_ALT}'`,
+    );
     const ok = await run((db) =>
       updatePhoto(db, photo.id, { status: "published" }),
     );
@@ -237,9 +246,7 @@ describe("updatePhoto", () => {
   });
 
   it("lists every blocker when both alt text and license are missing", async () => {
-    await pg.exec(
-      `update media set license = 'todo' where id = '${NO_ALT}'`,
-    );
+    await pg.exec(`update media set license = 'todo' where id = '${NO_ALT}'`);
     const photo = await add({ mediaId: NO_ALT });
     const result = await run((db) =>
       updatePhoto(db, photo.id, { status: "published" }),
@@ -256,7 +263,10 @@ describe("updatePhoto", () => {
     const result = await run((db) =>
       updatePhoto(db, photo.id, { caption: "Fixed typo" }),
     );
-    expect(result).toMatchObject({ status: "ok", photo: { caption: "Fixed typo" } });
+    expect(result).toMatchObject({
+      status: "ok",
+      photo: { caption: "Fixed typo" },
+    });
   });
 
   it("can move a published photo back to draft or archived even when the file is blocked", async () => {
@@ -267,7 +277,10 @@ describe("updatePhoto", () => {
     const result = await run((db) =>
       updatePhoto(db, photo.id, { status: "archived" }),
     );
-    expect(result).toMatchObject({ status: "ok", photo: { status: "archived" } });
+    expect(result).toMatchObject({
+      status: "ok",
+      photo: { status: "archived" },
+    });
   });
 });
 
@@ -292,8 +305,8 @@ describe("deletePhoto", () => {
   it("lets the same file be added to Photo again afterwards", async () => {
     const photo = await add();
     await run((db) => deletePhoto(db, photo.id));
-    expect((await run((db) => createPhoto(db, { mediaId: READY }))).status).toBe(
-      "ok",
-    );
+    expect(
+      (await run((db) => createPhoto(db, { mediaId: READY }))).status,
+    ).toBe("ok");
   });
 });
