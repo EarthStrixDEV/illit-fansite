@@ -128,11 +128,17 @@ create table photos (
   member_ids uuid[] not null default '{}',
   album_id uuid references albums on delete set null,
   caption text,
+  -- Keep in step with PHOTO_KINDS in lib/photos/types.ts. Null when the kind is not known.
+  kind text check (kind in ('concept_photo', 'teaser', 'jacket', 'mv_still', 'stage', 'behind_the_scenes')),
   taken_on date,
   sort_order int not null default 0,
   status content_status not null default 'draft',
   created_at timestamptz not null default now()
 );
+-- The photo page filters by member and by album, and the endless layout pages through the list in order.
+create index photos_member_ids_idx on photos using gin (member_ids);
+create index photos_album_idx on photos (album_id);
+create index photos_order_idx on photos (sort_order, taken_on desc nulls last, created_at desc, id desc);
 
 create table posts (
   id uuid primary key default gen_random_uuid(),

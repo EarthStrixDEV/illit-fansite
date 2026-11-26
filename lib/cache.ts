@@ -29,6 +29,9 @@ export const musicTags = () => [TAG.music, TAG.home];
 /** Everything that shows events: /schedule and the home page's next-event strip. */
 export const eventTags = () => [TAG.events, TAG.home];
 
+/** Everything that shows photos: /photo, and member pages (their gallery carries TAG.photos too). */
+export const photoTags = () => [TAG.photos];
+
 /** A tag is a known name, or a `member:slug` / `post:slug` page tag. */
 export function isKnownTag(tag: string): boolean {
   const fixed = Object.entries(TAG)

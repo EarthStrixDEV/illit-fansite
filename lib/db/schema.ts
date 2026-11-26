@@ -148,6 +148,7 @@ export const photos = pgTable("photos", {
     onDelete: "set null",
   }),
   caption: text("caption"),
+  kind: text("kind"),
   takenOn: date("taken_on"),
   sortOrder: integer("sort_order").notNull().default(0),
   status: status(),
