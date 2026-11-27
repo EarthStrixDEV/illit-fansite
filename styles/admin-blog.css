@@ -1,0 +1,335 @@
+/* Blog admin: Posts editor and AI Queue (.adm-bl-*). Imported after admin.css, so it can use its tokens and .adm-* kit. */
+
+/* The kit's segmented control marks the current button with aria-pressed; the tablists here use aria-selected. */
+.adm-seg[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.adm-bl-tabs {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.adm-bl-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.adm-bl-panel[hidden] {
+  display: none;
+}
+.adm-bl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.adm-bl-filter {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---------- Lists (posts, AI drafts) ---------- */
+.adm-bl-list,
+.adm-bl-qlist {
+  overflow: hidden;
+}
+/* Four tabs fit the narrow list column. */
+.adm-bl-qlist .adm-seg {
+  padding: 0 6px;
+  font-size: 12px;
+}
+.adm-bl-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.adm-bl-item:last-child {
+  border-bottom: 0;
+}
+.adm-bl-item:hover {
+  background: var(--soft);
+}
+.adm-bl-item[aria-current="true"] {
+  background: var(--acc-soft);
+}
+.adm-bl-item:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+.adm-bl-item-title {
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Post editor ---------- */
+.adm-bl-editor [data-need] {
+  border-color: var(--warn);
+}
+.adm-bl-editor .adm-hint,
+.adm-bl-editor .adm-m-error {
+  overflow-wrap: anywhere;
+}
+.adm-bl-tags {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.adm-bl-tag {
+  min-height: 44px;
+  padding: 0 4px;
+}
+.adm-bl-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acc-ink);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.adm-bl-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.adm-bl-body {
+  min-height: 320px;
+  resize: vertical;
+  font-family:
+    var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.adm-bl-preview {
+  min-width: 0;
+  min-height: 320px;
+  max-height: 560px;
+  overflow: auto;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.adm-bl-missing {
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+/* Markdown (shared with the public blog) sized for the admin. */
+.adm-bl-preview .prose-illit,
+.adm-bl-article .prose-illit {
+  font-size: 15px;
+  line-height: 1.75;
+}
+.adm-bl-preview .prose-illit :where(h2, h3, h4),
+.adm-bl-article .prose-illit :where(h2, h3, h4) {
+  font-family: inherit;
+  font-weight: 600;
+  margin: 1.2em 0 0.5em;
+}
+.adm-bl-preview .prose-illit :where(h2),
+.adm-bl-article .prose-illit :where(h2) {
+  font-size: 20px;
+}
+.adm-bl-preview .prose-illit :where(h3, h4),
+.adm-bl-article .prose-illit :where(h3, h4) {
+  font-size: 17px;
+}
+.adm-bl-preview .prose-illit :where(a),
+.adm-bl-article .prose-illit :where(a) {
+  color: var(--acc-ink);
+}
+.adm-bl-preview .prose-illit :where(img),
+.adm-bl-article .prose-illit :where(img) {
+  max-width: 100%;
+  height: auto;
+}
+.adm-bl-preview .prose-illit > :last-child,
+.adm-bl-article .prose-illit > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- AI Queue: list | preview | review ---------- */
+.adm-bl-queue {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+.adm-bl-qlist {
+  flex: 1 1 280px;
+  max-width: 360px;
+  min-width: 0;
+}
+.adm-bl-qpreview {
+  flex: 999 1 420px;
+  min-width: 0;
+  overflow: hidden;
+}
+.adm-bl-review {
+  flex: 1 1 300px;
+  max-width: 380px;
+  min-width: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .adm-bl-qlist,
+  .adm-bl-review {
+    max-width: none;
+  }
+}
+
+.adm-bl-cover {
+  position: relative;
+  height: 160px;
+  background: linear-gradient(135deg, var(--acc-soft), var(--soft));
+}
+.adm-bl-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.adm-bl-cover-ai,
+.adm-bl-cover-note {
+  position: absolute;
+}
+.adm-bl-cover-ai {
+  top: 14px;
+  right: 14px;
+  background: #1c1b22;
+  color: #fff;
+}
+.adm-bl-cover-note {
+  left: 14px;
+  bottom: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1c1b22;
+}
+.adm-bl-article {
+  max-width: 720px;
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.adm-bl-article h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.adm-bl-para {
+  min-width: 0;
+}
+/* A paragraph with an open check is marked the way the design marks a flagged claim. */
+.adm-bl-flag {
+  background: var(--warn-soft);
+  border-bottom: 2px solid var(--warn);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+@media (max-width: 600px) {
+  .adm-bl-article {
+    padding: 18px 16px 20px;
+  }
+}
+
+.adm-bl-h {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.adm-bl-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  font-size: 13px;
+}
+.adm-bl-mark {
+  width: 24px;
+  justify-content: center;
+  padding: 0;
+  flex: none;
+}
+.adm-bl-claim {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.adm-bl-claim-text {
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.adm-bl-wrap {
+  height: auto;
+  min-height: 24px;
+  padding-block: 3px;
+  white-space: normal;
+}
+.adm-bl-src {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.adm-bl-small {
+  min-height: 36px;
+  font-size: 13px;
+}
+.adm-bl-warn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* ---------- Run log ---------- */
+.adm-bl-runs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 18px 0;
+}
+.adm-bl-run-error {
+  max-width: 360px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
