@@ -1,0 +1,156 @@
+/* Public blog (/blog, /blog/[slug], /kit-blog). Tokens come from tokens.css; layout uses Tailwind utilities in the
+   components. Only what utilities cannot say lives here. Imported by the blog components, not by globals.css. */
+@layer components {
+  /* ---------- Cards ---------- */
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .blog-card-feature {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .blog-card {
+      transition: transform 250ms var(--spring);
+    }
+    .blog-card:is(:hover, :focus-visible) {
+      transform: translateY(-4px) rotate(-0.6deg);
+    }
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 1180px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .blog-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------- Sidebar ---------- */
+  /* Display lives here, not in a utility: utilities sit in a later layer and would beat the media query below. */
+  .blog-side {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 300px;
+  }
+  @media (max-width: 1000px) {
+    .blog-side {
+      display: none;
+    }
+  }
+
+  .blog-cal-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .blog-cal-day[data-post="true"] {
+    background: color-mix(in srgb, var(--pop) 25%, transparent);
+    font-weight: 700;
+  }
+  .blog-cal-day[data-today="true"] {
+    background: #1e1b3a;
+    color: #fff;
+    font-weight: 700;
+  }
+  .dark .blog-cal-day[data-today="true"] {
+    background: var(--butter);
+    color: #1e1b3a;
+  }
+
+  /* ---------- AI note: the dark strip with the pink offset shadow ---------- */
+  .blog-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    background: #1e1b3a;
+    color: #fff;
+    font-size: 15px;
+    box-shadow: 5px 5px 0 var(--pop);
+  }
+  .blog-note-inline {
+    align-self: flex-start;
+    padding: 10px 16px;
+    font-size: 14px;
+    box-shadow: 4px 4px 0 var(--pop);
+  }
+
+  /* ---------- Article page ---------- */
+  .blog-article {
+    width: 100%;
+    max-width: 720px;
+    min-width: 0;
+  }
+  .blog-article .prose-illit {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+  .blog-article .prose-illit :where(h2, h3, h4) {
+    scroll-margin-top: 96px;
+  }
+  .blog-article .prose-illit > :first-child {
+    margin-top: 0;
+  }
+
+  .blog-toc a {
+    display: block;
+    padding: 6px 12px;
+    border-left: 3px solid var(--line);
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .blog-toc a[data-level="3"] {
+    padding-left: 24px;
+  }
+  .blog-toc a:hover {
+    color: var(--ink);
+  }
+  .blog-toc a[aria-current="location"] {
+    border-left-color: var(--pop);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .blog-toc-wide {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 112px);
+    overflow-y: auto;
+  }
+  .blog-toc-side {
+    flex: 0 0 240px;
+  }
+  @media (max-width: 1000px) {
+    .blog-toc-side {
+      display: none;
+    }
+  }
+  .blog-toc-inline {
+    display: none;
+  }
+  @media (max-width: 1000px) {
+    .blog-toc-inline {
+      display: block;
+    }
+  }
+}
