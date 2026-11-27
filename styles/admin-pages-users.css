@@ -1,0 +1,160 @@
+/* Settings: Pages editor (.adm-pg-*) and Users & roles (.adm-us-*). Imported after admin.css. */
+
+/* ---------- Pages ---------- */
+.adm-pg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.adm-pg-list {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.adm-pg-list .adm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.adm-pg-empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+}
+.adm-pg-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.adm-pg-editor-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.adm-pg-tabbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.adm-pg-tabbar .adm-seg-wrap {
+  flex: 0 0 auto;
+}
+.adm-pg-tabbar .adm-seg {
+  min-height: 44px;
+  min-width: 88px;
+}
+.adm-pg-tabbar .adm-seg[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+textarea.adm-pg-body {
+  display: block;
+  min-height: 280px;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  tab-size: 2;
+}
+.adm-pg-preview {
+  min-height: 280px;
+  max-height: 560px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: auto;
+}
+.adm-pg-preview[hidden],
+.adm-pg-editor [role="tabpanel"][hidden] {
+  display: none;
+}
+/* The preview uses the public prose styles; keep its first heading flush and its text at a calm size. */
+.adm-pg-preview .prose-illit {
+  font-size: 16px;
+}
+.adm-pg-preview .prose-illit > :first-child {
+  margin-top: 0;
+}
+/* Pasted text and server messages wrap instead of widening the section. */
+.adm-pg-editor .adm-hint,
+.adm-pg-editor .adm-m-error {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Users & roles ---------- */
+.adm-us-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.adm-us-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.adm-us-row:last-child {
+  border-bottom: 0;
+}
+.adm-us-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.adm-us-id {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.adm-us-unnamed {
+  color: var(--muted);
+  font-style: italic;
+}
+.adm-us-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.adm-us-role {
+  width: 120px;
+}
+.adm-us-row[aria-busy="true"] .adm-us-controls {
+  opacity: 0.6;
+}
+.adm-us-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--warn-soft);
+}
+.adm-us-error {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
