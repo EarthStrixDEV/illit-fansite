@@ -338,10 +338,21 @@ create trigger require_fact_sources before insert or update on member_facts
 -- Column grants cannot tell an admin from a fan (both connect as site_app),
 -- so role and ban changes go through functions that check app.is_admin().
 
+-- Nobody may lock the site out of its admin screens: the last active admin cannot be demoted or banned.
+create or replace function app.require_another_admin(p_user text) returns void
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if exists (select 1 from profiles where id = p_user and role = 'admin' and not is_banned)
+     and not exists (select 1 from profiles where id <> p_user and role = 'admin' and not is_banned) then
+    raise exception 'The last admin cannot be demoted or banned' using errcode = '23514';
+  end if;
+end $$;
+
 create or replace function app.set_user_role(p_user text, p_role user_role) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if not app.is_admin() then raise exception 'admin only' using errcode = '42501'; end if;
+  if p_role <> 'admin' then perform app.require_another_admin(p_user); end if;
   update profiles set role = p_role where id = p_user;
 end $$;
 
@@ -349,6 +360,7 @@ create or replace function app.set_user_banned(p_user text, p_banned boolean) re
 language plpgsql security definer set search_path = public as $$
 begin
   if not app.is_admin() then raise exception 'admin only' using errcode = '42501'; end if;
+  if p_banned then perform app.require_another_admin(p_user); end if;
   update profiles set is_banned = p_banned where id = p_user;
 end $$;
 

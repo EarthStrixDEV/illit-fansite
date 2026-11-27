@@ -1,12 +1,14 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { DEFAULT_NAV } from "@/lib/site";
+import { getPublicSettings } from "@/lib/settings/public";
 
-export default function PublicLayout({
+export default async function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Nav and footer text come from the CMS (Settings). An invalid or missing setting falls back to the defaults.
+  const { nav, footer } = await getPublicSettings();
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -15,11 +17,11 @@ export default function PublicLayout({
       >
         Skip to content
       </a>
-      <Navbar items={DEFAULT_NAV} />
+      <Navbar items={nav} />
       <main id="main" className="flex-1">
         {children}
       </main>
-      <Footer items={DEFAULT_NAV} />
+      <Footer items={nav} text={footer.text} />
     </div>
   );
 }

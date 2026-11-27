@@ -1796,3 +1796,96 @@
     box-shadow: 3px 3px 0 var(--pop);
   }
 }
+
+/* ---------- Prose: markdown from the CMS (pages, blog posts) ---------- */
+@layer components {
+  .prose-illit {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  .prose-illit :where(h2, h3, h4) {
+    font-family: var(--display);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 2em 0 0.6em;
+    scroll-margin-top: 88px;
+  }
+  .prose-illit :where(h2) {
+    font-size: 32px;
+  }
+  .prose-illit :where(h3) {
+    font-size: 24px;
+  }
+  .prose-illit :where(h4) {
+    font-size: 19px;
+  }
+  .prose-illit :where(p, ul, ol, blockquote, pre, hr, .prose-table) {
+    margin: 0 0 1.1em;
+  }
+  .prose-illit :where(ul, ol) {
+    padding-left: 1.4em;
+  }
+  .prose-illit :where(ul) {
+    list-style: disc;
+  }
+  .prose-illit :where(ol) {
+    list-style: decimal;
+  }
+  .prose-illit :where(li) {
+    margin: 0.3em 0;
+  }
+  .prose-illit :where(a) {
+    color: var(--pop-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-illit :where(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+  .prose-illit :where(blockquote) {
+    padding: 4px 0 4px 18px;
+    border-left: 4px solid var(--pop);
+    color: var(--muted);
+  }
+  .prose-illit :where(code) {
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+    background: var(--line);
+    font-size: 0.9em;
+  }
+  .prose-illit :where(pre) {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--sticker);
+    overflow-x: auto;
+  }
+  .prose-illit :where(pre code) {
+    padding: 0;
+    background: none;
+  }
+  .prose-illit :where(hr) {
+    border: 0;
+    border-top: 2px solid var(--line);
+  }
+  .prose-illit :where(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+  }
+  .prose-illit .prose-table {
+    overflow-x: auto;
+  }
+  .prose-illit :where(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .prose-illit :where(th, td) {
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--line);
+    text-align: left;
+  }
+}
