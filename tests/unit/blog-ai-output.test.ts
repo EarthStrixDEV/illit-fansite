@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   AiDraftSchema,
+  draftToMarkdown,
   isClean,
   reviewDraft,
   type AiContext,
@@ -49,6 +50,16 @@ describe("AiDraftSchema", () => {
     expect(
       AiDraftSchema.safeParse({ ...draft(), paragraphs: [] }).success,
     ).toBe(false);
+  });
+});
+
+describe("draftToMarkdown", () => {
+  it("joins the paragraphs with blank lines, in order", () => {
+    expect(
+      draftToMarkdown(
+        draft({ text: " one ", sourceIds: [] }, { text: "two", sourceIds: [] }),
+      ),
+    ).toBe("one\n\ntwo");
   });
 });
 

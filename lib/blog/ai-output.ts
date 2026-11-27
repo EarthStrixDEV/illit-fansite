@@ -94,6 +94,13 @@ export function reviewDraft(
   });
 }
 
+/**
+ * The post body for a draft: the paragraphs in order, separated by blank lines (the title is its own column).
+ * The review screen relies on this shape to match a body paragraph back to `ai_jobs.output.paragraphs[i]`.
+ */
+export const draftToMarkdown = (draft: AiDraft): string =>
+  draft.paragraphs.map((p) => p.text.trim()).join("\n\n");
+
 /** True when no paragraph has an issue. */
 export const isClean = (reviews: ParagraphReview[]) =>
   reviews.every((r) => r.issues.length === 0);
