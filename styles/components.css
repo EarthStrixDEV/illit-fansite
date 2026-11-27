@@ -1845,8 +1845,9 @@
     text-decoration-thickness: 2px;
   }
   .prose-illit :where(blockquote) {
-    padding: 4px 0 4px 18px;
-    border-left: 4px solid var(--pop);
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: var(--line);
     color: var(--muted);
   }
   .prose-illit :where(code) {
