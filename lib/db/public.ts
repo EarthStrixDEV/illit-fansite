@@ -2,12 +2,14 @@ import { unstable_cache } from "next/cache";
 import { withUser, type Db } from "./client";
 
 /**
- * True while `next build` runs without database credentials (a CI or local build with no secrets).
- * Production builds on Vercel always have them.
+ * True when there is no database to read and that is expected: a `next build` without secrets (CI, local),
+ * or `next dev` before a Neon branch is set up. A production server with no credentials is NOT covered:
+ * it must fail loudly instead of serving empty pages.
  */
-const buildHasNoDatabase = () =>
-  process.env.NEXT_PHASE === "phase-production-build" &&
-  !process.env.DATABASE_URL_APP;
+const noDatabaseExpected = () =>
+  !process.env.DATABASE_URL_APP &&
+  (process.env.NEXT_PHASE === "phase-production-build" ||
+    process.env.NODE_ENV !== "production");
 
 /**
  * Cached guest read for a public page. The result is tagged, so a CMS save that revalidates
@@ -15,7 +17,8 @@ const buildHasNoDatabase = () =>
  *
  * Runs as a guest (`withUser(null)`), so RLS only returns published rows.
  * `read` must return JSON-safe data: the cache stores JSON, so a Date comes back as a string.
- * In a build with no database it returns `empty` instead of failing; that page is never deployed.
+ * With no database where that is expected (see above) it returns `empty` instead of failing, so every
+ * public page still renders in local dev and in an env-less build.
  */
 export function cachedRead<A extends unknown[], T>(
   name: string,
@@ -24,7 +27,7 @@ export function cachedRead<A extends unknown[], T>(
   empty: T,
 ): (...args: A) => Promise<T> {
   return async (...args: A) => {
-    if (buildHasNoDatabase()) return empty;
+    if (noDatabaseExpected()) return empty;
     const cached = unstable_cache(
       () => withUser(null, (db) => read(db, ...args)),
       [name, ...args.map(String)],
