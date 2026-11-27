@@ -1890,3 +1890,132 @@
     text-align: left;
   }
 }
+
+/* =====================================================================================================
+ * About: the public /about page (components/about/*). Only this section belongs to About.
+ * Motion lives inside no-preference queries; the global reduced-motion rule in tokens.css backs them up.
+ * ===================================================================================================== */
+@layer components {
+  /* ---------- Timeline ("Our story so far") ---------- */
+  .about-tl {
+    display: flex;
+    flex-direction: column;
+    max-width: 780px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .about-tl-item {
+    display: grid;
+    grid-template-columns: 132px 24px minmax(0, 1fr);
+    grid-template-areas: "when rail body";
+    column-gap: 16px;
+  }
+  .about-tl-when {
+    grid-area: when;
+    padding-top: 2px;
+    color: var(--pop-ink);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: right;
+  }
+  .about-tl-rail {
+    grid-area: rail;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .about-tl-dot {
+    display: block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    border: 3px solid var(--ink);
+    border-radius: 5px;
+    box-sizing: border-box;
+    transform: rotate(45deg);
+  }
+  .about-tl-line {
+    flex: 1;
+    width: 3px;
+    background: var(--line);
+  }
+  .about-tl-item:last-child .about-tl-line {
+    display: none;
+  }
+  .about-tl-body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding-bottom: 20px;
+  }
+  .about-tl-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+  }
+  .about-tl-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--pop-ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .about-tl-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  /* On a phone the date sits above the title instead of in its own column. */
+  @media (max-width: 560px) {
+    .about-tl-item {
+      grid-template-columns: 24px minmax(0, 1fr);
+      grid-template-areas:
+        "rail when"
+        "rail body";
+    }
+    .about-tl-when {
+      text-align: left;
+    }
+  }
+
+  /* ---------- Official link cards (real links) ---------- */
+  .about-link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 20px;
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: var(--sticker);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .about-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid #1e1b3a;
+    border-radius: 14px;
+    box-sizing: border-box;
+    color: #1e1b3a;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .about-link {
+      transition: transform 250ms var(--spring);
+    }
+    .about-link:is(:hover, :focus-visible) {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+  }
+}
