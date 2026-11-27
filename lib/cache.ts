@@ -32,6 +32,13 @@ export const eventTags = () => [TAG.events, TAG.home];
 /** Everything that shows photos: /photo, and member pages (their gallery carries TAG.photos too). */
 export const photoTags = () => [TAG.photos];
 
+/** Everything that shows a post: /blog, the home page's latest post and the post's own page. */
+export const postTags = (...slugs: string[]) => [
+  TAG.posts,
+  TAG.home,
+  ...slugs.map(TAG.post),
+];
+
 /** A tag is a known name, or a `member:slug` / `post:slug` page tag. */
 export function isKnownTag(tag: string): boolean {
   const fixed = Object.entries(TAG)

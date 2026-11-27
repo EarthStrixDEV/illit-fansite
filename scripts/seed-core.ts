@@ -9,8 +9,10 @@ import {
   memberFacts,
   members,
   siteSettings,
+  tags,
   tracks,
 } from "../lib/db/schema";
+import { BLOG_TAGS } from "../lib/blog/types";
 import type * as schema from "../lib/db/schema";
 
 type SeedDb = PgDatabase<PgQueryResultHKT, typeof schema>;
@@ -184,6 +186,11 @@ export async function seed(db: SeedDb) {
       })),
     );
   }
+
+  await db
+    .insert(tags)
+    .values(BLOG_TAGS.map((t) => ({ slug: t.slug, name: t.name })))
+    .onConflictDoNothing({ target: tags.slug });
 
   await db
     .insert(siteSettings)

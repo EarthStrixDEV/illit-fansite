@@ -178,8 +178,16 @@ create table ai_jobs (
   post_id uuid references posts on delete set null,
   state text not null default 'pending' check (state in ('pending', 'drafted', 'approved', 'rejected', 'failed')),
   error text,
+  -- What the model was given (AiContext) and what it returned (the validated draft with per-paragraph source ids).
+  -- The review screen reads these to show each paragraph next to the facts it claims to rest on.
+  context jsonb,
+  output jsonb,
   created_at timestamptz not null default now()
 );
+
+-- Public blog: the list sorts by published_at, and the tag filter joins from the tag side.
+create index posts_published_idx on posts (published_at desc) where status = 'published';
+create index post_tags_tag_idx on post_tags (tag_id);
 
 create table events (
   id uuid primary key default gen_random_uuid(),
@@ -362,6 +370,25 @@ begin
   if not app.is_admin() then raise exception 'admin only' using errcode = '42501'; end if;
   if p_banned then perform app.require_another_admin(p_user); end if;
   update profiles set is_banned = p_banned where id = p_user;
+end $$;
+
+-- Approving or rejecting an AI draft is an editor job, but ai_jobs writes stay admin-only,
+-- so the review goes through a function that only moves a job between the three review states.
+create or replace function app.review_ai_job(p_job uuid, p_state text) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  v_state text;
+begin
+  if not app.is_editor() then raise exception 'editor only' using errcode = '42501'; end if;
+  if p_state not in ('drafted', 'approved', 'rejected') then
+    raise exception 'invalid review state: %', p_state using errcode = '22023';
+  end if;
+  select state into v_state from ai_jobs where id = p_job for update;
+  if not found then raise exception 'ai job not found' using errcode = 'P0002'; end if;
+  if v_state not in ('drafted', 'approved', 'rejected') then
+    raise exception 'a % job cannot be reviewed', v_state using errcode = '22023';
+  end if;
+  update ai_jobs set state = p_state where id = p_job;
 end $$;
 
 -- A media row is public only while published content uses it.

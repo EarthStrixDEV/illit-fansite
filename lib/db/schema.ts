@@ -196,6 +196,8 @@ export const aiJobs = pgTable("ai_jobs", {
   postId: uuid("post_id").references(() => posts.id, { onDelete: "set null" }),
   state: text("state").notNull().default("pending"),
   error: text("error"),
+  context: jsonb("context"),
+  output: jsonb("output"),
   createdAt: createdAt(),
 });
 
