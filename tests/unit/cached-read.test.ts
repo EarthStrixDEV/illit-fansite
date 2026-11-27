@@ -1,7 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cachedRead } from "@/lib/db/public";
 
-vi.mock("next/cache", () => ({ unstable_cache: (fn: () => unknown) => fn }));
+const cacheOptions: unknown[] = [];
+vi.mock("next/cache", () => ({
+  unstable_cache: (fn: () => unknown, _key: unknown, options: unknown) => {
+    cacheOptions.push(options);
+    return fn;
+  },
+}));
 vi.mock("@/lib/db/client", () => ({
   withUser: () => Promise.reject(new Error("the database was called")),
 }));
@@ -37,6 +43,17 @@ describe("cachedRead without a database", () => {
   it("fails loudly on a production server with no credentials", async () => {
     vi.stubEnv("NODE_ENV", "production");
     await expect(read()).rejects.toThrow(/database was called/);
+  });
+
+  it("passes a time-based expiry to the cache when asked, for posts scheduled by the clock", async () => {
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("DATABASE_URL_APP", "postgres://example");
+    const timed = cachedRead("timed", ["t"], async () => 1, 0, {
+      revalidate: 300,
+    });
+    cacheOptions.length = 0;
+    await expect(timed()).rejects.toThrow(/database was called/);
+    expect(cacheOptions).toEqual([{ tags: ["t"], revalidate: 300 }]);
   });
 
   it("reads the database whenever credentials exist", async () => {

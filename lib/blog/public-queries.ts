@@ -360,6 +360,8 @@ export async function loadBlogPost(
 
 // ---------- The pages' cached reads ----------
 // A post save revalidates TAG.posts (and the post's own tag), so these refresh when a post is published or edited.
+// A post scheduled for later goes public by the clock, with no save at that moment, so every read also expires by time.
+const SCHEDULE_REFRESH = { revalidate: 300 };
 
 /** The first page for a view. Arguments are plain values because they become part of the cache key. */
 export const getFirstBlogPage = cachedRead(
@@ -368,6 +370,7 @@ export const getFirstBlogPage = cachedRead(
   (db, tag: string | null, exclude: string | null, limit: number) =>
     loadBlogPage(db, { tag, q: null, exclude, cursor: null, limit }),
   EMPTY_PAGE,
+  SCHEDULE_REFRESH,
 );
 
 export const getBlogTags = cachedRead(
@@ -375,6 +378,7 @@ export const getBlogTags = cachedRead(
   [TAG.posts],
   loadBlogTags,
   [] as BlogTagCount[],
+  SCHEDULE_REFRESH,
 );
 
 export const getBlogCalendar = cachedRead(
@@ -382,6 +386,7 @@ export const getBlogCalendar = cachedRead(
   [TAG.posts],
   loadBlogCalendar,
   { month: "", days: [] } as BlogCalendar,
+  SCHEDULE_REFRESH,
 );
 
 /** One post's page. A member save refreshes it too, because the post links to the member. */
@@ -390,6 +395,7 @@ export const getBlogPost = cachedRead(
   (slug: string) => [...postTagKeys(slug), TAG.members],
   loadBlogPost,
   null as BlogPost | null,
+  SCHEDULE_REFRESH,
 );
 
 const getSlugs = cachedRead(
@@ -397,6 +403,7 @@ const getSlugs = cachedRead(
   [TAG.posts],
   loadBlogSlugs,
   [] as string[],
+  SCHEDULE_REFRESH,
 );
 
 /** For `generateStaticParams`. Empty when there is no database (a build or dev server without credentials). */
