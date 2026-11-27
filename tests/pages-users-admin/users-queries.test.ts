@@ -28,9 +28,10 @@ const as = <T>(user: string, fn: (db: UsersDb) => Promise<T>) =>
 
 const roleOf = async (id: string) =>
   (
-    await pg.query<{ role: string }>("select role from profiles where id = $1", [
-      id,
-    ])
+    await pg.query<{ role: string }>(
+      "select role from profiles where id = $1",
+      [id],
+    )
   ).rows[0].role;
 
 describe("listUsers", () => {
@@ -56,9 +57,9 @@ describe("listUsers", () => {
     expect((await as(ADMIN, (db) => listUsers(db, { q: "%" }))).items).toEqual(
       [],
     );
-    expect(
-      (await as(ADMIN, (db) => listUsers(db, { q: "u_" }))).items,
-    ).toEqual([]);
+    expect((await as(ADMIN, (db) => listUsers(db, { q: "u_" }))).items).toEqual(
+      [],
+    );
   });
 
   it("caps the list and says when more users match", async () => {
@@ -99,7 +100,9 @@ describe("setRole", () => {
   });
 
   it("does not count a banned admin as another admin", async () => {
-    await pg.exec(`update profiles set is_banned = true where id = '${ADMIN2}'`);
+    await pg.exec(
+      `update profiles set is_banned = true where id = '${ADMIN2}'`,
+    );
     const result = await as(ADMIN, (db) => setRole(db, ADMIN, "editor"));
     expect(result.status).toBe("conflict");
   });

@@ -78,11 +78,12 @@ export function UsersSection() {
     });
     try {
       const updated = await change();
-      setList((l) =>
-        l && {
-          ...l,
-          items: l.items.map((u) => (u.id === updated.id ? updated : u)),
-        },
+      setList(
+        (l) =>
+          l && {
+            ...l,
+            items: l.items.map((u) => (u.id === updated.id ? updated : u)),
+          },
       );
       flash(done(updated));
     } catch (e) {
@@ -171,7 +172,8 @@ export function UsersSection() {
                   run(
                     u,
                     () => changeBanned(u.id, banned),
-                    (x) => `${nameOf(x)} ${x.isBanned ? "banned" : "unbanned"}.`,
+                    (x) =>
+                      `${nameOf(x)} ${x.isBanned ? "banned" : "unbanned"}.`,
                   )
                 }
               />

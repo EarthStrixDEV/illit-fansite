@@ -32,8 +32,9 @@ const jsonInit = (method: string, body: unknown): RequestInit => ({
 
 export const fetchPages = () => request<AdminPageList>("/api/admin/pages");
 
-export const createPage = (body: Partial<PageBody> & Pick<PageBody, "slug" | "title">) =>
-  request<AdminPage>("/api/admin/pages", jsonInit("POST", body));
+export const createPage = (
+  body: Partial<PageBody> & Pick<PageBody, "slug" | "title">,
+) => request<AdminPage>("/api/admin/pages", jsonInit("POST", body));
 
 export const updatePage = (id: string, body: Partial<PageBody>) =>
   request<AdminPage>(`/api/admin/pages/${id}`, jsonInit("PATCH", body));

@@ -343,7 +343,11 @@ export function LinkListEditor({
           Add {noun}
         </button>
         {actions}
-        {full && <span className="adm-hint">Up to {maxRows} {noun}s.</span>}
+        {full && (
+          <span className="adm-hint">
+            Up to {maxRows} {noun}s.
+          </span>
+        )}
         {!full && minRows > 0 && rows.length <= minRows && (
           <span className="adm-hint">
             Keep at least {minRows === 1 ? "one" : minRows} {noun}.

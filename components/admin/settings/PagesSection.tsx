@@ -2,12 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ABOUT_SLUG, type AdminPage } from "@/lib/pages/admin-view";
-import {
-  createPage,
-  deletePage,
-  fetchPages,
-  updatePage,
-} from "./pages/api";
+import { createPage, deletePage, fetchPages, updatePage } from "./pages/api";
 import {
   emptyDraft,
   isDirty,
@@ -223,7 +218,11 @@ export function PagesSection() {
         loadError ? (
           <div className="adm-pg-empty" role="alert">
             <span className="adm-m-error">{loadError}</span>
-            <button type="button" className="adm-btn" onClick={() => setReloadKey((k) => k + 1)}>
+            <button
+              type="button"
+              className="adm-btn"
+              onClick={() => setReloadKey((k) => k + 1)}
+            >
               Try again
             </button>
           </div>

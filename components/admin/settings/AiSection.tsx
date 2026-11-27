@@ -2,11 +2,7 @@
 
 import Link from "next/link";
 import { useId } from "react";
-import {
-  AI_TOPIC_LABEL,
-  AI_TOPICS,
-  type AiTopic,
-} from "@/lib/settings/schema";
+import { AI_TOPIC_LABEL, AI_TOPICS, type AiTopic } from "@/lib/settings/schema";
 import { SectionFrame } from "./SectionFrame";
 import { SettingForm } from "./SettingForm";
 import { plainAdapter, useSettingForm } from "./use-settings";

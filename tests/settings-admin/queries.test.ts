@@ -50,7 +50,10 @@ describe("readAllSettings", () => {
     await putRaw(pg, "nav", [{ label: "x", href: "javascript:alert(1)" }]);
     await putRaw(pg, "photo_layout", "carousel");
     const all = await asAdmin((db) => readAllSettings(db));
-    expect(all.footer).toEqual({ value: SETTING_DEFAULTS.footer, stored: false });
+    expect(all.footer).toEqual({
+      value: SETTING_DEFAULTS.footer,
+      stored: false,
+    });
     expect(all.nav).toEqual({ value: SETTING_DEFAULTS.nav, stored: false });
     expect(all.photo_layout).toEqual({
       value: SETTING_DEFAULTS.photo_layout,
@@ -99,7 +102,9 @@ describe("saveSetting", () => {
 
   it("refuses an invalid value before writing anything", async () => {
     await expect(
-      asAdmin((db) => saveSetting(db, "footer", { text: "No disclaimer here" })),
+      asAdmin((db) =>
+        saveSetting(db, "footer", { text: "No disclaimer here" }),
+      ),
     ).rejects.toThrow();
     await expect(
       asAdmin((db) =>

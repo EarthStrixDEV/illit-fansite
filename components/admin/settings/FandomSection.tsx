@@ -1,10 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import {
-  SETTING_DEFAULTS,
-  type SettingValue,
-} from "@/lib/settings/schema";
+import { SETTING_DEFAULTS, type SettingValue } from "@/lib/settings/schema";
 import { SectionFrame } from "./SectionFrame";
 import { SettingForm } from "./SettingForm";
 import { useSettingForm, type SettingAdapter } from "./use-settings";
@@ -87,7 +84,11 @@ export function FandomSection() {
               value={draft.nameNative}
               onChange={(e) => patch({ nameNative: e.target.value })}
               aria-invalid={!!errors.name_native}
-              aria-describedby={describe("name_native", "native", id("native-hint"))}
+              aria-describedby={describe(
+                "name_native",
+                "native",
+                id("native-hint"),
+              )}
               autoComplete="off"
             />
             <span id={id("native-hint")} className="adm-hint">

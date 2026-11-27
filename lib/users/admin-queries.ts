@@ -90,7 +90,8 @@ async function change(
     await db.execute(sql`rollback to savepoint change_user`);
     const err = pgError(e);
     if (err?.code === "42501") return { status: "forbidden" };
-    if (err?.code === "23514") return { status: "conflict", message: err.message };
+    if (err?.code === "23514")
+      return { status: "conflict", message: err.message };
     throw e;
   }
   const [after] = await db.select().from(profiles).where(eq(profiles.id, id));

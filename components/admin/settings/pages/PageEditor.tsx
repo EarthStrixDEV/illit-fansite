@@ -16,12 +16,7 @@ import {
   hasRawHtml,
   type AdminPage,
 } from "@/lib/pages/admin-view";
-import {
-  withSlug,
-  withTitle,
-  type DraftErrors,
-  type PageDraft,
-} from "./draft";
+import { withSlug, withTitle, type DraftErrors, type PageDraft } from "./draft";
 
 type Tab = "write" | "preview";
 
@@ -262,7 +257,10 @@ export function PageEditor({
           </span>
         )}
         {rawHtml && (
-          <span className="adm-badge adm-badge-warn adm-s-missing" role="status">
+          <span
+            className="adm-badge adm-badge-warn adm-s-missing"
+            role="status"
+          >
             This page has HTML tags. The site shows them as plain text instead
             of rendering them. Use markdown instead.
           </span>

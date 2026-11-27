@@ -30,4 +30,5 @@ export type AdminUserList = {
 };
 
 /** The first 8 characters of an id, enough to tell users apart. */
-export const shortId = (id: string) => (id.length > 8 ? `${id.slice(0, 8)}…` : id);
+export const shortId = (id: string) =>
+  id.length > 8 ? `${id.slice(0, 8)}…` : id;

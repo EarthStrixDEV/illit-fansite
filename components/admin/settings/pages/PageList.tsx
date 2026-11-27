@@ -54,7 +54,9 @@ export function PageList({ items, selectedId, onSelect }: Props) {
                   /{p.slug}
                 </td>
                 <td>
-                  <span className={`adm-badge adm-badge-${STATUS_TONE[p.status]}`}>
+                  <span
+                    className={`adm-badge adm-badge-${STATUS_TONE[p.status]}`}
+                  >
                     {STATUS_LABEL[p.status]}
                   </span>
                 </td>

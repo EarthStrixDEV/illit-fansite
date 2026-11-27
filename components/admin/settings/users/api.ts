@@ -1,10 +1,11 @@
-import type { AdminUser, AdminUserList, UserRole } from "@/lib/users/admin-view";
+import type {
+  AdminUser,
+  AdminUserList,
+  UserRole,
+} from "@/lib/users/admin-view";
 import { ApiError } from "../../media/api";
 
-async function request<T>(
-  url: string,
-  init?: RequestInit,
-): Promise<T> {
+async function request<T>(url: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
     res = await fetch(url, init);

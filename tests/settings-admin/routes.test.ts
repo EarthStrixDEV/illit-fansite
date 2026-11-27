@@ -122,7 +122,10 @@ describe("GET", () => {
     expect(res.status).toBe(200);
     const { settings } = (await res.json()) as AdminSettingsResponse;
     expect(settings.site_name).toEqual({ value: "My Hub", stored: true });
-    expect(settings.nav).toEqual({ value: SETTING_DEFAULTS.nav, stored: false });
+    expect(settings.nav).toEqual({
+      value: SETTING_DEFAULTS.nav,
+      stored: false,
+    });
     expect(Object.keys(settings)).toHaveLength(9);
   });
 });
@@ -147,7 +150,11 @@ describe("PUT", () => {
       { label: "Spotify", href: "https://open.spotify.com/artist/x" },
     ];
     expect((await put({ key: "nav", value: nav })).status).toBe(200);
-    const fandom = { name: "GLLIT", color: "#ff8cc0", debut_date: "2024-03-25" };
+    const fandom = {
+      name: "GLLIT",
+      color: "#ff8cc0",
+      debut_date: "2024-03-25",
+    };
     expect((await put({ key: "fandom", value: fandom })).status).toBe(200);
     expect((await put({ key: "ai_topics", value: ["schedule"] })).status).toBe(
       200,
@@ -194,17 +201,23 @@ describe("PUT", () => {
     ["an unknown ai topic", { key: "ai_topics", value: ["gossip"] }],
     ["a short prompt", { key: "ai_prompt", value: "short" }],
   ];
-  it.each(rejects)("answers 400 with issues for %s and writes nothing", async (_, body) => {
-    const res = await put(body);
-    expect(res.status).toBe(400);
-    const json = (await res.json()) as { error: string; issues: SettingIssue[] };
-    expect(json.error).toBeTruthy();
-    expect(json.issues.length).toBeGreaterThan(0);
-    expect(
-      (await pg.query("select 1 from site_settings")).rows,
-    ).toHaveLength(0);
-    expect(revalidate).not.toHaveBeenCalled();
-  });
+  it.each(rejects)(
+    "answers 400 with issues for %s and writes nothing",
+    async (_, body) => {
+      const res = await put(body);
+      expect(res.status).toBe(400);
+      const json = (await res.json()) as {
+        error: string;
+        issues: SettingIssue[];
+      };
+      expect(json.error).toBeTruthy();
+      expect(json.issues.length).toBeGreaterThan(0);
+      expect((await pg.query("select 1 from site_settings")).rows).toHaveLength(
+        0,
+      );
+      expect(revalidate).not.toHaveBeenCalled();
+    },
+  );
 
   it("points an issue at the field that failed", async () => {
     const res = await put({

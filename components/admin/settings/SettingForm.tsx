@@ -47,9 +47,7 @@ export function SettingForm({
   // After an invalid Save the errors have rendered: move to the first field that has one.
   useEffect(() => {
     if (focusTick === 0) return;
-    root.current
-      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
-      ?.focus();
+    root.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [focusTick]);
 
   const failed = forms.find((f) => f.status === "error");

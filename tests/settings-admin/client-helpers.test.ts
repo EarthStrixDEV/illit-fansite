@@ -48,9 +48,9 @@ describe("issue messages", () => {
   it("turns zod's stock size messages into plain ones, by field", () => {
     expect(issueMap(issuesOf("footer", { text: "" })).text).toBe("Required");
     expect(
-      issueMap(issuesOf("social_links", [{ label: "", url: "https://x.test" }]))[
-        "0.label"
-      ],
+      issueMap(
+        issuesOf("social_links", [{ label: "", url: "https://x.test" }]),
+      )["0.label"],
     ).toBe("Required");
     expect(issueMap(issuesOf("site_name", "x".repeat(81)))[""]).toBe(
       "Use 80 characters or fewer",

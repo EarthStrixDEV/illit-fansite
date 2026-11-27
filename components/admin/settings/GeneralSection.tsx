@@ -83,7 +83,9 @@ export function GeneralSection() {
                 <Tick ok={c.ok} />
                 <span>
                   {c.label}
-                  <span className="sr-only">{c.ok ? " (done)" : " (missing)"}</span>
+                  <span className="sr-only">
+                    {c.ok ? " (done)" : " (missing)"}
+                  </span>
                 </span>
               </li>
             ))}

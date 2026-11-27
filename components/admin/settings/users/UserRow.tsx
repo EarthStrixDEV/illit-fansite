@@ -29,7 +29,11 @@ export function UserRow({ user, busy, error, onRole, onBan }: Props) {
     <li className="adm-us-row" aria-busy={busy}>
       <div className="adm-us-main">
         <div className="adm-us-id">
-          <span className={user.displayName?.trim() ? "font-semibold" : "adm-us-unnamed"}>
+          <span
+            className={
+              user.displayName?.trim() ? "font-semibold" : "adm-us-unnamed"
+            }
+          >
             {name}
           </span>
           <span className="adm-m-sub adm-mono" title={user.id}>
@@ -76,7 +80,11 @@ export function UserRow({ user, busy, error, onRole, onBan }: Props) {
       </div>
 
       {confirming && (
-        <div className="adm-us-confirm" role="group" aria-label={`Confirm for ${name}`}>
+        <div
+          className="adm-us-confirm"
+          role="group"
+          aria-label={`Confirm for ${name}`}
+        >
           <span className="text-[13px]">
             {user.isBanned
               ? `Let ${name} use the site again?`

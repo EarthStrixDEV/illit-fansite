@@ -23,9 +23,15 @@ const slug = z
 
 const bodyMd = z
   .string({ error: "Body must be text" })
-  .max(BODY_MAX, `The page is longer than ${BODY_MAX.toLocaleString("en")} characters`)
+  .max(
+    BODY_MAX,
+    `The page is longer than ${BODY_MAX.toLocaleString("en")} characters`,
+  )
   // Postgres text cannot hold a NUL character.
-  .refine((v) => !v.includes("\u0000"), "The page contains an invalid character");
+  .refine(
+    (v) => !v.includes("\u0000"),
+    "The page contains an invalid character",
+  );
 
 const fields = {
   slug,
