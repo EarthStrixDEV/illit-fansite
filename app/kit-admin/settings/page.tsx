@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { AiSection } from "@/components/admin/settings/AiSection";
 import { FandomSection } from "@/components/admin/settings/FandomSection";
 import { GeneralSection } from "@/components/admin/settings/GeneralSection";
+import { HeroSection } from "@/components/admin/settings/HeroSection";
 import { NavigationSection } from "@/components/admin/settings/NavigationSection";
 import { PagesSection } from "@/components/admin/settings/PagesSection";
 import { PhotosSection } from "@/components/admin/settings/PhotosSection";
@@ -35,6 +36,7 @@ export default function KitAdminSettingsPage() {
       <FandomSection />
       <PhotosSection />
       <AiSection />
+      <HeroSection />
       <PagesSection />
       <UsersSection />
     </AdminShell>
