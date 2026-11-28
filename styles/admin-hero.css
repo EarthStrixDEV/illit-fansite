@@ -1,0 +1,86 @@
+/* Settings: Hero slides (.adm-hero-*). The editor reuses .adm-pg-editor and the .adm-m-* form pieces. Imported after admin.css. */
+
+.adm-hero-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.adm-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.adm-hero-row:last-child {
+  border-bottom: 0;
+}
+.adm-hero-row-sel {
+  background: var(--acc-soft);
+}
+.adm-hero-row-drag {
+  position: relative;
+  z-index: 5;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.adm-hero-order {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.adm-hero-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.adm-hero-handle:active {
+  cursor: grabbing;
+}
+.adm-hero-thumb {
+  width: 120px;
+  flex: none;
+}
+.adm-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.adm-hero-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.adm-hero-edit {
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  /* Narrow screens reorder with the arrow buttons; a touch drag fights page scrolling. */
+  .adm-hero-handle {
+    display: none;
+  }
+  .adm-hero-row {
+    flex-wrap: wrap;
+    padding: 12px 8px;
+  }
+  .adm-hero-thumb {
+    width: 96px;
+  }
+  .adm-hero-text {
+    flex-basis: calc(100% - 96px - 12px);
+  }
+  .adm-hero-order {
+    order: 3;
+  }
+  .adm-hero-edit {
+    order: 4;
+    margin-left: auto;
+  }
+}

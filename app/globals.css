@@ -4,6 +4,7 @@
 @import "../styles/admin.css";
 @import "../styles/admin-pages-users.css";
 @import "../styles/admin-blog.css";
+@import "../styles/admin-hero.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
