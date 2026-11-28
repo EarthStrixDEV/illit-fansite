@@ -1,7 +1,21 @@
-export default function Home() {
-  return (
-    <div className="flex min-h-[60vh] items-center justify-center p-8">
-      <h1 className="font-display text-5xl font-black">ILLIT fan site</h1>
-    </div>
-  );
+import type { Metadata } from "next";
+import { HomeView } from "@/components/home/HomeView";
+import { getHome } from "@/lib/home/queries";
+import { homeTitle } from "@/lib/home/view";
+import { getPublicSettings } from "@/lib/settings/public";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { site_name, fandom } = await getPublicSettings();
+  return {
+    title: { absolute: homeTitle(site_name) },
+    description: `Unofficial fan site for ILLIT and ${fandom.name}: music, members, tour dates and fan notes. Not affiliated with BELIFT LAB.`,
+  };
+}
+
+export default async function Home() {
+  const [data, { fandom }] = await Promise.all([
+    getHome(),
+    getPublicSettings(),
+  ]);
+  return <HomeView data={data} fandomName={fandom.name} />;
 }

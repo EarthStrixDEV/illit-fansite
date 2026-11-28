@@ -1,0 +1,115 @@
+/* Public home page (/ and /kit-home). Tokens come from tokens.css; layout uses Tailwind utilities in the components.
+   Only what utilities cannot say lives here. Imported by the home components, not by globals.css. */
+@keyframes home-wobble {
+  0%,
+  100% {
+    transform: rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: rotate(calc(var(--tilt, 0deg) + 6deg)) translateY(-6px);
+  }
+}
+@keyframes home-drift {
+  from {
+    transform: translateX(-160px);
+  }
+  to {
+    transform: translateX(1100px);
+  }
+}
+
+@layer components {
+  /* ---------- Hero collage: five tilted polaroids ---------- */
+  .home-polaroid {
+    position: absolute;
+    width: 170px;
+    padding: 10px 10px 34px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(30, 27, 58, 0.16);
+    transform: rotate(var(--tilt, 0deg));
+    color: #1e1b3a;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .home-polaroid {
+      animation: home-wobble 5s ease-in-out infinite;
+    }
+  }
+
+  /* ---------- Photocard row ---------- */
+  .home-pcgrid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 1100px) {
+    .home-pcgrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* Phones: one swipeable row, so five tall cards never become five screens. */
+  @media (max-width: 640px) {
+    .home-pcgrid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+    }
+    .home-pcgrid > * {
+      flex: 0 0 200px;
+      scroll-snap-align: start;
+    }
+  }
+
+  /* ---------- Title tracks widget ---------- */
+  .home-vinyl {
+    width: 110px;
+    height: 110px;
+    flex: none;
+    border-radius: 50%;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .home-vinyl {
+      animation: spin 6s linear infinite;
+      animation-play-state: paused;
+    }
+    .home-vinyl[data-spin="true"] {
+      animation-play-state: running;
+    }
+  }
+  .home-trow {
+    display: grid;
+    grid-template-columns: 32px 44px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    min-height: 56px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .home-trow:hover {
+    background: var(--line);
+  }
+  .home-trow[aria-current="true"] {
+    background: var(--pop);
+    color: var(--on-bright);
+    font-weight: 700;
+  }
+
+  /* ---------- Mini city teaser ---------- */
+  .home-cloud {
+    animation: home-drift 40s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-cloud {
+      animation: none;
+    }
+  }
+}
