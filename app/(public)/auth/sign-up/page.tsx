@@ -4,13 +4,19 @@ import { AuthCard } from "@/components/auth/AuthCard";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { getSessionUserId } from "@/lib/auth";
 import { safeRedirect } from "@/lib/safe-redirect";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Create account",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Create account",
+    path: "/auth/sign-up",
+    description:
+      "Create an account for the fan club of this unofficial ILLIT fan site.",
+    noindex: true,
+  });
+}
 
 export default async function SignUpPage({
   searchParams,

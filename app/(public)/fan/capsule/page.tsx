@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CapsuleStudio } from "@/components/fan/capsule/CapsuleStudio";
 import { loadCapsulePage, type CapsulePageData } from "@/lib/fan/capsule-page";
 import { requireFanUser } from "@/lib/fan/session";
 
-export const metadata: Metadata = {
-  title: "Time capsule | ILLIT Fan Site (unofficial)",
-  description:
-    "Write a letter to the fandom or to your future self, seal it, and open it on the next debut anniversary. An unofficial fan site.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Fan Club pages are login-gated, so search engines get nothing from them.
+  return pageMetadata({
+    title: "Time capsule",
+    path: "/fan/capsule",
+    description:
+      "Write a letter to the fandom or to your future self, seal it, and open it on the next debut anniversary. An unofficial fan site.",
+    noindex: true,
+  });
+}
 
 // Personal and time based (days left, locked or opened): rendered per request.
 export const dynamic = "force-dynamic";

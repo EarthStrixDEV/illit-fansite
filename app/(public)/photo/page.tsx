@@ -10,15 +10,17 @@ import {
   ENDLESS_PAGE_SIZE,
   viewFromParams,
 } from "@/lib/photos/public-view";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { total } = await getPhotoFilters();
   const count =
     total > 0 ? `${total} ${total === 1 ? "photo" : "photos"}: ` : "";
-  return {
-    title: "Photos | ILLIT Fan Site (unofficial)",
+  return pageMetadata({
+    title: "Photos",
+    path: "/photo",
     description: `${count}ILLIT's concept photos, teasers and stage shots grouped by era, in five layouts. Every photo shows its credit and links to its source. An unofficial fan site.`,
-  };
+  });
 }
 
 /**

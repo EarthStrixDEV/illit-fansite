@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { RoomView } from "@/components/fan/room/RoomView";
 import { withUser } from "@/lib/db/client";
 import { requireFanUser } from "@/lib/fan/session";
@@ -6,12 +7,16 @@ import { readMyRoom, type MyRoom } from "@/lib/fan/room-queries";
 import { getPublicSettings } from "@/lib/settings/public";
 import { EmptyState } from "@/components/ui/EmptyState";
 
-export const metadata: Metadata = {
-  title: "My room | ILLIT Fan Site (unofficial)",
-  description:
-    "Your own room in the GLLIT fan club, furnished with items you earned. Unofficial fan site, not affiliated with BELIFT LAB, HYBE or ILLIT.",
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Fan Club pages are login-gated, so search engines get nothing from them.
+  return pageMetadata({
+    title: "My room",
+    path: "/fan/room",
+    description:
+      "Your own room in the GLLIT fan club, furnished with items you earned. Unofficial fan site, not affiliated with BELIFT LAB, HYBE or ILLIT.",
+    noindex: true,
+  });
+}
 
 // Personal page: it reads the signed-in fan's own rows on every request.
 export const dynamic = "force-dynamic";

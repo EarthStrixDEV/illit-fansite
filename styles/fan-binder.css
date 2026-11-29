@@ -58,7 +58,12 @@
   }
   .fan-binder-tally-num[data-tone="have"],
   .fan-binder-have {
-    color: #2e9b6e;
+    /* 5.7:1 on white; the dark theme gets a lighter green below (6.7:1 on the dark surface). */
+    color: #1a7550;
+  }
+  .dark .fan-binder-tally-num[data-tone="have"],
+  .dark .fan-binder-have {
+    color: #3fbf8c;
   }
   .fan-binder-tally-num[data-tone="want"],
   .fan-binder-want {

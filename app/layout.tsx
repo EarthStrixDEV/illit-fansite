@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Caveat, IBM_Plex_Sans_KR, Rubik } from "next/font/google";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { ToastProvider } from "@/components/ui/Toast";
+import { siteOrigin, siteTitle } from "@/lib/seo";
+import { getPublicSettings } from "@/lib/settings/public";
 import "./globals.css";
 
 const rubik = Rubik({
@@ -25,11 +27,29 @@ const caveat = Caveat({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "ILLIT Fan Site (unofficial)",
-  description:
-    "Unofficial fan site for ILLIT and GLLIT. Not affiliated with BELIFT LAB.",
-};
+const DESCRIPTION =
+  "Unofficial fan site for ILLIT and GLLIT. Not affiliated with BELIFT LAB.";
+
+// The site name comes from Settings. Pages set their own title with `pageMetadata` (lib/seo.ts), which also adds
+// the canonical URL and the social cards; this is the fallback for pages that set none.
+export async function generateMetadata(): Promise<Metadata> {
+  const { site_name } = await getPublicSettings();
+  const name = siteTitle(site_name);
+  return {
+    metadataBase: siteOrigin(),
+    title: name,
+    description: DESCRIPTION,
+    applicationName: name,
+    openGraph: {
+      type: "website",
+      title: name,
+      description: DESCRIPTION,
+      siteName: name,
+      locale: "en_US",
+    },
+    twitter: { card: "summary_large_image", title: name },
+  };
+}
 
 // Runs before first paint so the saved (or system) theme shows without a flash.
 const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}`;

@@ -121,13 +121,21 @@ export function RoomStudio({
                     aria-pressed={item.placed}
                     aria-label={`${item.name}: ${item.placed ? "remove from room" : "place in room"}`}
                     className={cx(
-                      "flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] border border-line px-3 py-2 text-left text-ink transition-colors disabled:cursor-wait disabled:opacity-70",
-                      item.placed ? "bg-blush" : "bg-surface",
+                      "flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] border border-line px-3 py-2 text-left transition-colors disabled:cursor-wait disabled:opacity-70",
+                      // The blush fill stays light in dark mode, so a placed item uses fixed dark text.
+                      item.placed
+                        ? "bg-blush text-[#1e1b3a]"
+                        : "bg-surface text-ink",
                     )}
                   >
                     <span className="flex min-w-0 flex-col gap-0.5">
                       <span className="font-semibold">{item.name}</span>
-                      <span className="text-xs text-muted">
+                      <span
+                        className={cx(
+                          "text-xs",
+                          item.placed ? "text-[#5e5a78]" : "text-muted",
+                        )}
+                      >
                         {ruleText(item.rule)}
                       </span>
                     </span>

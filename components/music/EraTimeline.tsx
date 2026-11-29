@@ -13,7 +13,13 @@ export function EraTimeline({ albums }: { albums: MusicAlbum[] }) {
       >
         Era timeline
       </h2>
-      <ol role="list" className="music-scroll">
+      {/* Scrolls sideways and holds no links, so it takes focus itself and keyboard users can scroll it. */}
+      <ol
+        role="list"
+        className="music-scroll"
+        tabIndex={0}
+        aria-label="Era timeline"
+      >
         {albums.map((album) => (
           <li
             key={album.slug}

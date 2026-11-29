@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { LiveRoom } from "@/components/fan/live/LiveRoom";
 import { withUser } from "@/lib/db/client";
@@ -7,12 +8,16 @@ import { isUuid } from "@/lib/fan/live-core";
 import { getLiveView } from "@/lib/fan/live-queries";
 import { getPublicSettings } from "@/lib/settings/public";
 
-export const metadata: Metadata = {
-  title: "Comeback waiting room | ILLIT Fan Site (unofficial)",
-  description:
-    "Count down to the comeback together: a synced clock, a live online count, cheers and chat. An unofficial fan site.",
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Fan Club pages are login-gated, so search engines get nothing from them.
+  return pageMetadata({
+    title: "Comeback waiting room",
+    path: "/fan/live",
+    description:
+      "Count down to the comeback together: a synced clock, a live online count, cheers and chat. An unofficial fan site.",
+    noindex: true,
+  });
+}
 
 // Per request: the clock needs the server's time, and chat and cheers depend on who is signed in.
 export const dynamic = "force-dynamic";

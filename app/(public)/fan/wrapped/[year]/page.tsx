@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import {
   WrappedFrame,
@@ -16,10 +17,16 @@ import {
 import { getWrappedSnapshot } from "@/lib/fan/wrapped-read";
 import { getPublicSettings } from "@/lib/settings/public";
 
-export const metadata: Metadata = {
-  title: "Wrapped | ILLIT Fan Site (unofficial)",
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Fan Club pages are login-gated, so search engines get nothing from them.
+  return pageMetadata({
+    title: "Wrapped",
+    path: "/fan/wrapped",
+    description:
+      "Your year as a fan, told as a short story. An unofficial fan site.",
+    noindex: true,
+  });
+}
 // Personal and time dependent: rendered per request.
 export const dynamic = "force-dynamic";
 

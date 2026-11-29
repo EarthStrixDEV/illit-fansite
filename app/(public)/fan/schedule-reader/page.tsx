@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { NoticeReader } from "@/components/fan/notice/NoticeReader";
 import type { NoticeReaderProps } from "@/components/fan/notice/NoticeReader";
 import { withUser } from "@/lib/db/client";
@@ -6,11 +7,16 @@ import { getLatestJob, getReminderKinds } from "@/lib/fan/notice-queries";
 import { requireFanUser } from "@/lib/fan/session";
 import { hasRole } from "@/lib/roles";
 
-export const metadata: Metadata = {
-  title: "AI notice reader | ILLIT Fan Site (unofficial)",
-  description:
-    "Drop a Korean schedule notice and get the events in Korean and Thai time, ready for your calendar. An unofficial fan site.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Fan Club pages are login-gated, so search engines get nothing from them.
+  return pageMetadata({
+    title: "AI notice reader",
+    path: "/fan/schedule-reader",
+    description:
+      "Drop a Korean schedule notice and get the events in Korean and Thai time, ready for your calendar. An unofficial fan site.",
+    noindex: true,
+  });
+}
 
 // The fan's own readings: rendered per request.
 export const dynamic = "force-dynamic";

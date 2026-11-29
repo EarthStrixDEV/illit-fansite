@@ -15,7 +15,13 @@ export function RunLog({ runs }: { runs: RunRow[] }) {
       {runs.length === 0 ? (
         <p className="adm-hint p-6 text-center">No runs yet.</p>
       ) : (
-        <div className="adm-table-scroll">
+        // The table scrolls sideways on a phone and holds no controls, so the region takes focus itself.
+        <div
+          className="adm-table-scroll"
+          role="region"
+          aria-labelledby="run-log-h"
+          tabIndex={0}
+        >
           <table className="adm-table">
             <thead>
               <tr>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { BinderBoard } from "@/components/fan/binder/BinderBoard";
 import { binderApi } from "@/components/fan/binder/api-client";
 import { withUser } from "@/lib/db/client";
@@ -16,12 +17,16 @@ import type {
 } from "@/lib/fan/binder-logic";
 import { requireFanUser } from "@/lib/fan/session";
 
-export const metadata: Metadata = {
-  title: "Photocard binder | ILLIT Fan Site (unofficial)",
-  description:
-    "Track the photocards you have and want, and find fans to swap with. An unofficial fan site.",
-  robots: { index: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Fan Club pages are login-gated, so search engines get nothing from them.
+  return pageMetadata({
+    title: "Photocard binder",
+    path: "/fan/binder",
+    description:
+      "Track the photocards you have and want, and find fans to swap with. An unofficial fan site.",
+    noindex: true,
+  });
+}
 
 // Personal data (the fan's own binder and trades), so it renders per request.
 export const dynamic = "force-dynamic";
