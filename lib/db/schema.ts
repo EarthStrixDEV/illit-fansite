@@ -268,6 +268,8 @@ export const citySpots = pgTable("city_spots", {
   posY: real("pos_y").notNull(),
   posZ: real("pos_z").notNull(),
   modelId: uuid("model_id").references(() => media.id),
+  scale: real("scale").notNull().default(1),
+  colorHex: text("color_hex"),
   linkType: text("link_type"),
   linkId: uuid("link_id"),
   linkUrl: text("link_url"),

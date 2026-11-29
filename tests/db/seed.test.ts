@@ -32,7 +32,19 @@ it("seeds the five members, five eras and settings as drafts, and a rerun adds n
   expect(await count("albums where status <> 'draft'")).toBe(0);
   expect(await count("member_facts where source_url is not null")).toBe(0);
 
+  // The city: four landmarks and five member houses, all draft, each house linked to its member.
+  expect(await count("city_spots")).toBe(9);
+  expect(await count("city_spots where status <> 'draft'")).toBe(0);
+  expect(await count("city_spots where link_type = 'member'")).toBe(5);
+  expect(
+    await count(
+      "city_spots s join members m on m.id = s.link_id where s.name = 'Minju''s House' and m.slug = 'minju'",
+    ),
+  ).toBe(1);
+  expect(await count("tags")).toBe(4);
+
   expect(await seed(db)).toEqual({ members: 0, albums: 0 });
+  expect(await count("city_spots")).toBe(9);
   expect(await count("members")).toBe(5);
   expect(await count("member_facts")).toBe(5);
   expect(await count("tracks")).toBe(5);

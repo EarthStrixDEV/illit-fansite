@@ -46,7 +46,7 @@ create table media (
   width int, height int,
   alt text,
   credit text not null check (char_length(btrim(credit)) > 0),
-  kind text not null default 'photos' check (kind in ('photos', 'covers', 'graphics')),
+  kind text not null default 'photos' check (kind in ('photos', 'covers', 'graphics', 'models')),
   -- 'todo' means the license is unknown: the file stays hidden on the live site until it is set.
   license text not null default 'todo' check (license in ('own', 'licensed', 'press', 'todo')),
   source_url text,
@@ -243,8 +243,13 @@ create table city_spots (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   description text,
+  -- Ground position on the city grid (x, y in 0..10) and height above the ground (z).
   pos_x real not null, pos_y real not null, pos_z real not null,
+  -- A .glb from Media. Without one the city draws a plain building: `scale` sizes it and
+  -- `color_hex` paints it (a spot linked to a member takes that member's color when this is empty).
   model_id uuid references media,
+  scale real not null default 1 check (scale > 0 and scale <= 10),
+  color_hex text check (color_hex ~ '^#[0-9A-Fa-f]{6}$'),
   link_type text check (link_type in ('member', 'event', 'post', 'url')),
   link_id uuid,
   link_url text,

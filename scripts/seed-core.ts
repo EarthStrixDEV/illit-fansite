@@ -6,6 +6,7 @@ import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { DEFAULT_FOOTER_TEXT, DEFAULT_NAV } from "../lib/site";
 import {
   albums,
+  citySpots,
   memberFacts,
   members,
   siteSettings,
@@ -108,6 +109,90 @@ const ALBUMS = [
   },
 ];
 
+/** Centers on the 10 x 10 city grid, matching `lib/home/city-teaser.ts`. Houses are small, landmarks large. */
+const CITY_SPOTS: {
+  name: string;
+  description: string;
+  x: number;
+  y: number;
+  scale: number;
+  color?: string;
+  member?: string;
+}[] = [
+  {
+    name: "Record Store",
+    description: "Where the discography lives.",
+    x: 2,
+    y: 2,
+    scale: 2,
+    color: "#FF8CC0",
+  },
+  {
+    name: "Arena",
+    description: "Where the shows happen.",
+    x: 7.2,
+    y: 1.9,
+    scale: 3,
+    color: "#4D7CFF",
+  },
+  {
+    name: "School",
+    description: "A place to study the lore.",
+    x: 2,
+    y: 6.2,
+    scale: 2.2,
+    color: "#8BE8D4",
+  },
+  {
+    name: "Café",
+    description: "A quiet corner for fan notes.",
+    x: 7.4,
+    y: 7.2,
+    scale: 1.7,
+    color: "#FFE66D",
+  },
+  {
+    name: "Yunah's House",
+    description: "",
+    x: 4.55,
+    y: 4.65,
+    scale: 1,
+    member: "yunah",
+  },
+  {
+    name: "Minju's House",
+    description: "",
+    x: 5.75,
+    y: 4.65,
+    scale: 1,
+    member: "minju",
+  },
+  {
+    name: "Moka's House",
+    description: "",
+    x: 4.55,
+    y: 5.85,
+    scale: 1,
+    member: "moka",
+  },
+  {
+    name: "Wonhee's House",
+    description: "",
+    x: 5.75,
+    y: 5.85,
+    scale: 1,
+    member: "wonhee",
+  },
+  {
+    name: "Iroha's House",
+    description: "",
+    x: 5.15,
+    y: 7.05,
+    scale: 1,
+    member: "iroha",
+  },
+];
+
 const AI_PROMPT = [
   "You write a short daily draft for the unofficial ILLIT fan blog.",
   "Use only the facts in the context you are given (the next event and the latest release).",
@@ -183,6 +268,29 @@ export async function seed(db: SeedDb) {
         trackNo: 1,
         title: leadBySlug.get(a.slug)!,
         isTitleTrack: true,
+      })),
+    );
+  }
+
+  // City spots from the home page drawing: four landmarks and the five member houses. Draft until an
+  // editor publishes them; a house is linked to its member, so it takes the member's color.
+  const existingSpots = await db.select({ id: citySpots.id }).from(citySpots);
+  if (existingSpots.length === 0) {
+    const memberRows = await db
+      .select({ id: members.id, slug: members.slug })
+      .from(members);
+    const memberId = new Map(memberRows.map((m) => [m.slug, m.id]));
+    await db.insert(citySpots).values(
+      CITY_SPOTS.map((s) => ({
+        name: s.name,
+        description: s.description,
+        posX: s.x,
+        posY: s.y,
+        posZ: 0,
+        scale: s.scale,
+        colorHex: s.color ?? null,
+        linkType: s.member ? "member" : null,
+        linkId: s.member ? (memberId.get(s.member) ?? null) : null,
       })),
     );
   }

@@ -1,4 +1,5 @@
-export const MEDIA_KINDS = ["photos", "covers", "graphics"] as const;
+/** 'models' are .glb files for the Mini City. */
+export const MEDIA_KINDS = ["photos", "covers", "graphics", "models"] as const;
 export const MEDIA_LICENSES = ["own", "licensed", "press", "todo"] as const;
 
 export type MediaKind = (typeof MEDIA_KINDS)[number];

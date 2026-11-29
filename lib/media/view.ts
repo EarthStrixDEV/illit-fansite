@@ -4,6 +4,7 @@ export const KIND_LABEL: Record<MediaKind, string> = {
   photos: "Photos",
   covers: "Covers",
   graphics: "Graphics",
+  models: "3D models",
 };
 
 export const LICENSE_LABEL: Record<MediaLicense, string> = {
