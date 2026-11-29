@@ -1,0 +1,343 @@
+/* Fan Club photocard binder (/fan/binder, /kit-fan-binder). Tokens come from tokens.css, buttons, chips and the sticker
+   card from components.css; layout of the page shell uses Tailwind utilities in the components. Only what utilities
+   cannot say lives here. Imported by the binder components, not by globals.css. Motion sits in no-preference queries;
+   tokens.css also switches animation off. */
+@layer components {
+  .fan-binder-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fan-binder-lbl.text-pop-ink {
+    color: var(--pop-ink);
+  }
+  .fan-binder-back {
+    font-size: 14px;
+    color: var(--pop-ink);
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+  }
+  .fan-binder-back:hover {
+    text-decoration: underline;
+  }
+  .fan-binder-back:focus-visible,
+  .fan-binder-set:focus-visible,
+  .fan-binder-slot:focus-visible,
+  .fan-binder-star:focus-visible,
+  .fan-binder-input:focus-visible {
+    outline: 2px solid var(--pop-ink);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Header and counters ---------- */
+  .fan-binder-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .fan-binder-tallies {
+    display: flex;
+    gap: 10px;
+  }
+  .fan-binder-tally {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 96px;
+    padding: 14px 20px;
+  }
+  .fan-binder-tally-num {
+    font: 600 30px/1.1 var(--display);
+  }
+  .fan-binder-tally-num[data-tone="have"],
+  .fan-binder-have {
+    color: #2e9b6e;
+  }
+  .fan-binder-tally-num[data-tone="want"],
+  .fan-binder-want {
+    color: var(--pop-ink);
+  }
+  @media (max-width: 640px) {
+    .fan-binder-tallies {
+      width: 100%;
+    }
+    .fan-binder-tally {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+    }
+  }
+
+  /* ---------- Album chips ---------- */
+  .fan-binder-sets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .fan-binder-set {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .fan-binder-set[aria-current="page"] {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+  }
+
+  /* ---------- Layout ---------- */
+  .fan-binder-layout {
+    display: grid;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (min-width: 1024px) {
+    .fan-binder-layout {
+      grid-template-columns: minmax(0, 3fr) minmax(300px, 1fr);
+    }
+  }
+  .fan-binder-pad {
+    padding: 24px;
+  }
+  @media (max-width: 640px) {
+    .fan-binder-pad {
+      padding: 18px;
+    }
+  }
+  .fan-binder-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* ---------- Grid of slots ---------- */
+  .fan-binder-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 18px;
+    padding: 24px;
+    background: #f3edf7;
+  }
+  .dark .fan-binder-board {
+    background: #1b1936;
+  }
+  @media (max-width: 640px) {
+    .fan-binder-board {
+      gap: 14px;
+      padding: 16px;
+    }
+  }
+  .fan-binder-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 16px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fan-binder-slot {
+      transition: transform 200ms var(--spring);
+    }
+    .fan-binder-slot:hover {
+      transform: translateY(-4px) rotate(-1deg);
+    }
+  }
+  .fan-binder-face {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    box-sizing: border-box;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-radius: 16px;
+    color: #1e1b3a;
+  }
+  .fan-binder-face[data-state="have"] {
+    border: 4px solid #fff;
+    background: linear-gradient(165deg, var(--m), #f6f8ff 130%);
+    box-shadow: 0 10px 20px rgba(30, 27, 58, 0.14);
+  }
+  .fan-binder-face[data-state="want"] {
+    border: 2px dashed var(--pop-ink);
+    background: #fff3f8;
+    color: #5e5a78;
+  }
+  .fan-binder-face[data-state="missing"] {
+    border: 2px dashed rgba(30, 27, 58, 0.22);
+    background: rgba(255, 255, 255, 0.55);
+    color: #5e5a78;
+  }
+  .dark .fan-binder-face[data-state="want"] {
+    background: rgba(255, 140, 192, 0.14);
+    color: var(--ink);
+  }
+  .dark .fan-binder-face[data-state="missing"] {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+  }
+  .fan-binder-img {
+    object-fit: cover;
+  }
+  /* A card you do not own stays readable but quiet, so the grid still says what is missing. */
+  .fan-binder-face[data-state="want"] .fan-binder-img,
+  .fan-binder-face[data-state="missing"] .fan-binder-img {
+    opacity: 0.35;
+    filter: grayscale(0.7);
+  }
+  .fan-binder-badge,
+  .fan-binder-name {
+    position: relative;
+  }
+  .fan-binder-name {
+    max-width: 100%;
+    font: 600 18px/1.15 var(--display);
+    overflow-wrap: anywhere;
+  }
+  .fan-binder-face:has(.fan-binder-img) .fan-binder-name {
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .fan-binder-ver {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---------- Trade panel ---------- */
+  .fan-binder-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+  .fan-binder-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .fan-binder-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .fan-binder-note {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .fan-binder-match,
+  .fan-binder-trade {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+  }
+  .fan-binder-small {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  .fan-binder-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .fan-binder-ship {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fan-binder-input {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+  .fan-binder-rate {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fan-binder-star {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 14px/1 var(--display);
+    cursor: pointer;
+  }
+  .fan-binder-star:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .fan-binder-ok {
+    margin: 0;
+    font-size: 13px;
+    color: #0f6e47;
+  }
+  .dark .fan-binder-ok {
+    color: #8be8d4;
+  }
+  .fan-binder-error {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    background: var(--blush);
+    color: #8e0f4e;
+  }
+  .fan-binder-safe {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border-radius: 22px;
+    background: #1e1b3a;
+    color: #e8e3f4;
+    font-size: 14px;
+    line-height: 1.6;
+    box-shadow: var(--sticker);
+  }
+  .fan-binder-safe .fan-binder-lbl {
+    color: #b9b0d6;
+  }
+}
