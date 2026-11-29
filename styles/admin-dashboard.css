@@ -1,13 +1,15 @@
-/* Admin dashboard (Phase 11). Uses the admin tokens from admin.css. */
+/* Admin dashboard. Laid out after the IllitAdminDashboard artboard; colours come from the admin tokens in admin.css. */
+
+/* ---------- Stat tiles ---------- */
 .adm-dash-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 16px;
 }
 .adm-dash-stat {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   padding: 16px 18px;
   color: var(--ink);
   text-decoration: none;
@@ -16,115 +18,129 @@
 .adm-dash-stat:hover {
   border-color: var(--acc);
 }
+.adm-dash-stat:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
 .adm-dash-stat-label {
   font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
 }
 .adm-dash-stat-value {
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 .adm-dash-stat-hint {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
 }
 
+/* ---------- Two columns: main (drafts, links) + side (AI, events, activity) ---------- */
 .adm-dash-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
-  gap: 16px;
-  align-items: start;
-}
-.adm-dash-grid > section:last-child {
-  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
 }
 .adm-dash-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   min-width: 0;
 }
+.adm-dash-main {
+  flex: 999 1 520px;
+}
+.adm-dash-side {
+  flex: 1 1 320px;
+}
+
+/* ---------- Cards ---------- */
 .adm-dash-card {
-  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
+  padding: 18px;
   min-width: 0;
+}
+.adm-dash-flush {
+  gap: 0;
+  padding: 4px 0 8px;
 }
 .adm-dash-card-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+.adm-dash-flush .adm-dash-card-head {
+  padding: 14px 18px;
 }
 .adm-dash-card-head h2 {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
 }
-.adm-dash-card-head a {
+.adm-dash-link {
   font-size: 13px;
+  font-weight: 600;
+  color: var(--acc-ink);
 }
-.adm-dash-list {
+
+/* ---------- Draft rows ---------- */
+.adm-dash-list,
+.adm-dash-events,
+.adm-dash-activity {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
 }
-.adm-dash-list > li + li {
-  border-top: 1px solid var(--line);
-}
-.adm-dash-row {
+.adm-dash-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-  color: var(--ink);
-  text-decoration: none;
-}
-a.adm-dash-row:hover {
-  color: var(--acc-ink);
-}
-.adm-dash-static + .adm-dash-static {
+  gap: 14px;
+  padding: 10px 18px;
   border-top: 1px solid var(--line);
 }
-.adm-dash-event,
-.adm-dash-activity {
+.adm-dash-item-text {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-  padding: 6px 0;
-}
-.adm-dash-event > div:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+  gap: 4px 10px;
   min-width: 0;
 }
-.adm-dash-sub {
+.adm-dash-item-text strong {
+  font-weight: 600;
+}
+.adm-dash-sm {
+  min-height: 36px;
+  padding: 0 12px;
   font-size: 13px;
-  color: var(--muted);
 }
-.adm-dash-activity .adm-dash-sub {
-  white-space: nowrap;
+
+/* ---------- AI daily post ---------- */
+.adm-dash-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
 }
-.adm-dash-tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-.adm-dash-empty {
+.adm-dash-dl {
   margin: 0;
-  padding: 8px 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
+  font-size: 13px;
+}
+.adm-dash-dl dt {
   color: var(--muted);
-  font-size: 14px;
+}
+.adm-dash-dl dd {
+  margin: 0;
 }
 .adm-dash-error {
   margin: 0;
@@ -135,11 +151,94 @@ a.adm-dash-row:hover {
   font-size: 13px;
   overflow-wrap: anywhere;
 }
+
+/* ---------- Events ---------- */
+.adm-dash-events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.adm-dash-event,
+.adm-dash-dashed {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.adm-dash-event {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.adm-dash-event > div:first-child,
+.adm-dash-dashed {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.adm-dash-dashed {
+  border-style: dashed;
+}
+.adm-dash-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+.adm-dash-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ---------- Activity ---------- */
+.adm-dash-activity {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.adm-dash-activity li {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.adm-dash-activity li > span:last-child {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.adm-dash-activity a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.adm-dash-activity a:hover {
+  color: var(--acc-ink);
+}
+.adm-dash-activity time {
+  display: block;
+}
+.adm-dash-marker {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.adm-dash-empty {
+  margin: 0;
+  padding: 8px 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.adm-dash-card:not(.adm-dash-flush) > .adm-dash-empty {
+  padding: 0;
+}
+
+/* ---------- Quick links ---------- */
 .adm-dash-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-.adm-dash-links .adm-btn {
-  text-decoration: none;
 }

@@ -2,11 +2,15 @@ import { describe, expect, it } from "vitest";
 import { EMPTY_DASHBOARD } from "@/lib/dashboard/types";
 import {
   activityHref,
+  activityParts,
   activitySentence,
+  activityTone,
   draftRows,
   eventWhen,
+  nextAiRun,
   quickLinksFor,
   timeAgo,
+  todayLabel,
   totalDrafts,
 } from "@/lib/dashboard/view";
 
@@ -56,6 +60,45 @@ describe("activitySentence", () => {
         actor: "A",
       }),
     ).toBe("A added a mystery");
+  });
+});
+
+describe("activityParts and activityTone", () => {
+  it("splits the actor from the rest, and tones the marker by action", () => {
+    const item = {
+      id: 1,
+      action: "insert",
+      entity: "events",
+      label: "Fan meeting",
+      actor: "Mina",
+      at: ago(1),
+    };
+    expect(activityParts(item)).toEqual({
+      who: "Mina",
+      what: "added event “Fan meeting”",
+    });
+    expect(activityTone("insert")).toBe("ok");
+    expect(activityTone("delete")).toBe("bad");
+    expect(activityTone("update")).toBe("muted");
+  });
+});
+
+describe("nextAiRun and todayLabel", () => {
+  it("is 02:00 UTC (09:00 Bangkok) today before that hour, tomorrow after it", () => {
+    expect(nextAiRun(new Date("2026-11-29T01:59:00.000Z")).toISOString()).toBe(
+      "2026-11-29T02:00:00.000Z",
+    );
+    expect(nextAiRun(new Date("2026-11-29T02:00:00.000Z")).toISOString()).toBe(
+      "2026-11-30T02:00:00.000Z",
+    );
+    expect(nextAiRun(new Date("2026-12-31T05:00:00.000Z")).toISOString()).toBe(
+      "2027-01-01T02:00:00.000Z",
+    );
+  });
+  it("names the day in Bangkok time", () => {
+    expect(todayLabel(new Date("2026-11-29T18:00:00.000Z"))).toBe(
+      "Monday, Nov 30, 2026",
+    );
   });
 });
 
