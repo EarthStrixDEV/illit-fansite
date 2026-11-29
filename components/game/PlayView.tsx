@@ -4,16 +4,20 @@ import { useEffect, useId, useRef } from "react";
 import { AnswerButton } from "@/components/ui/AnswerButton";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
+import { Star } from "@/components/ui/icons";
 import type { AnswerResult, GameErrorCode } from "@/lib/game/public-types";
 import {
   choiceState,
   errorMessage,
   progressPercent,
   safeHttpUrl,
+  scoreLabel,
   verdictAnnouncement,
 } from "@/lib/game/public-view";
 import type { PublicQuestion } from "@/lib/game/types";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import "@/styles/game.css";
+import { StarBurst } from "./StarBurst";
 
 export type Step =
   | { name: "choosing"; error: GameErrorCode | null }
@@ -30,23 +34,29 @@ export function PlayView({
   index,
   total,
   season,
+  score,
   step,
   onChoose,
   onNext,
+  onQuit,
 }: {
   question: PublicQuestion;
   index: number;
   total: number;
   season: string;
+  /** Points so far this round. */
+  score: number;
   step: Step;
   onChoose: (picked: number) => void;
   onNext: () => void;
+  onQuit: () => void;
 }) {
   const questionId = useId();
   const heading = useRef<HTMLHeadingElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
   const answered = step.name === "answered";
   const verdict = answered ? step.verdict : null;
+  const reducedMotion = useReducedMotion();
   const picked =
     step.name === "checking" || step.name === "answered" ? step.picked : null;
 
@@ -67,25 +77,37 @@ export function PlayView({
       : "";
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="relative flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-display text-sm font-extrabold tracking-wide text-muted uppercase">
+        <span className="inline-flex items-center gap-2">
+          <Star size={22} />
+          <span className="font-display text-[22px] font-extrabold tabular-nums">
+            {scoreLabel(score)}
+          </span>
+          <span className="text-[13px] text-muted">score</span>
+        </span>
+        <Chip tone="butter">Season {season}</Chip>
+        <Button variant="secondary" onClick={onQuit} className="game-quit">
+          Quit
+        </Button>
+      </div>
+      <div className="flex items-center gap-3">
+        <p className="text-[13px] whitespace-nowrap text-muted">
           Question {index + 1} of {total}
         </p>
-        <Chip tone="butter">Season {season}</Chip>
-      </div>
-      <div
-        className="game-progress"
-        role="progressbar"
-        aria-label="Round progress"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={index + (answered ? 1 : 0)}
-      >
         <div
-          className="game-progress-fill"
-          style={{ width: `${progressPercent(index, total, answered)}%` }}
-        />
+          className="game-progress"
+          role="progressbar"
+          aria-label="Round progress"
+          aria-valuemin={0}
+          aria-valuemax={total}
+          aria-valuenow={index + (answered ? 1 : 0)}
+        >
+          <div
+            className="game-progress-fill"
+            style={{ width: `${progressPercent(index, total, answered)}%` }}
+          />
+        </div>
       </div>
 
       <h2
@@ -131,30 +153,34 @@ export function PlayView({
           className="game-verdict"
           data-correct={verdict ? verdict.correct : undefined}
         >
-          <p className="game-verdict-title">
-            {verdict
-              ? verdict.correct
-                ? "Correct!"
-                : "Not quite"
-              : "This question was withdrawn"}
-          </p>
-          {verdict?.explanation && <p>{verdict.explanation}</p>}
-          {source && (
-            <a
-              href={source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="game-source"
-            >
-              Source
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          )}
-          <Button ref={nextButton} onClick={onNext} className="mt-1 self-start">
+          <div className="game-verdict-body">
+            <p className="game-verdict-title">
+              {verdict
+                ? verdict.correct
+                  ? "Correct!"
+                  : "Not quite"
+                : "This question was withdrawn"}
+            </p>
+            {verdict?.explanation && <p>{verdict.explanation}</p>}
+            {source && (
+              <a
+                href={source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="game-source"
+              >
+                Source
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+          <Button ref={nextButton} onClick={onNext}>
             {index + 1 < total ? "Next question" : "See results"}
           </Button>
         </div>
       )}
+
+      {verdict?.correct && !reducedMotion && <StarBurst key={index} />}
     </div>
   );
 }

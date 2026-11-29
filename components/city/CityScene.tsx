@@ -27,6 +27,8 @@ const CAMERA_DISTANCE = 40;
 const CENTER = new THREE.Vector3(CITY_SIZE / 2, 0.8, CITY_SIZE / 2);
 const MAX_ZOOM_IN = 3;
 const MIN_ZOOM_OUT = 0.85;
+/** How far in "Fly to" zooms, as a multiple of the zoom that fits the whole city. */
+const FLY_ZOOM = 1.6;
 
 type MapControlsImpl = ComponentRef<typeof MapControls>;
 
@@ -82,19 +84,23 @@ function makeShadowTexture(): THREE.Texture {
 }
 
 /** Ground slab with its two visible sides, and the two white roads (the home page drawing's colors, unlit). */
-function Ground() {
+function Ground({ night }: { night: boolean }) {
   const S = CITY_SIZE;
+  const top = night ? "#7F92C9" : "#E6EDFF";
+  const right = night ? "#6E80B8" : "#B9CAF5";
+  const left = night ? "#5E6FA6" : "#9FB6F0";
+  const road = night ? "#a4b0d8" : "#ffffff";
   return (
     <>
       <mesh position={[S / 2, -0.2, S / 2]}>
         <boxGeometry args={[S, 0.4, S]} />
         {/* Box faces: +x, -x, +y, -y, +z, -z */}
-        <meshBasicMaterial attach="material-0" color="#B9CAF5" />
-        <meshBasicMaterial attach="material-1" color="#B9CAF5" />
-        <meshBasicMaterial attach="material-2" color="#E6EDFF" />
-        <meshBasicMaterial attach="material-3" color="#B9CAF5" />
-        <meshBasicMaterial attach="material-4" color="#9FB6F0" />
-        <meshBasicMaterial attach="material-5" color="#9FB6F0" />
+        <meshBasicMaterial attach="material-0" color={right} />
+        <meshBasicMaterial attach="material-1" color={right} />
+        <meshBasicMaterial attach="material-2" color={top} />
+        <meshBasicMaterial attach="material-3" color={right} />
+        <meshBasicMaterial attach="material-4" color={left} />
+        <meshBasicMaterial attach="material-5" color={left} />
       </mesh>
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
@@ -102,7 +108,7 @@ function Ground() {
         raycast={() => null}
       >
         <planeGeometry args={[S, 0.5]} />
-        <meshBasicMaterial color="#ffffff" />
+        <meshBasicMaterial color={road} />
       </mesh>
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
@@ -110,7 +116,7 @@ function Ground() {
         raycast={() => null}
       >
         <planeGeometry args={[0.5, S]} />
-        <meshBasicMaterial color="#ffffff" />
+        <meshBasicMaterial color={road} />
       </mesh>
     </>
   );
@@ -124,7 +130,7 @@ const CLOUDS = [
 const CLOUD_SPAN = 20;
 
 /** A few puffy clouds high above the city. They drift only while `animate` is on; they never take part in picking. */
-function Clouds({ animate }: { animate: boolean }) {
+function Clouds({ animate, night }: { animate: boolean; night: boolean }) {
   const groups = useRef<(THREE.Group | null)[]>([]);
   const invalidate = useThree((s) => s.invalidate);
 
@@ -170,7 +176,11 @@ function Clouds({ animate }: { animate: boolean }) {
               raycast={() => null}
             >
               <sphereGeometry args={[0.7, 20, 14]} />
-              <meshBasicMaterial color="#ffffff" />
+              <meshBasicMaterial
+                color="#ffffff"
+                transparent
+                opacity={night ? 0.2 : 1}
+              />
             </mesh>
           ))}
         </group>
@@ -239,6 +249,65 @@ function CameraRig({
   );
 }
 
+/** Where "Fly to" is taking the view: the ground point to centre and the zoom to reach. */
+type Flight = { x: number; z: number; zoom: number; age: number };
+
+/** Slides and zooms the view towards the flight goal, asking for frames only while it moves. */
+function FlightRig({
+  controls,
+  flightRef,
+}: {
+  controls: RefObject<MapControlsImpl | null>;
+  flightRef: RefObject<Flight | null>;
+}) {
+  const camera = useThree((s) => s.camera) as THREE.OrthographicCamera;
+  useFrame((state, dt) => {
+    const c = controls.current;
+    const g = flightRef.current;
+    if (!c || !g) return;
+    g.age += dt;
+    const damp = THREE.MathUtils.damp;
+    shiftView(
+      c,
+      camera,
+      damp(c.target.x, g.x, 5, dt) - c.target.x,
+      damp(c.target.z, g.z, 5, dt) - c.target.z,
+    );
+    setZoom(
+      camera,
+      THREE.MathUtils.clamp(
+        damp(camera.zoom, g.zoom, 5, dt),
+        c.minZoom,
+        c.maxZoom,
+      ),
+    );
+    // The pan limit may stop the view short of the goal, so a flight also ends after a moment.
+    const arrived =
+      Math.abs(g.x - c.target.x) < 0.01 &&
+      Math.abs(g.z - c.target.z) < 0.01 &&
+      Math.abs(g.zoom - camera.zoom) < 0.5;
+    if (arrived || g.age > 1.5) flightRef.current = null;
+    else state.invalidate();
+  });
+  return null;
+}
+
+/** Hands the canvas's `invalidate` to code outside it (the legend), which has to ask for a frame to start a flight. */
+function InvalidateProbe({
+  targetRef,
+}: {
+  targetRef: { current: (() => void) | null };
+}) {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    targetRef.current = invalidate;
+    return () => {
+      targetRef.current = null;
+    };
+  }, [invalidate, targetRef]);
+  return null;
+}
+
 /** Moves the card to (x, y) inside the map box and shows it. */
 function placeTip(el: HTMLElement, x: number, y: number) {
   el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
@@ -285,6 +354,8 @@ function ReadyProbe({ onReady }: { onReady: () => void }) {
 
 export type CitySceneProps = {
   spots: readonly CitySpot[];
+  /** The night look: darker ground, softer clouds, dimmer light. The sky behind the canvas is the page's. */
+  night: boolean;
   /** The first frame is drawn. */
   onReady: () => void;
   /** The scene cannot run (no WebGL, context lost, a crash): show the SVG instead. */
@@ -295,11 +366,18 @@ export type CitySceneProps = {
  * The 3D mini city: orthographic isometric camera, pastel flat-lit buildings, one per spot, with a card on hover and a
  * pinned card on click or tap. Rotation is fixed; pan and zoom are limited. Drawn on demand, so an idle tab costs nothing.
  */
-export default function CityScene({ spots, onReady, onFail }: CitySceneProps) {
+export default function CityScene({
+  spots,
+  night,
+  onReady,
+  onFail,
+}: CitySceneProps) {
   const root = useRef<HTMLDivElement>(null);
   const tipEl = useRef<HTMLDivElement>(null);
   const controls = useRef<MapControlsImpl>(null);
   const downAt = useRef<[number, number] | null>(null);
+  const flight = useRef<Flight | null>(null);
+  const invalidateRef = useRef<(() => void) | null>(null);
   const leaveTimer = useRef<number | undefined>(undefined);
   const [hovered, setHovered] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
@@ -348,9 +426,26 @@ export default function CityScene({ spots, onReady, onFail }: CitySceneProps) {
   const tipId = hovered ?? pinned;
   const tipSpot = spots.find((s) => s.id === tipId) ?? null;
 
+  // "Fly to": centre the building, zoom in, and pin its card.
+  const flyTo = (spot: CitySpot) => {
+    const c = controls.current;
+    if (!c) return;
+    const f = footprint(spot);
+    flight.current = {
+      x: f.x + f.w / 2,
+      z: f.y + f.d / 2,
+      zoom: (c.minZoom / MIN_ZOOM_OUT) * FLY_ZOOM,
+      age: 0,
+    };
+    setHovered(null);
+    setPinned(spot.id);
+    invalidateRef.current?.();
+  };
+
   const zoomBy = (factor: number) => {
     const c = controls.current;
     if (!c) return;
+    flight.current = null;
     const cam = c.object as THREE.OrthographicCamera;
     setZoom(
       cam,
@@ -361,6 +456,8 @@ export default function CityScene({ spots, onReady, onFail }: CitySceneProps) {
   const resetView = () => {
     const c = controls.current;
     if (!c) return;
+    flight.current = null;
+    setPinned(null);
     const cam = c.object as THREE.OrthographicCamera;
     c.target.copy(CENTER);
     cam.position.copy(cameraPosition);
@@ -373,12 +470,13 @@ export default function CityScene({ spots, onReady, onFail }: CitySceneProps) {
       ref={root}
       className="absolute inset-0"
       onPointerDown={(e) => {
+        flight.current = null;
         setEngaged(true);
         downAt.current = [e.clientX, e.clientY];
       }}
       onPointerLeave={() => setEngaged(false)}
     >
-      <div aria-hidden="true" className="city-canvas city-sky absolute inset-0">
+      <div aria-hidden="true" className="city-canvas absolute inset-0">
         <Canvas
           orthographic
           flat
@@ -404,10 +502,10 @@ export default function CityScene({ spots, onReady, onFail }: CitySceneProps) {
             setPinned(null);
           }}
         >
-          <ambientLight intensity={2.3} />
-          <directionalLight position={[6, 10, 4]} intensity={1.6} />
-          <Ground />
-          <Clouds animate={visible} />
+          <ambientLight intensity={night ? 1.5 : 2.3} />
+          <directionalLight position={[6, 10, 4]} intensity={night ? 1 : 1.6} />
+          <Ground night={night} />
+          <Clouds animate={visible} night={night} />
           {spots.map((spot) => (
             <CityBuilding
               key={spot.id}
@@ -419,6 +517,8 @@ export default function CityScene({ spots, onReady, onFail }: CitySceneProps) {
             />
           ))}
           <CameraRig controls={controls} enableZoom={engaged} />
+          <FlightRig controls={controls} flightRef={flight} />
+          <InvalidateProbe targetRef={invalidateRef} />
           <TipAnchor spot={tipSpot} tipEl={tipEl} />
           <ReadyProbe onReady={onReady} />
         </Canvas>
@@ -436,18 +536,61 @@ export default function CityScene({ spots, onReady, onFail }: CitySceneProps) {
         />
       )}
 
-      <div className="absolute right-3 bottom-3 flex flex-col gap-2">
-        <IconButton label="Zoom in" onClick={() => zoomBy(1.4)}>
+      <nav
+        aria-label="Buildings"
+        className="city-panel absolute top-[72px] right-5 flex max-h-[calc(100%-250px)] w-[230px] flex-col p-3"
+      >
+        <span className="px-3 pt-1 pb-2 font-display text-xs font-extrabold tracking-[0.1em] text-[#5e5a78] uppercase">
+          Fly to
+        </span>
+        <div className="flex flex-col gap-0.5 overflow-y-auto">
+          {spots.map((spot) => (
+            <button
+              key={spot.id}
+              type="button"
+              data-on={pinned === spot.id || undefined}
+              className="city-leg"
+              onClick={() => flyTo(spot)}
+              onPointerEnter={() => hover(spot.id)}
+              onPointerLeave={() => hover(null)}
+              onFocus={() => hover(spot.id)}
+              onBlur={() => hover(null)}
+            >
+              <span
+                aria-hidden="true"
+                className="size-3 shrink-0 rounded-[4px] border-2 border-[#1e1b3a]"
+                style={{ background: spot.color }}
+              />
+              <span className="min-w-0 truncate">{spot.name}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      <div className="absolute right-5 bottom-5 flex flex-col gap-2">
+        <IconButton
+          label="Zoom in"
+          className="city-ibtn"
+          onClick={() => zoomBy(1.4)}
+        >
           <span aria-hidden="true" className="text-xl leading-none font-bold">
             +
           </span>
         </IconButton>
-        <IconButton label="Zoom out" onClick={() => zoomBy(1 / 1.4)}>
+        <IconButton
+          label="Zoom out"
+          className="city-ibtn"
+          onClick={() => zoomBy(1 / 1.4)}
+        >
           <span aria-hidden="true" className="text-xl leading-none font-bold">
             −
           </span>
         </IconButton>
-        <IconButton label="Reset view" onClick={resetView}>
+        <IconButton
+          label="Reset view"
+          className="city-ibtn"
+          onClick={resetView}
+        >
           <span aria-hidden="true" className="text-base leading-none font-bold">
             ⌂
           </span>

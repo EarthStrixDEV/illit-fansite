@@ -5,7 +5,7 @@ import { Chip } from "@/components/ui/Chip";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Skeleton } from "@/components/ui/Skeleton";
 import type { GameErrorCode } from "@/lib/game/public-types";
-import { errorMessage, signInHref } from "@/lib/game/public-view";
+import { errorMessage, scoreLabel, signInHref } from "@/lib/game/public-view";
 import { POINTS_PER_CORRECT, ROUND_SIZE } from "@/lib/game/types";
 import "@/styles/game.css";
 import Link from "next/link";
@@ -24,12 +24,15 @@ export function StartCard({
   stage,
   signedIn,
   season,
+  best,
   onStart,
 }: {
   stage: StartState;
   signedIn: boolean;
   /** The current season, once the leaderboard has told us; null until then. */
   season: string | null;
+  /** The signed-in player's best score this season, once the leaderboard has told us; null if none. */
+  best: number | null;
   onStart: () => void;
 }) {
   const loading = stage.name === "loading";
@@ -47,10 +50,11 @@ export function StartCard({
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 className="font-display text-3xl font-black tracking-tight">
-          Ready to play?
-        </h2>
+      <div aria-hidden="true" className="game-banner">
+        <span>?</span>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-[22px] font-extrabold">Quiz</h2>
         {season ? (
           <Chip tone="butter">Season {season}</Chip>
         ) : (
@@ -70,6 +74,15 @@ export function StartCard({
             : "Sign in to save your score to the leaderboard. You can play without it."}
         </li>
       </ol>
+
+      {signedIn && (
+        <p className="text-[13px] text-muted">
+          Best:{" "}
+          <strong className="text-ink">
+            {best === null ? "no score yet" : scoreLabel(best)}
+          </strong>
+        </p>
+      )}
 
       {stage.name === "unavailable" && (
         <div role="alert">
