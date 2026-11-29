@@ -12,6 +12,7 @@ import {
   pgTable,
   primaryKey,
   real,
+  smallint,
   text,
   timestamp,
   unique,
@@ -316,3 +317,265 @@ export const activityLog = pgTable("activity_log", {
   diff: jsonb("diff"),
   createdAt: createdAt(),
 });
+
+// ---------------------------------------------------------------- Fan Club (drizzle/0002_fan.sql)
+
+export const fanProfiles = pgTable("fan_profiles", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => profiles.id, { onDelete: "cascade" }),
+  nickname: text("nickname").notNull(),
+  biasMemberId: uuid("bias_member_id").references(() => members.id, {
+    onDelete: "set null",
+  }),
+  themeMode: text("theme_mode").notNull().default("era"),
+  eraAlbumId: uuid("era_album_id").references(() => albums.id, {
+    onDelete: "set null",
+  }),
+  joinedFandomAt: date("joined_fandom_at")
+    .notNull()
+    .default(sql`current_date`),
+  createdAt: createdAt(),
+});
+
+export const countdowns = pgTable("countdowns", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  title: text("title").notNull(),
+  kind: text("kind").notNull(),
+  targetAt: timestamp("target_at", { withTimezone: true }).notNull(),
+  albumId: uuid("album_id").references(() => albums.id),
+  teasers: jsonb("teasers")
+    .notNull()
+    .default(sql`'[]'::jsonb`),
+  status: status(),
+  updatedAt: updatedAt(),
+});
+
+export const liveRooms = pgTable("live_rooms", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  countdownId: uuid("countdown_id")
+    .notNull()
+    .unique()
+    .references(() => countdowns.id, { onDelete: "cascade" }),
+  opensAt: timestamp("opens_at", { withTimezone: true }).notNull(),
+  closesAt: timestamp("closes_at", { withTimezone: true }).notNull(),
+  slowModeSec: integer("slow_mode_sec").notNull().default(5),
+  cheers: bigint("cheers", { mode: "number" }).notNull().default(0),
+});
+
+export const livePresence = pgTable("live_presence", {
+  roomId: uuid("room_id")
+    .notNull()
+    .references(() => liveRooms.id, { onDelete: "cascade" }),
+  userId: text("user_id").references(() => profiles.id, {
+    onDelete: "cascade",
+  }),
+  anonId: text("anon_id"),
+  seenAt: timestamp("seen_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const liveMessages = pgTable("live_messages", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  roomId: uuid("room_id")
+    .notNull()
+    .references(() => liveRooms.id, { onDelete: "cascade" }),
+  userId: text("user_id")
+    .notNull()
+    .references(() => profiles.id, { onDelete: "cascade" }),
+  body: text("body").notNull(),
+  isHidden: boolean("is_hidden").notNull().default(false),
+  createdAt: createdAt(),
+});
+
+export const noticeJobs = pgTable("notice_jobs", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id")
+    .notNull()
+    .references(() => profiles.id, { onDelete: "cascade" }),
+  imageId: uuid("image_id")
+    .notNull()
+    .references(() => media.id),
+  state: text("state").notNull().default("queued"),
+  model: text("model"),
+  result: jsonb("result"),
+  error: text("error"),
+  createdAt: createdAt(),
+});
+
+export const eventReminders = pgTable(
+  "event_reminders",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    jobId: uuid("job_id")
+      .notNull()
+      .references(() => noticeJobs.id, { onDelete: "cascade" }),
+    itemIndex: integer("item_index").notNull(),
+    remindAt: timestamp("remind_at", { withTimezone: true }).notNull(),
+    kind: text("kind").notNull(),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.jobId, t.itemIndex, t.kind] })],
+);
+
+export const photocards = pgTable(
+  "photocards",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    albumId: uuid("album_id")
+      .notNull()
+      .references(() => albums.id, { onDelete: "cascade" }),
+    memberId: uuid("member_id")
+      .notNull()
+      .references(() => members.id, { onDelete: "cascade" }),
+    version: text("version").notNull(),
+    imageId: uuid("image_id").references(() => media.id),
+    sortOrder: integer("sort_order").notNull().default(0),
+    status: status(),
+  },
+  (t) => [unique().on(t.albumId, t.memberId, t.version)],
+);
+
+export const fanCards = pgTable(
+  "fan_cards",
+  {
+    userId: text("user_id").references(() => profiles.id, {
+      onDelete: "cascade",
+    }),
+    photocardId: uuid("photocard_id").references(() => photocards.id, {
+      onDelete: "cascade",
+    }),
+    state: text("state").notNull(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.photocardId] }),
+    index().on(t.photocardId, t.state),
+  ],
+);
+
+export const tradeRequests = pgTable(
+  "trade_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    fromUser: text("from_user")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    toUser: text("to_user")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    giveCardId: uuid("give_card_id")
+      .notNull()
+      .references(() => photocards.id),
+    getCardId: uuid("get_card_id")
+      .notNull()
+      .references(() => photocards.id),
+    state: text("state").notNull().default("pending"),
+    trackingNo: text("tracking_no"),
+    shippedBy: text("shipped_by").references(() => profiles.id),
+    ratingFrom: smallint("rating_from"),
+    ratingTo: smallint("rating_to"),
+    createdAt: createdAt(),
+  },
+  (t) => [index().on(t.fromUser), index().on(t.toUser)],
+);
+
+export const tradeMatchNotices = pgTable(
+  "trade_match_notices",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    partnerId: text("partner_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    giveCardId: uuid("give_card_id")
+      .notNull()
+      .references(() => photocards.id, { onDelete: "cascade" }),
+    getCardId: uuid("get_card_id")
+      .notNull()
+      .references(() => photocards.id, { onDelete: "cascade" }),
+    sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({
+      columns: [t.userId, t.partnerId, t.giveCardId, t.getCardId],
+    }),
+  ],
+);
+
+export const capsuleLetters = pgTable(
+  "capsule_letters",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    toKind: text("to_kind").notNull(),
+    paper: text("paper").notNull().default("sky"),
+    body: text("body").notNull(),
+    openAt: timestamp("open_at", { withTimezone: true }).notNull(),
+    fanbookOptIn: boolean("fanbook_opt_in").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [index().on(t.userId), index().on(t.openAt)],
+);
+
+export const fanActivity = pgTable(
+  "fan_activity",
+  {
+    id: bigint("id", { mode: "number" })
+      .primaryKey()
+      .generatedAlwaysAsIdentity(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => profiles.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(),
+    refId: uuid("ref_id"),
+    amount: integer("amount").notNull().default(1),
+    createdAt: createdAt(),
+  },
+  (t) => [index().on(t.userId, t.createdAt)],
+);
+
+export const wrappedSnapshots = pgTable(
+  "wrapped_snapshots",
+  {
+    userId: text("user_id").references(() => profiles.id, {
+      onDelete: "cascade",
+    }),
+    year: integer("year").notNull(),
+    data: jsonb("data").notNull(),
+    imageId: uuid("image_id").references(() => media.id),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.year] })],
+);
+
+export const roomItems = pgTable("room_items", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  slug: text("slug").notNull().unique(),
+  name: text("name").notNull(),
+  unlockRule: jsonb("unlock_rule").notNull(),
+  modelId: uuid("model_id").references(() => media.id),
+  status: status(),
+});
+
+export const fanRoomItems = pgTable(
+  "fan_room_items",
+  {
+    userId: text("user_id").references(() => profiles.id, {
+      onDelete: "cascade",
+    }),
+    itemId: uuid("item_id").references(() => roomItems.id, {
+      onDelete: "cascade",
+    }),
+    unlockedAt: timestamp("unlocked_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    placed: boolean("placed").notNull().default(false),
+    placement: jsonb("placement"),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.itemId] })],
+);

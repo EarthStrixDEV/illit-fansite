@@ -4,9 +4,14 @@
 // Everything is seeded as draft. Facts carry no source_url yet; fill sources in the CMS before publishing.
 import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { DEFAULT_FOOTER_TEXT, DEFAULT_NAV } from "../lib/site";
+import { desc } from "drizzle-orm";
+import { nextAnniversary } from "../lib/time";
 import {
   albums,
   citySpots,
+  countdowns,
+  photocards,
+  roomItems,
   memberFacts,
   members,
   siteSettings,
@@ -220,6 +225,82 @@ const SETTINGS: Record<string, unknown> = {
   photo_layout: "mosaic",
 };
 
+/**
+ * Fan Club starter content, all draft: the yearly GLLIT-day countdown (Mar 25 00:00 KST), a binder of
+ * 5 members x 2 versions for the latest album, and placeholder room items. Skipped when the table already
+ * has rows, so CMS edits are never overwritten. Photocards carry no image: the binder draws a gradient.
+ */
+async function seedFanClub(db: SeedDb) {
+  const [haveCountdown] = await db
+    .select({ id: countdowns.id })
+    .from(countdowns)
+    .limit(1);
+  if (!haveCountdown) {
+    await db.insert(countdowns).values({
+      title: "GLLIT day",
+      kind: "anniversary",
+      targetAt: nextAnniversary("2024-03-25"),
+    });
+  }
+
+  const [havePhotocard] = await db
+    .select({ id: photocards.id })
+    .from(photocards)
+    .limit(1);
+  if (!havePhotocard) {
+    const [latest] = await db
+      .select({ id: albums.id })
+      .from(albums)
+      .orderBy(desc(albums.releaseDate))
+      .limit(1);
+    const memberRows = await db
+      .select({ id: members.id })
+      .from(members)
+      .orderBy(members.sortOrder);
+    if (latest && memberRows.length) {
+      await db.insert(photocards).values(
+        memberRows.flatMap((m, i) =>
+          ["A", "B"].map((version, v) => ({
+            albumId: latest.id,
+            memberId: m.id,
+            version,
+            sortOrder: i * 2 + v,
+          })),
+        ),
+      );
+    }
+  }
+
+  const [haveItem] = await db
+    .select({ id: roomItems.id })
+    .from(roomItems)
+    .limit(1);
+  if (!haveItem) {
+    await db.insert(roomItems).values(
+      ROOM_ITEMS.map((r) => ({
+        slug: r.slug,
+        name: r.name,
+        unlockRule: { kind: r.kind, count: r.count },
+      })),
+    );
+  }
+}
+
+/** Placeholder items: names and rules are for editors to change in /admin/settings. */
+const ROOM_ITEMS = [
+  { slug: "welcome-rug", name: "Welcome rug", kind: "login", count: 1 },
+  { slug: "desk-lamp", name: "Desk lamp", kind: "login", count: 3 },
+  { slug: "card-shelf", name: "Card shelf", kind: "card", count: 3 },
+  {
+    slug: "light-stick-stand",
+    name: "Light stick stand",
+    kind: "live_attend",
+    count: 1,
+  },
+  { slug: "poster-wall", name: "Poster wall", kind: "card", count: 8 },
+  { slug: "reading-nook", name: "Reading nook", kind: "login", count: 7 },
+] as const;
+
 export async function seed(db: SeedDb) {
   const newMembers = await db
     .insert(members)
@@ -294,6 +375,8 @@ export async function seed(db: SeedDb) {
       })),
     );
   }
+
+  await seedFanClub(db);
 
   await db
     .insert(tags)

@@ -14,7 +14,12 @@ export const TAG = {
   pages: "pages",
   settings: "settings",
   game: "game",
+  /** Published Fan Club content for guests and the hub: countdowns, photocards, room items. */
+  fan: "fan",
 } as const;
+
+/** Everything that shows Fan Club content: the hub, the binder grid and the room's item list. */
+export const fanTags = () => [TAG.fan];
 
 /** Everything that shows a member: the list, the home page strip and the member's own page. */
 export const memberTags = (...slugs: string[]) => [
