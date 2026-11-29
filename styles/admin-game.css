@@ -1,0 +1,175 @@
+/* Settings: Game (.adm-game-*). The editor reuses .adm-pg-editor and the .adm-m-* form pieces. Imported after admin.css. */
+
+.adm-game-sub {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.adm-game-season {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.adm-game-season-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.adm-game-season-row .adm-input {
+  flex: 1 1 160px;
+  max-width: 260px;
+}
+.adm-game-season-discard {
+  align-self: flex-start;
+}
+
+.adm-game-notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.adm-game-notice-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.adm-game-notice-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.adm-game-notice-bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+.adm-game-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.adm-game-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.adm-game-row:last-child {
+  border-bottom: 0;
+}
+.adm-game-row-sel {
+  background: var(--acc-soft);
+}
+.adm-game-row-drag {
+  position: relative;
+  z-index: 5;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.adm-game-order {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.adm-game-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.adm-game-handle:active {
+  cursor: grabbing;
+}
+.adm-game-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.adm-game-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.adm-game-active {
+  flex: none;
+  border: 0;
+  cursor: pointer;
+}
+.adm-game-active[aria-pressed="true"] {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.adm-game-active:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.adm-game-edit {
+  flex: none;
+}
+
+.adm-game-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.adm-game-choice .adm-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.adm-game-radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--acc);
+}
+
+.adm-game-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+.adm-game-preview-q {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.adm-game-preview-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+}
+
+@media (max-width: 640px) {
+  /* Narrow screens reorder with the arrow buttons; a touch drag fights page scrolling. */
+  .adm-game-handle {
+    display: none;
+  }
+  .adm-game-row {
+    flex-wrap: wrap;
+    padding: 12px 8px;
+  }
+  .adm-game-text {
+    flex-basis: 100%;
+  }
+  .adm-game-order {
+    order: 3;
+  }
+  .adm-game-active {
+    order: 4;
+    margin-left: auto;
+  }
+  .adm-game-edit {
+    order: 5;
+  }
+}
