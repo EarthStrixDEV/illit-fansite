@@ -68,6 +68,16 @@ export const SETTING_SCHEMAS = {
   ai_prompt: z.string().trim().min(20, "Write at least a sentence").max(4000),
   ai_enabled: z.boolean(),
   ai_topics: z.array(z.enum(AI_TOPICS)).max(AI_TOPICS.length),
+  // The game's current season. A new value starts an empty leaderboard; old seasons stay in game_scores.
+  game_season: z
+    .string()
+    .trim()
+    .min(1, "Season is required")
+    .max(16)
+    .regex(
+      /^[A-Za-z0-9][A-Za-z0-9 _-]*$/,
+      "Use letters, numbers, spaces, - or _",
+    ),
 } as const;
 
 export type SettingKey = keyof typeof SETTING_SCHEMAS;
@@ -107,6 +117,7 @@ export const SETTING_DEFAULTS: { [K in SettingKey]: SettingValue<K> } = {
     "You write a short daily draft for the unofficial ILLIT fan blog. Use only the facts in the context you are given. Never invent member quotes or facts.",
   ai_enabled: false,
   ai_topics: [...AI_TOPICS],
+  game_season: "S1",
 };
 
 /** The stored value when it is valid, else the default. A bad row never breaks a public page. */

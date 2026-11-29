@@ -252,6 +252,7 @@ export const gameScores = pgTable(
       .references(() => profiles.id, { onDelete: "cascade" }),
     season: text("season").notNull().default("S1"),
     score: integer("score").notNull(),
+    roundId: uuid("round_id").unique(),
     playedAt: timestamp("played_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

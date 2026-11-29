@@ -126,7 +126,7 @@ describe("GET", () => {
       value: SETTING_DEFAULTS.nav,
       stored: false,
     });
-    expect(Object.keys(settings)).toHaveLength(9);
+    expect(Object.keys(settings)).toHaveLength(10);
   });
 });
 

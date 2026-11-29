@@ -233,6 +233,8 @@ create table game_scores (
   user_id text not null references profiles on delete cascade,
   season text not null default 'S1',
   score int not null check (score >= 0),
+  -- The signed round this score came from. Unique, so one round can be submitted once.
+  round_id uuid unique,
   played_at timestamptz not null default now()
 );
 create index on game_scores (season, score desc);
