@@ -1,0 +1,320 @@
+/* Comeback waiting room (/fan/live/[countdownId], /kit-fan-live). Imported by the live components, not by globals.css.
+   The room is its own dark world in both site themes (the artboard IllitLiveRoom): the tokens are re-set here so the
+   kit's Button, LinkButton and Chip read right on it. In the last 10 seconds `.live-flood` swaps the whole room to the
+   fandom color (`--room-flood`, from site_settings.fandom.color). Motion sits in no-preference queries. */
+@layer components {
+  .live-room {
+    --ink: #f4f2ff;
+    --muted: #c9c4e6;
+    --surface: #221f42;
+    --line: rgba(255, 255, 255, 0.14);
+    --primary: #ffffff;
+    --on-primary: #1e1b3a;
+    --live-bg: #14122b;
+    --live-panel: rgba(255, 255, 255, 0.07);
+    --live-input: rgba(255, 255, 255, 0.92);
+    background: var(--live-bg);
+    color: var(--ink);
+    padding: 48px 24px 80px;
+    transition:
+      background 600ms ease,
+      color 600ms ease;
+  }
+  .live-room.live-flood {
+    --ink: #1e1b3a;
+    --muted: #3b3660;
+    --surface: rgba(255, 255, 255, 0.7);
+    --line: rgba(30, 27, 58, 0.25);
+    --primary: #1e1b3a;
+    --on-primary: #ffffff;
+    --live-bg: var(--room-flood, #ff8cc0);
+    --live-panel: rgba(255, 255, 255, 0.55);
+  }
+  .live-room :focus-visible {
+    outline: 3px solid var(--pop);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  .live-room a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .live-col {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .live-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+  }
+  .live-top-l {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .live-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+  .live-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .live-h1 {
+    margin: 0;
+    font: 800 clamp(28px, 5vw, 48px) / 1.1 var(--display);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .live-online {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    background: var(--live-panel);
+  }
+  .live-online-num {
+    font: 800 20px/1 var(--display);
+  }
+  .live-online-txt {
+    font-size: 14px;
+    opacity: 0.85;
+  }
+  .live-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff5c8a;
+  }
+
+  .live-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .live-stage {
+    flex: 2 1 560px;
+    min-width: 0;
+    border-radius: 32px;
+    background: var(--live-panel);
+    padding: 56px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    min-height: 520px;
+  }
+  .live-clock {
+    font-family: var(--display);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .live-clock-lg {
+    font-size: clamp(72px, 17vw, 160px);
+  }
+  .live-clock-md {
+    font-size: clamp(48px, 11vw, 112px);
+  }
+  .live-clock-sm {
+    font-size: clamp(36px, 8vw, 72px);
+  }
+  .live-phase-text {
+    margin: 0;
+    max-width: 460px;
+    font-size: 16px;
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+  .live-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .live-note {
+    margin: 0;
+    max-width: 520px;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  .live-chat {
+    flex: 1 1 300px;
+    min-width: 0;
+    border-radius: 24px;
+    background: var(--live-panel);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 640px;
+  }
+  .live-log {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    min-height: 240px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .live-msg {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .live-avatar {
+    flex: none;
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+  .live-msg-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .live-who {
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.75;
+  }
+  .live-text {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .live-empty {
+    flex: 1;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+  .live-form {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+  }
+  .live-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: 999px;
+    border: 0;
+    padding: 0 16px;
+    font: inherit;
+    background: var(--live-input);
+    color: #1e1b3a;
+  }
+  .live-input::placeholder {
+    color: #5e5a78;
+  }
+  .live-input:disabled {
+    opacity: 0.6;
+  }
+  .live-send {
+    min-height: 44px;
+    padding: 0 18px;
+    min-width: 64px;
+  }
+  .live-status {
+    margin: 0;
+    min-height: 1.4em;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+  .live-status-err {
+    font-weight: 700;
+    opacity: 1;
+  }
+
+  .live-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .live-card {
+    border-radius: 20px;
+    background: var(--live-panel);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .live-card-t {
+    font: 800 20px/1.2 var(--display);
+  }
+  .live-card-d {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 640px) {
+    .live-room {
+      padding: 28px 16px 56px;
+    }
+    .live-stage {
+      padding: 36px 16px;
+      min-height: 420px;
+      border-radius: 24px;
+    }
+    .live-chat {
+      padding: 18px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .live-dot {
+      animation: live-blink 1.2s ease-in-out infinite;
+    }
+    .live-pulse {
+      animation: live-pulse 1s ease-in-out infinite;
+    }
+  }
+  @keyframes live-blink {
+    50% {
+      opacity: 0.3;
+    }
+  }
+  @keyframes live-pulse {
+    50% {
+      transform: scale(1.06);
+    }
+  }
+}
