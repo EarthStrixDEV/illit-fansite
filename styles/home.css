@@ -102,6 +102,11 @@
     color: var(--on-bright);
     font-weight: 700;
   }
+  /* The dimmed album and time text drops below 4.5:1 on the pop pink; the current row shows it at full strength.
+     !important because the Tailwind utilities layer would otherwise win over this components layer. */
+  .home-trow[aria-current="true"] .opacity-75 {
+    opacity: 1 !important;
+  }
 
   /* ---------- Mini city teaser ---------- */
   .home-cloud {

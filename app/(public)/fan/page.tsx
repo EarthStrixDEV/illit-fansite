@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { FanHub } from "@/components/fan/hub/FanHub";
 import { getHubContent } from "@/lib/fan/hub-queries";
 import { anniversaryCountdown, whenText } from "@/lib/fan/hub-view";
@@ -7,11 +8,16 @@ import { getFanUser } from "@/lib/fan/session";
 import { getPublicSettings } from "@/lib/settings/public";
 import { dayKeyInZone, KST } from "@/lib/time";
 
-export const metadata: Metadata = {
-  title: "Fan Club hub | ILLIT Fan Site (unofficial)",
-  description:
-    "The fan club hub: a countdown to the next date, your bias and era colors, and the tools for fans. An unofficial fan site.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  // Fan Club pages are login-gated, so search engines get nothing from them.
+  return pageMetadata({
+    title: "Fan Club hub",
+    path: "/fan",
+    description:
+      "The fan club hub: a countdown to the next date, your bias and era colors, and the tools for fans. An unofficial fan site.",
+    noindex: true,
+  });
+}
 
 // The welcome bar and the countdown clock are personal and live, so the page renders per request.
 // The published data behind it (members, releases, the countdown row) is cached by tag.

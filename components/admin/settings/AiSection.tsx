@@ -42,7 +42,10 @@ export function AiSection() {
       description={
         <>
           Writes one draft a day. Drafts wait in{" "}
-          <Link href="/admin/blog">AI Blog</Link> for a person to approve.
+          <Link href="/admin/blog" className="underline">
+            AI Blog
+          </Link>{" "}
+          for a person to approve.
         </>
       }
     >

@@ -299,7 +299,8 @@ export function NoticeReader({
                   <span className="font-display text-lg font-bold">
                     Drop the schedule image here
                   </span>
-                  <span className="text-[13px] text-muted">
+                  {/* The drop zone stays blush in dark mode, so its secondary text is a fixed dark tone, not the theme's muted. */}
+                  <span className="text-[13px] text-[#5e5a78]">
                     PNG, JPEG or WebP from the official account · up to 8 MB
                   </span>
                 </>

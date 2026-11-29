@@ -7,12 +7,16 @@ import {
 } from "@/lib/blog/public-queries";
 import { dayOf, monthOf, tagFromParams } from "@/lib/blog/public-view";
 import { BLOG_PAGE_SIZE } from "@/lib/blog/types";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog | ILLIT Fan Site (unofficial)",
-  description:
-    "A daily fan blog about ILLIT: recaps, trivia and listening guides. Posts marked AI are written by AI. Fan content, not official. An unofficial fan site.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Blog",
+    path: "/blog",
+    description:
+      "A daily fan blog about ILLIT: recaps, trivia and listening guides. Posts marked AI are written by AI. Fan content, not official. An unofficial fan site.",
+  });
+}
 
 /**
  * The reads are cached and tagged (a post save refreshes them); `searchParams` picks the tag, so the HTML itself is

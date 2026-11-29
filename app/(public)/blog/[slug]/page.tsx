@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PostView } from "@/components/blog/PostView";
 import { getBlogPost, listBlogSlugs } from "@/lib/blog/public-queries";
 import { isBlogSlug } from "@/lib/blog/public-view";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,18 +17,27 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = isBlogSlug(slug) ? await getBlogPost(slug) : null;
-  if (!post) return { title: "Post not found | ILLIT Fan Site (unofficial)" };
+  if (!post)
+    return pageMetadata({
+      title: "Post not found",
+      path: "/blog",
+      description: "This blog post does not exist.",
+      noindex: true,
+    });
   const note = post.isAi ? " Written by AI. Fan content, not official." : "";
-  return {
-    title: `${post.title} | ILLIT Fan Site (unofficial)`,
-    description: `${post.excerpt}${note}`.trim() || undefined,
-    openGraph: {
-      type: "article",
-      title: post.title,
-      publishedTime: post.publishedAt,
-      images: post.cover ? [{ url: post.cover.url }] : undefined,
-    },
-  };
+  return pageMetadata({
+    title: post.title,
+    path: `/blog/${slug}`,
+    description:
+      `${post.excerpt}${note}`.trim() ||
+      "A fan blog post about ILLIT. An unofficial fan site.",
+    type: "article",
+    publishedTime: post.publishedAt,
+    // The cover is licensed media (RLS hides the rest); without one, the generated gradient-and-title card is used.
+    image: post.cover
+      ? { url: post.cover.url, alt: post.cover.alt }
+      : "file",
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {

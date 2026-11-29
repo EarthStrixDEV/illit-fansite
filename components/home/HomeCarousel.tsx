@@ -20,7 +20,7 @@ function heroSlide(slide: HeroSlide, index: number): Slide {
           alt={slide.image.alt}
           fill
           sizes="100vw"
-          priority={index === 0}
+          // Below the hero on phone and desktop, so it must not compete with the hero's own images and fonts.
           className="object-cover"
         />
         <Chip

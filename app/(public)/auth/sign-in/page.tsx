@@ -4,13 +4,18 @@ import { AuthCard } from "@/components/auth/AuthCard";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { getSessionUserId } from "@/lib/auth";
 import { safeRedirect } from "@/lib/safe-redirect";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Sign in",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Sign in",
+    path: "/auth/sign-in",
+    description: "Sign in to the fan club of this unofficial ILLIT fan site.",
+    noindex: true,
+  });
+}
 
 export default async function SignInPage({
   searchParams,

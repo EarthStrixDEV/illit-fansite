@@ -89,7 +89,7 @@ export function ChatPanel({
         <ul
           ref={logRef}
           className="live-log"
-          role="log"
+          // No role="log": it would replace the list role and orphan the <li> children.
           aria-live="polite"
           aria-label="Room chat messages"
           tabIndex={0}

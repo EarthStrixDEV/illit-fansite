@@ -49,6 +49,8 @@ function Polaroid({
               alt=""
               fill
               sizes="170px"
+              // The first polaroids are in the first viewport on phone and desktop: fetch them early.
+              priority={index < 2}
               className="object-cover"
             />
             <span className="absolute inset-x-1 bottom-1 truncate rounded bg-[#1e1b3a]/70 px-1.5 py-0.5 text-[10px] text-white">

@@ -126,13 +126,14 @@
   .chip-white {
     background: #fff;
   }
+  /* Cancelled and past event cards are dimmed to 90% opacity, so these two start darker than 4.5:1 needs. */
   .chip-soldout {
-    background: #6e6a86;
+    background: #5e5a78;
     color: #fff;
   }
   .chip-past {
     background: var(--line);
-    color: var(--muted);
+    color: var(--ink);
   }
   .chip-ink {
     background: #1e1b3a;
@@ -595,6 +596,11 @@
     background: var(--pop);
     color: var(--on-bright);
     font-weight: 700;
+  }
+  /* The dimmed album and time text drops below 4.5:1 on the pop pink; the current row shows it at full strength.
+     !important because the Tailwind utilities layer would otherwise win over this components layer. */
+  .music-trow[aria-current="true"] .opacity-75 {
+    opacity: 1 !important;
   }
   .music-trow-sub {
     display: none;
