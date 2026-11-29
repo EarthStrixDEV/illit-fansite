@@ -1,0 +1,276 @@
+/* Fan Club Wrapped (/fan/wrapped/[year], /kit-fan-wrapped). Tokens come from tokens.css, buttons and the sticker card
+   from components.css. Imported by the Wrapped components, not by globals.css. Motion sits in no-preference queries;
+   tokens.css also switches animation off. */
+@layer components {
+  .wr-root {
+    box-sizing: border-box;
+    padding: 48px 24px 80px;
+  }
+  .wr-col {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .wr-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .wr-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pop-ink);
+    text-decoration: none;
+  }
+  .wr-back:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .wr-back:focus-visible,
+  .wr-thumb:focus-visible {
+    outline: 2px solid var(--pop-ink);
+    outline-offset: 2px;
+  }
+  .wr-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .wr-eyebrow {
+    color: var(--pop-ink);
+  }
+  .wr-h1 {
+    margin: 0;
+    font: 600 48px/1.05 var(--display);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .wr-lede {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .wr-sample {
+    align-self: flex-start;
+  }
+
+  /* ---------- Story ---------- */
+  .wr-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+  }
+  .wr-stage {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: min(360px, 100%);
+  }
+  .wr-slide {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    padding: 28px;
+    overflow: hidden;
+    border-radius: 32px;
+    box-shadow: 0 24px 48px rgba(30, 27, 58, 0.2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wr-slide {
+      animation: popin 500ms var(--spring) both;
+    }
+  }
+  .wr-bars {
+    display: flex;
+    gap: 4px;
+  }
+  .wr-bar {
+    display: block;
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+  }
+  .wr-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wr-kicker {
+    color: inherit;
+    opacity: 0.8;
+  }
+  .wr-big {
+    font-family: var(--display);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  .wr-line {
+    font: 600 26px/1.15 var(--display);
+  }
+  .wr-subtext {
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+  .wr-foot {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wr-sig {
+    min-width: 0;
+    overflow: hidden;
+    font: 600 26px/1.1 var(--signature);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .wr-brand {
+    flex: none;
+    font: 600 14px/1 var(--display);
+  }
+  .wr-nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .wr-pos {
+    min-width: 52px;
+    font-size: 14px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  /* ---------- Side ---------- */
+  .wr-side {
+    display: flex;
+    flex: 1 1 420px;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+  .wr-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    box-sizing: border-box;
+  }
+  .wr-thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .wr-thumb {
+    display: flex;
+    align-items: flex-end;
+    box-sizing: border-box;
+    min-width: 44px;
+    padding: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px solid transparent;
+    border-radius: 14px;
+    aspect-ratio: 9 / 16;
+  }
+  .wr-thumb-on {
+    border-color: var(--pop-ink);
+  }
+  .wr-thumb-big {
+    max-width: 100%;
+    overflow: hidden;
+    font: 700 18px/1.1 var(--display);
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .wr-share-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .wr-status {
+    min-height: 1.4em;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .wr-note {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  /* Ink card in both themes: the ink token turns light in dark mode. */
+  .wr-fandom {
+    gap: 10px;
+    color: #fff;
+    background: #1e1b3a;
+  }
+  .wr-fandom-lbl {
+    color: #b9b0d6;
+  }
+  .wr-fandom-title {
+    font: 600 22px/1.3 var(--display);
+  }
+  .wr-fandom-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #d8d1ec;
+  }
+
+  /* ---------- Empty state ---------- */
+  .wr-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    max-width: 560px;
+    padding: 28px;
+  }
+  .wr-empty-title {
+    margin: 0;
+    font: 600 24px/1.2 var(--display);
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .wr-root {
+      padding: 24px 16px 56px;
+    }
+    .wr-h1 {
+      font-size: 34px;
+    }
+    .wr-layout {
+      gap: 28px;
+    }
+    .wr-card {
+      padding: 20px;
+    }
+    .wr-thumbs {
+      gap: 6px;
+    }
+    .wr-thumb {
+      padding: 6px;
+    }
+    .wr-thumb-big {
+      font-size: 13px;
+    }
+  }
+}
