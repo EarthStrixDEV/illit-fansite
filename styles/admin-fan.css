@@ -1,0 +1,145 @@
+/* Settings: Fan Club (.adm-fan-*). Tables, editors and form pieces reuse .adm-pg-*, .adm-m-* and .adm-set-*. Imported after admin.css. */
+
+.adm-fan-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.adm-fan-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.adm-fan-thumb {
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* A media select with the chosen image beside it. */
+.adm-fan-media {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.adm-fan-media .adm-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* One teaser: label, unlock time, image, remove. */
+.adm-fan-teaser {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.adm-fan-teaser-remove {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* "Create the set" and the album filter. */
+.adm-fan-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.adm-fan-set .adm-field {
+  flex: 1 1 260px;
+}
+.adm-fan-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Live chat moderation. */
+.adm-fan-msgs {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.adm-fan-msg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.adm-fan-msg:last-child {
+  border-bottom: 0;
+}
+.adm-fan-msg[data-hidden="true"] {
+  background: var(--surface);
+}
+.adm-fan-msg[data-hidden="true"] .adm-fan-msg-body {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+.adm-fan-msg-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.adm-fan-msg-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.adm-fan-msg-body {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  /* Four tabs do not fit in 88px each on a phone: share the width instead of overflowing the page. */
+  .adm-pg-tabbar:has(> [aria-label="Fan Club"]) {
+    min-width: 0;
+  }
+  .adm-pg-tabbar > [aria-label="Fan Club"] {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+  }
+  .adm-pg-tabbar > [aria-label="Fan Club"] .adm-seg {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .adm-fan-teaser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adm-fan-msg {
+    flex-wrap: wrap;
+  }
+  .adm-fan-set .adm-btn,
+  .adm-fan-msg .adm-btn {
+    min-height: 44px;
+  }
+}
