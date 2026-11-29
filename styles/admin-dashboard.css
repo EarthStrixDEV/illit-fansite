@@ -1,0 +1,145 @@
+/* Admin dashboard (Phase 11). Uses the admin tokens from admin.css. */
+.adm-dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+.adm-dash-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  color: var(--ink);
+  text-decoration: none;
+  min-height: 44px;
+}
+.adm-dash-stat:hover {
+  border-color: var(--acc);
+}
+.adm-dash-stat-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.adm-dash-stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.adm-dash-stat-hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.adm-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.adm-dash-grid > section:last-child {
+  grid-column: 1 / -1;
+}
+.adm-dash-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.adm-dash-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.adm-dash-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.adm-dash-card-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+.adm-dash-card-head a {
+  font-size: 13px;
+}
+.adm-dash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.adm-dash-list > li + li {
+  border-top: 1px solid var(--line);
+}
+.adm-dash-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.adm-dash-row:hover {
+  color: var(--acc-ink);
+}
+.adm-dash-static + .adm-dash-static {
+  border-top: 1px solid var(--line);
+}
+.adm-dash-event,
+.adm-dash-activity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 0;
+}
+.adm-dash-event > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.adm-dash-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+.adm-dash-activity .adm-dash-sub {
+  white-space: nowrap;
+}
+.adm-dash-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.adm-dash-empty {
+  margin: 0;
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.adm-dash-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.adm-dash-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.adm-dash-links .adm-btn {
+  text-decoration: none;
+}

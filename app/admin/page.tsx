@@ -1,10 +1,17 @@
-import { PageHeader } from "@/components/admin/PageHeader";
+import { Dashboard } from "@/components/admin/dashboard/Dashboard";
+import { requireRole } from "@/lib/auth";
+import { withUser } from "@/lib/db/client";
+import { loadDashboard } from "@/lib/dashboard/queries";
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  const user = await requireRole("editor");
+  const now = new Date();
+  const data = await withUser(user.id, (db) => loadDashboard(db, now));
   return (
-    <PageHeader
-      title="Dashboard"
-      description="The real dashboard arrives in Phase 11. For now, use the sections in the sidebar."
+    <Dashboard
+      data={data}
+      role={user.role === "admin" ? "admin" : "editor"}
+      now={now}
     />
   );
 }
