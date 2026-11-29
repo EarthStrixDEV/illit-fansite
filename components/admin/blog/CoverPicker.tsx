@@ -4,7 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { fetchMedia } from "@/components/admin/members/api";
 import { hasKnownLicense } from "@/lib/blog/admin-view";
 import type { MediaItem } from "@/lib/media/types";
-import { fileName, filterMedia, orientation } from "@/lib/media/view";
+import {
+  fileName,
+  filterMedia,
+  onlyImages,
+  orientation,
+} from "@/lib/media/view";
 import type { PickedImage } from "./draft";
 
 type Props = {
@@ -41,7 +46,7 @@ export function CoverPicker({ currentId, onPick, onClose }: Props) {
   }, []);
 
   const licensed = useMemo(
-    () => (items ?? []).filter((i) => hasKnownLicense(i.license)),
+    () => onlyImages(items ?? []).filter((i) => hasKnownLicense(i.license)),
     [items],
   );
   const visible = useMemo(

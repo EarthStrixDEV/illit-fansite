@@ -13,12 +13,11 @@ import {
   filterMedia,
   KIND_LABEL,
   mediaStatus,
-  orientation,
 } from "@/lib/media/view";
+import { ACCEPT_ANY } from "./accept";
 import { MediaDetailPanel } from "./MediaDetailPanel";
+import { MediaThumb } from "./MediaThumb";
 import { UploadDialog } from "./UploadDialog";
-
-const ACCEPT = "image/jpeg,image/png,image/webp,image/gif,image/avif";
 
 /** The /admin/media screen. The server sends the whole library; filtering and search happen here. */
 export function MediaLibrary({ initial }: { initial: MediaListResult }) {
@@ -57,7 +56,7 @@ export function MediaLibrary({ initial }: { initial: MediaListResult }) {
             Upload files
             <input
               type="file"
-              accept={ACCEPT}
+              accept={ACCEPT_ANY}
               multiple
               className="sr-only"
               onChange={(e) => {
@@ -118,12 +117,7 @@ export function MediaLibrary({ initial }: { initial: MediaListResult }) {
                 aria-pressed={item.id === selectedId}
                 onClick={() => setSelectedId(item.id)}
               >
-                <span
-                  className={`adm-thumb adm-ratio-${orientation(item.width, item.height)}`}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- already served from the Blob CDN */}
-                  <img src={item.url} alt="" loading="lazy" />
-                </span>
+                <MediaThumb item={item} />
                 <span className="break-all font-mono text-xs">
                   {fileName(item.path)}
                 </span>
@@ -141,7 +135,7 @@ export function MediaLibrary({ initial }: { initial: MediaListResult }) {
           {visible.length === 0 && (
             <p className="col-span-full p-7 text-center text-[var(--muted)]">
               {items.length === 0
-                ? "No files yet. Upload your first image."
+                ? "No files yet. Upload your first image or 3D model."
                 : "No files match."}
             </p>
           )}
@@ -169,7 +163,7 @@ export function MediaLibrary({ initial }: { initial: MediaListResult }) {
             className="adm-card p-7 text-center text-[var(--muted)]"
             style={{ flex: "1 1 360px" }}
           >
-            Select a file to edit its alt text, credit and license.
+            Select a file to edit its credit, license and alt text.
           </section>
         )}
       </div>

@@ -1,7 +1,7 @@
 import { checkRole } from "@/lib/auth";
 import { withUser } from "@/lib/db/client";
-import { deleteBlob, fileErrorResponse, uploadImage } from "@/lib/media/blob";
-import { replaceMediaFile } from "@/lib/media/queries";
+import { deleteBlob, fileErrorResponse, uploadMedia } from "@/lib/media/blob";
+import { getMedia, replaceMediaFile } from "@/lib/media/queries";
 import { idSchema } from "@/lib/media/schema";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -10,7 +10,8 @@ const notFound = () => Response.json({ error: "Not found" }, { status: 404 });
 
 /**
  * PUT /api/admin/media/[id]/file (multipart: file) -> MediaItem
- * Swaps the image but keeps the id, so everything that uses it keeps working.
+ * Swaps the file but keeps the id, so everything that uses it keeps working.
+ * A model is replaced by a .glb and an image by an image: the row's kind decides.
  */
 export async function PUT(request: Request, { params }: Ctx) {
   const check = await checkRole("editor");
@@ -24,9 +25,12 @@ export async function PUT(request: Request, { params }: Ctx) {
   if (!(file instanceof File))
     return Response.json({ error: "file is required" }, { status: 400 });
 
+  // An unknown id is an image upload that is removed again below, then 404.
+  const current = await withUser(check.user.id, (db) => getMedia(db, id.data));
+
   let stored;
   try {
-    stored = await uploadImage(file);
+    stored = await uploadMedia(file, current?.kind ?? "photos");
   } catch (e) {
     const rejected = fileErrorResponse(e);
     if (rejected) return rejected;

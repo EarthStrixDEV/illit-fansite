@@ -1,9 +1,21 @@
+import { MODEL_MIME } from "../city/types";
+
 /** 'models' are .glb files for the Mini City. */
 export const MEDIA_KINDS = ["photos", "covers", "graphics", "models"] as const;
 export const MEDIA_LICENSES = ["own", "licensed", "press", "todo"] as const;
 
 export type MediaKind = (typeof MEDIA_KINDS)[number];
 export type MediaLicense = (typeof MEDIA_LICENSES)[number];
+
+/** A .glb is stored with kind 'models'; every image has one of the other kinds. */
+export const isModelMime = (mimeType: string) => mimeType === MODEL_MIME;
+
+/** Whether `kind` fits a stored file of this mime type. */
+export const kindMatchesMime = (kind: MediaKind, mimeType: string) =>
+  (kind === "models") === isModelMime(mimeType);
+
+/** Images are shown as an `<img>` and need alt text; a model is never shown as an image. */
+export const needsAlt = (kind: MediaKind) => kind !== "models";
 
 /** A `media` row as the admin API returns it (JSON-safe), plus the fields the Media screen derives from it. */
 export type MediaItem = {
@@ -24,7 +36,7 @@ export type MediaItem = {
   createdAt: string;
   /** How many places use this file. Zero means it is safe to delete. */
   usageCount: number;
-  /** Alt text is missing or the license is still 'todo' (the file stays hidden on the live site). */
+  /** Alt text is missing (images only) or the license is still 'todo' (the file stays hidden on the live site). */
   needsAttention: boolean;
 };
 

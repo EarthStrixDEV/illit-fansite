@@ -7,8 +7,10 @@ import {
   type MediaItem,
   type MediaKind,
   type MediaLicense,
+  needsAlt,
 } from "@/lib/media/types";
 import { formatBytes, KIND_LABEL, LICENSE_LABEL } from "@/lib/media/view";
+import { acceptFor, isGlbName } from "./accept";
 import { uploadMedia } from "./api";
 
 type Props = {
@@ -17,12 +19,23 @@ type Props = {
   onUploaded: (items: MediaItem[]) => void;
 };
 
-/** Collects the alt text and credit the API requires, then uploads the files one by one. */
-export function UploadDialog({ files, onClose, onUploaded }: Props) {
+/**
+ * Collects the credit (and, for images, the alt text) the API requires, then uploads the files one by one.
+ * The type decides what the server accepts: 3D models take .glb files, every other type takes images.
+ */
+export function UploadDialog({
+  files: initialFiles,
+  onClose,
+  onUploaded,
+}: Props) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [alts, setAlts] = useState<string[]>(() => files.map(() => ""));
+  const [files, setFiles] = useState(initialFiles);
+  const [alts, setAlts] = useState<string[]>(() => initialFiles.map(() => ""));
   const [credit, setCredit] = useState("");
-  const [kind, setKind] = useState<MediaKind>("photos");
+  // Starts from the chosen files; the server still reads the real type from the bytes.
+  const [kind, setKind] = useState<MediaKind>(
+    initialFiles.every((f) => isGlbName(f.name)) ? "models" : "photos",
+  );
   const [license, setLicense] = useState<MediaLicense>("todo");
   const [sourceUrl, setSourceUrl] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,7 +46,13 @@ export function UploadDialog({ files, onClose, onUploaded }: Props) {
     ref.current?.showModal();
   }, []);
 
-  const missing = alts.some((a) => !a.trim()) || !credit.trim();
+  const altNeeded = needsAlt(kind);
+  const missing = (altNeeded && alts.some((a) => !a.trim())) || !credit.trim();
+
+  function addFiles(added: File[]) {
+    setFiles((list) => [...list, ...added]);
+    setAlts((list) => [...list, ...added.map(() => "")]);
+  }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -106,9 +125,30 @@ export function UploadDialog({ files, onClose, onUploaded }: Props) {
           </button>
         </div>
         <p className="adm-hint">
-          Alt text and credit are required. Use only images you made, licensed,
-          or have permission to use. Do not hotlink from official sites.
+          {altNeeded
+            ? "Alt text and credit are required."
+            : "Credit is required. A 3D model needs no alt text."}{" "}
+          Use only files you made, licensed, or have permission to use. Do not
+          hotlink from official sites.
         </p>
+        <label className="adm-btn adm-upload relative self-start overflow-hidden">
+          Add more files
+          <input
+            type="file"
+            accept={acceptFor(kind)}
+            multiple
+            className="sr-only"
+            disabled={busy}
+            onChange={(e) => {
+              const added = Array.from(e.target.files ?? []);
+              e.target.value = "";
+              if (added.length) addFiles(added);
+            }}
+          />
+        </label>
+        {kind === "models" && (
+          <p className="adm-hint">Models must be .glb files of at most 4 MB.</p>
+        )}
 
         <div className="adm-grid-2">
           <label className="adm-field">
@@ -179,25 +219,28 @@ export function UploadDialog({ files, onClose, onUploaded }: Props) {
                   {formatBytes(file.size)}
                 </span>
               </div>
-              <label className="adm-field">
-                <span className="adm-label">Alt text *</span>
-                <textarea
-                  className="adm-input"
-                  rows={2}
-                  value={alts[i]}
-                  onChange={(e) =>
-                    setAlts((list) =>
-                      list.map((a, j) => (j === i ? e.target.value : a)),
-                    )
-                  }
-                  placeholder="What’s in the image, in one sentence"
-                  aria-invalid={showMissing && !alts[i].trim()}
-                  required
-                />
-                <span className="adm-hint">
-                  Name a member only if the source says who it is. Don’t guess.
-                </span>
-              </label>
+              {altNeeded && (
+                <label className="adm-field">
+                  <span className="adm-label">Alt text *</span>
+                  <textarea
+                    className="adm-input"
+                    rows={2}
+                    value={alts[i]}
+                    onChange={(e) =>
+                      setAlts((list) =>
+                        list.map((a, j) => (j === i ? e.target.value : a)),
+                      )
+                    }
+                    placeholder="What’s in the image, in one sentence"
+                    aria-invalid={showMissing && !alts[i].trim()}
+                    required
+                  />
+                  <span className="adm-hint">
+                    Name a member only if the source says who it is. Don’t
+                    guess.
+                  </span>
+                </label>
+              )}
               {errors[i] && (
                 <p
                   role="alert"
@@ -217,7 +260,9 @@ export function UploadDialog({ files, onClose, onUploaded }: Props) {
 
         <div role="status" className="adm-hint">
           {showMissing && missing
-            ? "Fill in the credit and the alt text for every file."
+            ? altNeeded
+              ? "Fill in the credit and the alt text for every file."
+              : "Fill in the credit."
             : busy
               ? "Uploading…"
               : ""}
