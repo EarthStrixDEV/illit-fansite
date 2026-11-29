@@ -62,8 +62,11 @@ vi.mock("@/lib/db/client", async () => {
 
 import { POST as answer } from "@/app/api/game/answer/route";
 import { GET as leaderboard } from "@/app/api/game/leaderboard/route";
-import { GET as round } from "@/app/api/game/round/route";
+import { GET as roundRoute } from "@/app/api/game/round/route";
 import { POST as score } from "@/app/api/game/score/route";
+
+// The round route reads the caller's IP for its rate limit, so it needs a request.
+const round = () => roundRoute(new Request("http://localhost/api/game/round"));
 
 let pg: PGlite;
 
@@ -77,7 +80,9 @@ afterAll(async () => {
   await pg.close();
 });
 beforeEach(async () => {
-  await pg.exec("delete from game_scores; delete from site_settings");
+  await pg.exec(
+    "delete from game_scores; delete from site_settings; delete from rate_limits",
+  );
   await seedItems(pg);
   world.user = { id: ALICE, role: "fan", isBanned: false };
   world.down = false;

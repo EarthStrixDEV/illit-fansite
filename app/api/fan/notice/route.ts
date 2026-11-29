@@ -7,6 +7,7 @@ import { DAILY_JOB_LIMIT, MAX_IMAGE_BYTES } from "@/lib/fan/notice-core";
 import { gateFan, json } from "@/lib/fan/notice-http";
 import { sniffNoticeImage } from "@/lib/fan/notice-image";
 import { createJob, jobsToday, RateLimitError } from "@/lib/fan/notice-queries";
+import { enforce, RULES } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,8 @@ export async function POST(req: Request) {
   const gate = await gateFan(req);
   if (!gate.ok) return gate.res;
   const userId = gate.user.id;
+  const limited = await enforce(req, userId, RULES.noticeUpload);
+  if (limited) return limited;
   if (!process.env.BLOB_READ_WRITE_TOKEN)
     return json(503, { error: "Image storage isn't configured." });
 

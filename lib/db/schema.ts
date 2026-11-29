@@ -579,3 +579,18 @@ export const fanRoomItems = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.itemId] })],
 );
+
+// Written only by app.rate_limit_hit() (SECURITY DEFINER, see drizzle/0003_rate_limits.sql). site_app has no grant on it.
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    bucket: text("bucket").notNull(),
+    key: text("key").notNull(),
+    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+    hits: integer("hits").notNull().default(0),
+  },
+  (t) => [
+    primaryKey({ columns: [t.bucket, t.key] }),
+    index("rate_limits_bucket_window_idx").on(t.bucket, t.windowStart),
+  ],
+);

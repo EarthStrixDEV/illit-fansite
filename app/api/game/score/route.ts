@@ -12,6 +12,7 @@ import {
 import type { ScoreResult } from "@/lib/game/public-types";
 import { checkTiming, scoreRound } from "@/lib/game/scoring";
 import { verifyRound } from "@/lib/game/token";
+import { enforce, RULES } from "@/lib/rate-limit";
 import { hasRole } from "@/lib/roles";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +34,8 @@ export async function POST(request: Request) {
     if (!user) return fail(401, "login_required", "Sign in to save your score");
     if (!hasRole(user, "fan"))
       return fail(403, "forbidden", "This account cannot save scores");
+    const limited = await enforce(request, user.id, RULES.gameScore);
+    if (limited) return limited;
 
     const parsed = body.safeParse(await readJson(request));
     if (!parsed.success) return fail(400, "bad_request", "Invalid request");
