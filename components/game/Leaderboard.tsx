@@ -29,7 +29,7 @@ export function Leaderboard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2
           id="game-leaderboard-title"
-          className="font-display text-2xl font-black tracking-tight"
+          className="font-display text-[22px] font-extrabold"
         >
           Leaderboard
         </h2>
@@ -67,7 +67,9 @@ export function Leaderboard({
 function Rows({ data }: { data: LeaderboardResponse }) {
   const { rows, you } = data;
   if (rows.length === 0)
-    return <EmptyState>No scores yet. Be the first on the board!</EmptyState>;
+    return (
+      <EmptyState>No scores yet. Play a round to get on the board.</EmptyState>
+    );
 
   // The player's own row sits below the list when they are not in the top 10.
   const outside = you && !rows.some((r) => r.rank === you.rank) ? you : null;
@@ -98,6 +100,7 @@ function Rows({ data }: { data: LeaderboardResponse }) {
           <span className="game-board-score">{scoreLabel(outside.best)}</span>
         </p>
       )}
+      <p className="text-xs text-muted">Top 10 this season.</p>
     </>
   );
 }

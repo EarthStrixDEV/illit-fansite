@@ -154,3 +154,35 @@ export function confettiPiece(i: number): ConfettiPiece {
     spin: Math.round((frac(i * 0.4655712) - 0.5) * 1080),
   };
 }
+
+export const STAR_BURST_COUNT = 14;
+
+export type StarBurstPiece = {
+  /** Where the star ends up, relative to the card centre, in px. */
+  dx: number;
+  dy: number;
+  /** Spin by the end of the flight, in degrees. */
+  rot: number;
+  size: number;
+  /** Start delay in ms. */
+  delay: number;
+  color: string;
+};
+
+const STAR_BURST_COLORS = ["#ff4f9a", "#4d7cff", "#8be8d4", "#ffe66d"];
+
+/**
+ * Star `i` of the burst that plays when an answer is right: fanned round a circle, so the burst looks the same on
+ * every render and matches between server and browser.
+ */
+export function starBurstPiece(i: number): StarBurstPiece {
+  const angle = (i / STAR_BURST_COUNT) * Math.PI * 2;
+  return {
+    dx: Math.round(Math.cos(angle) * (160 + (i % 3) * 50)),
+    dy: Math.round(Math.sin(angle) * (110 + (i % 4) * 30)),
+    rot: (i * 47) % 360,
+    size: 14 + (i % 3) * 6,
+    delay: (i % 4) * 40,
+    color: STAR_BURST_COLORS[i % STAR_BURST_COLORS.length],
+  };
+}

@@ -80,6 +80,15 @@ export function faceColors(color: string): {
   };
 }
 
+/** A building stands behind the east-west road (so the people on it walk in front of it) when it ends before the road. */
+const ROAD_START = 3.3;
+
+/** The two people strolling along the roads: where each starts and ends on screen (same walk as the artboard). */
+export const ROAD_WALKERS: readonly { from: Point; to: Point }[] = [
+  { from: project(0.3, 3.55, 0), to: project(9.3, 3.55, 0) },
+  { from: project(3.55, 0.3, 0), to: project(3.55, 9.3, 0) },
+];
+
 export type IsoBuilding = {
   id: string;
   name: string;
@@ -89,6 +98,10 @@ export type IsoBuilding = {
   left: string;
   right: string;
   door: string;
+  /** A small window on the right face. */
+  win: string;
+  /** Ends before the first road, so the walkers pass in front of it. */
+  behindRoad: boolean;
   /** Outline of the whole building, for hover and focus highlights and hit testing. */
   hit: string;
   /** Face fills. */
@@ -115,6 +128,8 @@ function building(spot: CitySpot): IsoBuilding {
   const top = z + h;
   const doorTop = z + Math.min(0.7, h * 0.4);
   const colors = faceColors(spot.color);
+  const winH = Math.min(0.35, h * 0.2);
+  const winZ = z + Math.min(Math.max(0.5, h * 0.55), h - winH - 0.05);
   return {
     id: spot.id,
     name: spot.name,
@@ -143,6 +158,13 @@ function building(spot: CitySpot): IsoBuilding {
       project(x + w * 0.6, y + d, doorTop),
       project(x + w * 0.4, y + d, doorTop),
     ]),
+    win: poly([
+      project(x + w, y + d * 0.3, winZ),
+      project(x + w, y + d * 0.7, winZ),
+      project(x + w, y + d * 0.7, winZ + winH),
+      project(x + w, y + d * 0.3, winZ + winH),
+    ]),
+    behindRoad: y + d <= ROAD_START,
     hit: poly([
       project(x, y + d, z),
       project(x + w, y + d, z),
@@ -185,16 +207,16 @@ export function buildIsoCity(spots: readonly CitySpot[]): IsoCity {
       project(S, 0, -0.4),
     ]),
     road1: poly([
-      project(0, 3.3, 0),
-      project(S, 3.3, 0),
+      project(0, ROAD_START, 0),
+      project(S, ROAD_START, 0),
       project(S, 3.8, 0),
       project(0, 3.8, 0),
     ]),
     road2: poly([
-      project(3.3, 0, 0),
+      project(ROAD_START, 0, 0),
       project(3.8, 0, 0),
       project(3.8, S, 0),
-      project(3.3, S, 0),
+      project(ROAD_START, S, 0),
     ]),
     buildings: sorted.map(({ spot }) => building(spot)),
   };

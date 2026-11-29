@@ -58,6 +58,13 @@ export function GameBoard({
     void loadBoard();
   }, [loadBoard]);
 
+  // Back to the start card, dropping any answer or save still in flight; the board is read again in case it was saved.
+  const quit = () => {
+    run.current++;
+    setStage({ name: "start" });
+    void loadBoard();
+  };
+
   const retryBoard = () => {
     setBoard({ status: "loading" });
     void loadBoard();
@@ -175,31 +182,42 @@ export function GameBoard({
     }
   };
 
+  const inRound = stage.name === "playing" || stage.name === "finished";
+
   return (
     <div className="mx-auto max-w-[1200px] px-4 pt-10 pb-24 sm:px-6 sm:pt-12">
       <div className="flex flex-col gap-7">
         <header className="relative flex flex-col gap-3">
           <Star
-            size={72}
-            fill="#8BE8D4"
-            className="absolute top-0 right-[4%] max-sm:hidden motion-safe:animate-[spin_14s_linear_infinite]"
+            size={90}
+            fill="#FFE66D"
+            className="absolute top-0 right-[7%] max-sm:hidden motion-safe:animate-[spin_14s_linear_infinite]"
           />
-          <h1 className="font-display text-[clamp(48px,7vw,88px)] leading-[0.95] font-black tracking-[-0.03em]">
-            Quiz{" "}
+          {inRound && (
+            <nav aria-label="Breadcrumb" className="text-sm text-muted">
+              <button type="button" onClick={quit} className="game-crumb">
+                Game
+              </button>{" "}
+              / <span className="font-bold text-ink">Quiz</span>
+            </nav>
+          )}
+          <h1 className="font-display text-[clamp(44px,6.5vw,84px)] leading-[0.98] font-black tracking-[-0.03em]">
+            How well do you know{" "}
             <span className="inline-block -rotate-2 rounded-2xl bg-pop px-3.5 text-[#1e1b3a]">
-              time
+              ILLIT?
             </span>
           </h1>
           <p className="max-w-[60ch] text-[17px] leading-relaxed text-muted">
-            Answer up to ten questions and see right away if you got each one.
-            Sign in to put your score on the season leaderboard.
+            Every question comes from verified facts. Answer up to ten and see
+            right away if you got each one. Sign in to put your score on the
+            season leaderboard.
           </p>
         </header>
 
         <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
           <section
             aria-label="Quiz"
-            className="sticker-card game-card relative min-w-0"
+            className="sticker-card game-card relative mx-auto w-full min-w-0 max-w-[720px]"
           >
             {stage.name === "playing" ? (
               <PlayView
@@ -207,9 +225,11 @@ export function GameBoard({
                 index={stage.round.index}
                 total={stage.round.questions.length}
                 season={stage.round.season}
+                score={localScore(stage.round.correct)}
                 step={stage.round.step}
                 onChoose={(picked) => void choose(stage.round, picked)}
                 onNext={() => next(stage.round)}
+                onQuit={quit}
               />
             ) : stage.name === "finished" ? (
               <ResultView
@@ -223,6 +243,9 @@ export function GameBoard({
                 stage={stage}
                 signedIn={signedIn}
                 season={board.status === "ok" ? board.data.season : null}
+                best={
+                  board.status === "ok" ? (board.data.you?.best ?? null) : null
+                }
                 onStart={() => void start()}
               />
             )}
