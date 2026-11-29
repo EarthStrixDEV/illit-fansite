@@ -4,7 +4,7 @@ import {
   deleteBlob,
   fileErrorResponse,
   MAX_IMAGE_BYTES,
-  uploadImage,
+  uploadMedia,
 } from "@/lib/media/blob";
 import { createMedia, listMedia } from "@/lib/media/queries";
 import { listQuerySchema, uploadFieldsSchema } from "@/lib/media/schema";
@@ -30,7 +30,10 @@ export async function GET(request: Request) {
   );
 }
 
-/** POST /api/admin/media (multipart: file, alt, credit, kind?, license?, source_url?) -> 201 MediaItem */
+/**
+ * POST /api/admin/media (multipart: file, alt, credit, kind?, license?, source_url?) -> 201 MediaItem
+ * kind 'models' takes a .glb (alt is optional), every other kind takes an image (alt is required).
+ */
 export async function POST(request: Request) {
   const check = await checkRole("editor");
   if (!check.ok) return check.response;
@@ -81,7 +84,7 @@ export async function POST(request: Request) {
 
   let stored;
   try {
-    stored = await uploadImage(file);
+    stored = await uploadMedia(file, fields.data.kind);
   } catch (e) {
     const rejected = fileErrorResponse(e);
     if (rejected) return rejected;

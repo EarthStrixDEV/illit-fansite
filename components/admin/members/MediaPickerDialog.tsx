@@ -6,6 +6,7 @@ import {
   fileName,
   filterMedia,
   mediaStatus,
+  onlyImages,
   orientation,
 } from "@/lib/media/view";
 import { fetchMedia } from "./api";
@@ -48,7 +49,7 @@ export function MediaPickerDialog({
   }, []);
 
   const visible = useMemo(
-    () => (items ? filterMedia(items, { q, kind: "all" }) : []),
+    () => (items ? filterMedia(onlyImages(items), { q, kind: "all" }) : []),
     [items, q],
   );
 
@@ -107,8 +108,8 @@ export function MediaPickerDialog({
           )}
           {items && visible.length === 0 && (
             <p className="adm-hint">
-              {items.length === 0
-                ? "The library is empty. Upload images on the Media page first."
+              {onlyImages(items).length === 0
+                ? "The library has no images. Upload images on the Media page first."
                 : "No files match."}
             </p>
           )}

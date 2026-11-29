@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MEDIA_KINDS, MEDIA_LICENSES } from "./types";
+import { MEDIA_KINDS, MEDIA_LICENSES, needsAlt } from "./types";
 
 const required = (what: string) =>
   z
@@ -13,13 +13,19 @@ const httpUrl = z
   .pipe(z.url({ protocol: /^https?$/, error: "Must be an http(s) URL" }));
 
 /** Text fields of an upload (multipart: `alt`, `credit`, `kind`, `license`, `source_url`). */
-export const uploadFieldsSchema = z.object({
-  alt: required("alt"),
-  credit: required("credit"),
-  kind: z.enum(MEDIA_KINDS).default("photos"),
-  license: z.enum(MEDIA_LICENSES).default("todo"),
-  sourceUrl: httpUrl.optional(),
-});
+export const uploadFieldsSchema = z
+  .object({
+    alt: required("alt").optional(),
+    credit: required("credit"),
+    kind: z.enum(MEDIA_KINDS).default("photos"),
+    license: z.enum(MEDIA_LICENSES).default("todo"),
+    sourceUrl: httpUrl.optional(),
+  })
+  // Alt text describes an image; a 3D model is never shown as one.
+  .refine((v) => !needsAlt(v.kind) || v.alt !== undefined, {
+    path: ["alt"],
+    error: "alt is required",
+  });
 export type UploadFields = z.infer<typeof uploadFieldsSchema>;
 
 /** PATCH body: any subset of the editable fields; `sourceUrl: null` clears it. */

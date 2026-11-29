@@ -8,6 +8,7 @@ import {
   updateMedia,
 } from "@/lib/media/queries";
 import { idSchema, patchSchema } from "@/lib/media/schema";
+import { kindMatchesMime } from "@/lib/media/types";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -43,10 +44,24 @@ export async function PATCH(request: Request, { params }: Ctx) {
       { status: 400 },
     );
 
-  const item = await withUser(check.user.id, (db) =>
-    updateMedia(db, id.data, body.data),
-  );
-  return item ? Response.json(item) : notFound();
+  const result = await withUser(check.user.id, async (db) => {
+    // A .glb stays 'models' and an image never becomes one.
+    if (body.data.kind) {
+      const current = await getMedia(db, id.data);
+      if (current && !kindMatchesMime(body.data.kind, current.mimeType))
+        return "kind_mismatch" as const;
+    }
+    return updateMedia(db, id.data, body.data);
+  });
+  if (result === "kind_mismatch")
+    return Response.json(
+      {
+        error:
+          "A .glb file must have the type 3D models, and an image cannot have it",
+      },
+      { status: 400 },
+    );
+  return result ? Response.json(result) : notFound();
 }
 
 /** DELETE /api/admin/media/[id] -> { deleted: true }, or 409 { error, usage } while the file is used */

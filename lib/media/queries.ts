@@ -18,12 +18,13 @@ import {
 } from "../db/schema";
 import type * as schema from "../db/schema";
 import type { MediaPatch, ListQuery, UploadFields } from "./schema";
-import type {
-  MediaItem,
-  MediaKind,
-  MediaLicense,
-  MediaListResult,
-  MediaUsage,
+import {
+  needsAlt,
+  type MediaItem,
+  type MediaKind,
+  type MediaLicense,
+  type MediaListResult,
+  type MediaUsage,
 } from "./types";
 
 export type MediaDb = PgDatabase<PgQueryResultHKT, typeof schema>;
@@ -57,11 +58,14 @@ function toItem(row: MediaRow, usageCount: number): MediaItem {
     uploadedBy: row.uploadedBy,
     createdAt: row.createdAt.toISOString(),
     usageCount,
-    needsAttention: !row.alt?.trim() || row.license === "todo",
+    needsAttention:
+      (needsAlt(row.kind as MediaKind) && !row.alt?.trim()) ||
+      row.license === "todo",
   };
 }
 
-const altMissing = sql`btrim(coalesce(${media.alt}, '')) = ''`;
+// Keep in step with needsAlt in ./types: a model ('models') needs no alt text.
+const altMissing = sql`(${media.kind} <> 'models' and btrim(coalesce(${media.alt}, '')) = '')`;
 const needsAttention = sql`(${altMissing} or ${media.license} = 'todo')`;
 
 /** Every column that points at media.id, one row per reference. Keep in step with the schema. */
@@ -235,7 +239,7 @@ export async function createMedia(
       mimeType: input.mimeType,
       width: input.width,
       height: input.height,
-      alt: input.alt,
+      alt: input.alt ?? null,
       credit: input.credit,
       kind: input.kind,
       license: input.license,

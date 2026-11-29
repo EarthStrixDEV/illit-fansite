@@ -1,4 +1,9 @@
-import type { MediaItem, MediaKind, MediaLicense } from "./types";
+import {
+  needsAlt,
+  type MediaItem,
+  type MediaKind,
+  type MediaLicense,
+} from "./types";
 
 export const KIND_LABEL: Record<MediaKind, string> = {
   photos: "Photos",
@@ -18,9 +23,11 @@ export type MediaStatus = { label: string; tone: "ok" | "warn" | "bad" };
 
 /** What the library shows on each tile: the first thing still missing, or Ready. */
 export function mediaStatus(
-  item: Pick<MediaItem, "alt" | "license">,
+  item: Pick<MediaItem, "alt" | "license"> & { kind?: MediaKind },
 ): MediaStatus {
-  if (!item.alt?.trim()) return { label: "Alt text missing", tone: "warn" };
+  // A model is never shown as an image, so it needs no alt text.
+  if (needsAlt(item.kind ?? "photos") && !item.alt?.trim())
+    return { label: "Alt text missing", tone: "warn" };
   if (item.license === "todo") return { label: "License TODO", tone: "bad" };
   return { label: "Ready", tone: "ok" };
 }
@@ -52,6 +59,11 @@ export function filterMedia(
       text.toLowerCase().includes(needle),
     );
   });
+}
+
+/** Pickers that show a file as an `<img>` (cover, avatar, hero) offer images only, never a .glb model. */
+export function onlyImages(items: MediaItem[]): MediaItem[] {
+  return items.filter((i) => i.mimeType.startsWith("image/"));
 }
 
 /** `media/hero-abc123.webp` becomes `hero-abc123.webp`. */

@@ -8,20 +8,24 @@ import {
   type MediaKind,
   type MediaLicense,
   type MediaUsage,
+  isModelMime,
+  needsAlt,
 } from "@/lib/media/types";
 import {
   fileName,
+  formatBytes,
   KIND_LABEL,
   LICENSE_LABEL,
   mediaStatus,
-  orientation,
 } from "@/lib/media/view";
+import { acceptFor } from "./accept";
 import {
   deleteMedia,
   fetchMediaDetail,
   patchMedia,
   replaceMediaFile,
 } from "./api";
+import { MediaThumb } from "./MediaThumb";
 import { PhotoSection } from "./PhotoSection";
 
 type Props = {
@@ -56,6 +60,24 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
   const [confirming, setConfirming] = useState(false);
   // Bumped when the file joins or leaves Photo, so "Used in" is read again.
   const [usageVersion, setUsageVersion] = useState(0);
+  // A model is a .glb: no picture, no alt text, and it cannot become an image type (or the reverse).
+  const isModel = isModelMime(item.mimeType);
+  // The library keeps no file size, so a model's size is read from the file itself (left out if unreadable).
+  const [modelBytes, setModelBytes] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!isModel) return;
+    let cancelled = false;
+    fetch(item.url, { method: "HEAD" })
+      .then((res) => {
+        const n = Number(res.headers.get("content-length"));
+        if (!cancelled && n > 0) setModelBytes(n);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isModel, item.url]);
 
   useEffect(() => {
     let cancelled = false;
@@ -73,8 +95,16 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
   );
   const dirty = changed.length > 0;
   const canSave =
-    dirty && !!draft.alt.trim() && !!draft.credit.trim() && busy === null;
-  const status = mediaStatus({ alt: draft.alt, license: draft.license });
+    dirty &&
+    (!needsAlt(draft.kind) || !!draft.alt.trim()) &&
+    !!draft.credit.trim() &&
+    busy === null;
+  const status = mediaStatus({
+    alt: draft.alt,
+    license: draft.license,
+    kind: draft.kind,
+  });
+  const kindOptions = MEDIA_KINDS.filter((k) => (k === "models") === isModel);
   const inUse = (usage?.length ?? item.usageCount) > 0;
   const set = <K extends keyof Draft>(key: K, value: Draft[K]) =>
     setDraft((d) => ({ ...d, [key]: value }));
@@ -156,12 +186,7 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
         </button>
       </div>
 
-      <span
-        className={`adm-thumb adm-ratio-${orientation(item.width, item.height)}`}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element -- already served from the Blob CDN */}
-        <img src={item.url} alt={draft.alt} />
-      </span>
+      <MediaThumb item={item} alt={draft.alt} />
 
       <div className="flex flex-wrap items-center gap-2">
         <span
@@ -170,9 +195,13 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
           {status.label}
         </span>
         <span className="text-[13px] text-[var(--muted)]">
-          {item.width && item.height
-            ? `${item.width}×${item.height}`
-            : "Size unknown"}
+          {isModel
+            ? modelBytes
+              ? `3D model · ${formatBytes(modelBytes)}`
+              : "3D model"
+            : item.width && item.height
+              ? `${item.width}×${item.height}`
+              : "Size unknown"}
         </span>
         <label
           className="adm-btn adm-upload relative ml-auto overflow-hidden"
@@ -181,7 +210,7 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
           {busy === "replace" ? "Replacing…" : "Replace file"}
           <input
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+            accept={acceptFor(item.kind)}
             className="sr-only"
             disabled={busy !== null}
             onChange={(e) => {
@@ -193,20 +222,22 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
         </label>
       </div>
 
-      <label className="adm-field">
-        <span className="adm-label">Alt text *</span>
-        <textarea
-          className="adm-input"
-          rows={3}
-          value={draft.alt}
-          onChange={(e) => set("alt", e.target.value)}
-          placeholder="What’s in the image, in one sentence"
-          aria-invalid={!draft.alt.trim()}
-        />
-        <span className="adm-hint">
-          Name a member only if the source says who it is. Don’t guess.
-        </span>
-      </label>
+      {!isModel && (
+        <label className="adm-field">
+          <span className="adm-label">Alt text *</span>
+          <textarea
+            className="adm-input"
+            rows={3}
+            value={draft.alt}
+            onChange={(e) => set("alt", e.target.value)}
+            placeholder="What’s in the image, in one sentence"
+            aria-invalid={!draft.alt.trim()}
+          />
+          <span className="adm-hint">
+            Name a member only if the source says who it is. Don’t guess.
+          </span>
+        </label>
+      )}
 
       <div className="adm-grid-2">
         <label className="adm-field">
@@ -216,7 +247,7 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
             value={draft.kind}
             onChange={(e) => set("kind", e.target.value as MediaKind)}
           >
-            {MEDIA_KINDS.map((k) => (
+            {kindOptions.map((k) => (
               <option key={k} value={k}>
                 {KIND_LABEL[k]}
               </option>
@@ -290,13 +321,15 @@ export function MediaDetailPanel({ item, onSaved, onDeleted, onClose }: Props) {
         )}
       </div>
 
-      <PhotoSection
-        item={item}
-        onChanged={(message) => {
-          setUsageVersion((v) => v + 1);
-          onSaved(item, message);
-        }}
-      />
+      {!isModel && (
+        <PhotoSection
+          item={item}
+          onChanged={(message) => {
+            setUsageVersion((v) => v + 1);
+            onSaved(item, message);
+          }}
+        />
+      )}
 
       <div role="alert" className="adm-hint" style={{ color: "var(--bad)" }}>
         {error}
