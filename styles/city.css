@@ -1,0 +1,88 @@
+/* Public city (/city and /kit-city). Tokens come from tokens.css; layout uses Tailwind utilities in the components.
+   Only what utilities cannot say lives here. Imported by the city components, not by globals.css. */
+@keyframes city-drift {
+  from {
+    transform: translateX(-160px);
+  }
+  to {
+    transform: translateX(1100px);
+  }
+}
+
+@layer components {
+  /* The same soft sky as the home teaser, in both themes. */
+  .city-sky {
+    background: linear-gradient(180deg, #d9e4ff, #fff0f7 75%);
+  }
+
+  .city-cloud {
+    animation: city-drift 70s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .city-cloud {
+      animation: none;
+    }
+  }
+
+  /* ---------- SVG fallback ---------- */
+  .city-iso-b {
+    outline: none;
+    cursor: default;
+  }
+  a.city-iso-b {
+    cursor: pointer;
+  }
+  .city-iso-body {
+    transition: transform 160ms var(--spring);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .city-iso-body {
+      transition: none;
+    }
+  }
+  .city-iso-hit {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+  .city-iso-label {
+    opacity: 0;
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: #fff;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    fill: #1e1b3a;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 22px;
+    text-anchor: middle;
+    transition: opacity 120ms;
+  }
+  .city-iso-b:hover .city-iso-body,
+  .city-iso-b:focus-visible .city-iso-body {
+    transform: translateY(-5px);
+  }
+  .city-iso-b:hover .city-iso-label,
+  .city-iso-b:focus-visible .city-iso-label {
+    opacity: 1;
+  }
+  .city-iso-b:focus-visible .city-iso-hit {
+    stroke: var(--pop);
+  }
+
+  /* ---------- Scene (3D) ---------- */
+  .city-tip {
+    animation: popin 160ms var(--spring) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .city-tip {
+      animation: none;
+    }
+  }
+  .city-canvas canvas {
+    outline: none;
+    touch-action: none;
+  }
+}
