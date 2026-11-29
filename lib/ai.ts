@@ -21,11 +21,20 @@ function defaultClient(): Anthropic {
   return shared;
 }
 
+/** An image the model should look at: the raw bytes, base64 encoded, and the type read from those bytes. */
+export type AiImage = {
+  mediaType: "image/png" | "image/jpeg" | "image/webp" | "image/gif";
+  /** Base64 of the file, no `data:` prefix and no newlines. */
+  data: string;
+};
+
 export type GenerateInput<S extends z.ZodType> = {
   /** Standing instructions: tone, guardrails. */
   system: string;
   /** The task and the facts it may use. */
   prompt: string;
+  /** Optional pictures to read. They go before the prompt text, as the API recommends. */
+  images?: AiImage[];
   schema: S;
   maxTokens?: number;
   /** Injected by tests. */
@@ -43,6 +52,7 @@ export const aiModel = (): string => requireEnv("AI_MODEL");
 export async function generateStructured<S extends z.ZodType>({
   system,
   prompt,
+  images,
   schema,
   maxTokens = 8000,
   client,
@@ -62,7 +72,25 @@ export async function generateStructured<S extends z.ZodType>({
       model,
       max_tokens: maxTokens,
       system,
-      messages: [{ role: "user", content: prompt }],
+      messages: [
+        {
+          role: "user",
+          // Text only stays a plain string; with pictures the content is a list of blocks, images first.
+          content: images?.length
+            ? [
+                ...images.map((image) => ({
+                  type: "image" as const,
+                  source: {
+                    type: "base64" as const,
+                    media_type: image.mediaType,
+                    data: image.data,
+                  },
+                })),
+                { type: "text" as const, text: prompt },
+              ]
+            : prompt,
+        },
+      ],
       output_config: { format: zodOutputFormat(schema) },
     });
   } catch (e) {
