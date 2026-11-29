@@ -1,0 +1,389 @@
+/* Fan Club time capsule (/fan/capsule, /kit-fan-capsule). Tokens come from tokens.css, buttons and chips from
+   components.css. Imported by the capsule components, not by globals.css. Motion sits in no-preference queries;
+   tokens.css also switches animation off for reduced motion. The ink on a sheet of paper stays dark in both themes. */
+@layer components {
+  .cap-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 16px 96px;
+  }
+  @media (min-width: 640px) {
+    .cap-page {
+      padding: 48px 24px 96px;
+    }
+  }
+  .cap-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .cap-back {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    color: var(--pop-ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .cap-back:hover {
+    text-decoration: underline;
+  }
+  .cap-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pop-ink);
+  }
+  .cap-h1 {
+    margin: 0;
+    font: 900 clamp(32px, 5vw, 56px) / 1.05 var(--display);
+    letter-spacing: -0.02em;
+  }
+  .cap-lead {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .cap-lead b {
+    color: var(--pop-ink);
+  }
+  .cap-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .cap-main {
+    flex: 3 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+  }
+  .cap-aside {
+    flex: 1 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cap-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+  }
+  @media (max-width: 560px) {
+    .cap-main,
+    .cap-card {
+      padding: 18px;
+    }
+  }
+  .cap-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------- Pickers ---------- */
+  .cap-field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .cap-field .cap-lbl {
+    margin-right: 4px;
+  }
+  .cap-pill {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font: 700 14px/1 var(--display);
+    cursor: pointer;
+  }
+  .cap-pill[aria-pressed="true"] {
+    border-color: var(--pop-ink);
+    background: var(--blush);
+    color: #1e1b3a;
+  }
+  .cap-swatch {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: var(--c);
+    cursor: pointer;
+  }
+  .cap-swatch[aria-pressed="true"] {
+    border: 3px solid var(--pop-ink);
+  }
+
+  /* ---------- The sheet of paper ---------- */
+  .cap-paper {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 28px;
+    border-radius: 20px;
+    background: var(--paper, #ddf0ff);
+    color: #1e1b3a;
+  }
+  @media (max-width: 560px) {
+    .cap-paper {
+      padding: 18px;
+    }
+  }
+  .cap-dear {
+    font: 700 32px/1.1 var(--signature);
+  }
+  .cap-signed {
+    align-self: flex-end;
+    font: 700 26px/1.1 var(--signature);
+  }
+  .cap-textarea {
+    min-height: 240px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    background-image: repeating-linear-gradient(
+      transparent 0 31px,
+      rgba(30, 27, 58, 0.12) 31px 32px
+    );
+    color: #1e1b3a;
+    font: 18px/32px var(--body);
+    resize: vertical;
+  }
+  .cap-textarea::placeholder {
+    color: rgba(30, 27, 58, 0.55);
+  }
+  .cap-textarea:focus-visible {
+    outline-color: #1e1b3a;
+  }
+  .cap-optin {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    min-height: 44px;
+    font-size: 15px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .cap-optin input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    accent-color: var(--pop-ink);
+  }
+  .cap-optin small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .cap-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .cap-err {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pop-ink);
+  }
+  .cap-count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-when {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ---------- Sealed ---------- */
+  .cap-sealed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 48px 24px;
+    border-radius: 20px;
+    background: var(--blush);
+    color: #1e1b3a;
+    text-align: center;
+  }
+  .cap-envelope {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+    height: 170px;
+    border-radius: 12px;
+    background: var(--paper, #ddf0ff);
+    box-shadow: 0 16px 32px rgba(30, 27, 58, 0.16);
+  }
+  .cap-flap {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 90px;
+    background: rgba(30, 27, 58, 0.08);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .cap-wax {
+    position: absolute;
+    top: 62px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff4f9a, #4d7cff);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cap-wax {
+      animation: cap-seal 600ms var(--spring) both;
+    }
+  }
+  @keyframes cap-seal {
+    from {
+      transform: scale(1.6) rotate(-20deg);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  .cap-sealed-title {
+    font: 800 clamp(20px, 3vw, 26px) / 1.2 var(--display);
+  }
+  .cap-sealed-note {
+    font-size: 14px;
+  }
+
+  /* ---------- Shelf ---------- */
+  .cap-shelf {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cap-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+  }
+  .cap-mini {
+    flex: none;
+    width: 44px;
+    height: 30px;
+    border-radius: 6px;
+    background: var(--c);
+    box-shadow: inset 0 0 0 1px rgba(30, 27, 58, 0.12);
+  }
+  .cap-item-text {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cap-item-to {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .cap-item-date {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .cap-empty {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ---------- Fandom capsule ---------- */
+  .cap-fandom {
+    background: #1e1b3a;
+    color: #fff;
+    box-shadow: 6px 6px 0 var(--pop);
+    border-radius: 22px;
+  }
+  .cap-fandom .cap-lbl {
+    color: #b9b0d6;
+  }
+  .cap-fandom-num {
+    font: 800 40px/1 var(--display);
+    font-variant-numeric: tabular-nums;
+  }
+  .cap-fandom-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #e8e3f4;
+  }
+
+  /* ---------- Opened letters ---------- */
+  .cap-opened {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .cap-opened-title {
+    margin: 0;
+    font: 800 clamp(24px, 3vw, 32px) / 1.2 var(--display);
+  }
+  .cap-letters {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cap-letter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border-radius: 20px;
+    background: var(--paper, #ddf0ff);
+    color: #1e1b3a;
+    box-shadow: var(--sticker);
+  }
+  .cap-letter-body {
+    margin: 0;
+    font: 17px/1.8 var(--body);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .cap-letter-meta {
+    font-size: 13px;
+    color: rgba(30, 27, 58, 0.75);
+  }
+}
