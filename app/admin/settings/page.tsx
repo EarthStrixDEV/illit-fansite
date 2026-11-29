@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AiSection } from "@/components/admin/settings/AiSection";
+import { CitySection } from "@/components/admin/settings/CitySection";
 import { FandomSection } from "@/components/admin/settings/FandomSection";
 import { GameSection } from "@/components/admin/settings/GameSection";
 import { GeneralSection } from "@/components/admin/settings/GeneralSection";
@@ -31,6 +32,7 @@ export default async function AdminSettingsPage() {
       <AiSection />
       <HeroSection />
       <GameSection />
+      <CitySection />
       <PagesSection />
       <UsersSection />
     </>
