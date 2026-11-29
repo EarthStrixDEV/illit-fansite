@@ -11,6 +11,7 @@ import {
   type RouteCtx,
 } from "@/lib/fan/live-http";
 import { postMessage } from "@/lib/fan/live-queries";
+import { enforce, RULES } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -33,6 +34,9 @@ export async function POST(req: Request, ctx: RouteCtx) {
       { error: "sign_in" },
       { status: 401, headers: noStore },
     );
+
+  const limited = await enforce(req, userId, RULES.liveMessage);
+  if (limited) return limited;
 
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success)

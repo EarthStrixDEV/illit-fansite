@@ -6,6 +6,7 @@ import { getSeason, loadActiveQuizzes } from "@/lib/game/public-queries";
 import { pickRound, toPublicQuestion } from "@/lib/game/public-round";
 import type { RoundResponse } from "@/lib/game/public-types";
 import { signRound } from "@/lib/game/token";
+import { enforce, RULES } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -13,10 +14,12 @@ export const dynamic = "force-dynamic";
  * Starts a round: up to 10 random active questions and a signed token that remembers which questions, in which
  * order, for whom (the signed-in user or a guest) and when. The answers stay on the server.
  */
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const [user, quizzes, season] = await Promise.all([
-      getCurrentUser(),
+    const user = await getCurrentUser(); // cached for the rest of the request
+    const limited = await enforce(request, user?.id ?? null, RULES.gameRound);
+    if (limited) return limited;
+    const [quizzes, season] = await Promise.all([
       withUser(null, loadActiveQuizzes),
       getSeason(),
     ]);

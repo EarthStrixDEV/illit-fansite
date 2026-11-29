@@ -116,7 +116,7 @@ afterAll(async () => {
 });
 beforeEach(async () => {
   await pg.exec(
-    "delete from event_reminders; delete from notice_jobs; delete from events",
+    "delete from event_reminders; delete from notice_jobs; delete from events; delete from rate_limits",
   );
   await pg.exec("delete from media where path like 'notices/%'");
   signedIn(ALICE);
