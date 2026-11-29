@@ -49,15 +49,56 @@ const ACTION_VERB: Record<string, string> = {
   delete: "deleted",
 };
 
-/** "Mina updated post “Era recap”". A change made with no signed-in user (a cron) reads "System". */
-export function activitySentence(item: ActivityItem): string {
+/** The two halves of an activity line, so the screen can bold the actor. A change made with no signed-in user (a cron) reads "System". */
+export function activityParts(item: ActivityItem): {
+  who: string;
+  what: string;
+} {
   const who = item.actor?.trim() || "System";
   const verb = ACTION_VERB[item.action] ?? item.action;
   const what = ENTITY_NAME[item.entity] ?? item.entity;
-  return item.label
-    ? `${who} ${verb} ${what} “${item.label}”`
-    : `${who} ${verb} a ${what}`;
+  return {
+    who,
+    what: item.label ? `${verb} ${what} “${item.label}”` : `${verb} a ${what}`,
+  };
 }
+
+/** "Mina updated post “Era recap”". */
+export function activitySentence(item: ActivityItem): string {
+  const { who, what } = activityParts(item);
+  return `${who} ${what}`;
+}
+
+/** The marker colour for an activity row: green added, red deleted, grey edited. */
+export const activityTone = (action: string): "ok" | "bad" | "muted" =>
+  action === "insert" ? "ok" : action === "delete" ? "bad" : "muted";
+
+/** The AI blog job runs daily at 02:00 UTC (09:00 Bangkok); see `vercel.json`. */
+export const AI_RUN_HOUR_UTC = 2;
+
+/** The next scheduled AI run strictly after `now`. */
+export function nextAiRun(now: Date): Date {
+  const next = new Date(
+    Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate(),
+      AI_RUN_HOUR_UTC,
+    ),
+  );
+  if (next.getTime() <= now.getTime()) next.setUTCDate(next.getUTCDate() + 1);
+  return next;
+}
+
+/** "Sunday, Nov 29, 2026" in Bangkok time, the site's working clock. */
+export const todayLabel = (now: Date): string =>
+  new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Bangkok",
+    weekday: "long",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(now);
 
 /** Where an editor can look at the thing a log row touched, when there is a screen for it. */
 export function activityHref(entity: string): string | null {
