@@ -228,6 +228,22 @@ describe("activity and room items", () => {
   });
 });
 
+describe("logFanActivity helper", () => {
+  it("writes through the SQL function inside a user's transaction", async () => {
+    const { drizzle } = await import("drizzle-orm/pglite");
+    const { logFanActivity } = await import("@/lib/fan/activity");
+    await as(db, "f-b", async (tx) => {
+      await logFanActivity(drizzle(tx as never), "card", ID.cardA);
+      await logFanActivity(drizzle(tx as never), "card", ID.cardA);
+    });
+    const rows = await q(
+      "f-b",
+      "select count(*)::int as n from fan_activity where kind = 'card'",
+    );
+    expect(rows.rows).toEqual([{ n: 1 }]);
+  });
+});
+
 describe("trades", () => {
   it("matches two fans who each have what the other wants, and guards the lifecycle", async () => {
     await q(
