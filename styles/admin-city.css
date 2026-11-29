@@ -1,0 +1,143 @@
+/* Settings: City (.adm-city-*). The editor reuses .adm-pg-editor and the .adm-m-* form pieces. Imported after admin.css. */
+
+.adm-city-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.adm-city-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.adm-city-row:last-child {
+  border-bottom: 0;
+}
+.adm-city-row-sel {
+  background: var(--acc-soft);
+}
+.adm-city-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.adm-city-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.adm-city-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.adm-city-meta .adm-hint {
+  overflow-wrap: anywhere;
+}
+.adm-city-edit-btn {
+  flex: none;
+}
+
+/* Place: the number fields next to the top-down map. */
+.adm-city-place {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: 16px;
+  align-items: start;
+}
+.adm-city-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.adm-city-mapbox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.adm-city-map {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.adm-city-map[data-disabled] {
+  cursor: default;
+  opacity: 0.6;
+}
+.adm-city-map-ground {
+  fill: var(--surface);
+}
+.adm-city-map-line {
+  stroke: var(--line);
+  stroke-width: 0.04;
+}
+.adm-city-map-tick {
+  fill: var(--muted);
+  font-size: 0.42px;
+}
+.adm-city-dot {
+  stroke: var(--surface);
+  stroke-width: 0.05;
+}
+.adm-city-dot-published {
+  fill: var(--ok);
+}
+.adm-city-dot-draft {
+  fill: var(--muted);
+}
+.adm-city-edit circle:first-child {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 0.12;
+}
+.adm-city-edit circle:last-child {
+  fill: var(--acc);
+}
+
+.adm-city-color {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.adm-city-color .adm-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.adm-city-swatch {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .adm-city-place {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adm-city-mapbox {
+    max-width: 340px;
+  }
+  .adm-city-row {
+    flex-wrap: wrap;
+    padding: 12px 8px;
+  }
+}

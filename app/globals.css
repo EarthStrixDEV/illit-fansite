@@ -6,6 +6,7 @@
 @import "../styles/admin-blog.css";
 @import "../styles/admin-hero.css";
 @import "../styles/admin-game.css";
+@import "../styles/admin-city.css";
 @import "../styles/admin-dashboard.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
