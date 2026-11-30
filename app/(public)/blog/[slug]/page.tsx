@@ -34,9 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     type: "article",
     publishedTime: post.publishedAt,
     // The cover is licensed media (RLS hides the rest); without one, the generated gradient-and-title card is used.
-    image: post.cover
-      ? { url: post.cover.url, alt: post.cover.alt }
-      : "file",
+    image: post.cover ? { url: post.cover.url, alt: post.cover.alt } : "file",
   });
 }
 

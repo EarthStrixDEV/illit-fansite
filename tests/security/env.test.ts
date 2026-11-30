@@ -8,6 +8,9 @@ const SKIP = new Set([
   ".next",
   ".git",
   "tests",
+  // Playwright tooling: E2E_PORT, E2E_SERVER, E2E_BASE_URL and AXE_LOG only steer the test run, never the app.
+  "e2e",
+  "playwright.config.ts",
   "test-results",
   "playwright-report",
   "docs",
