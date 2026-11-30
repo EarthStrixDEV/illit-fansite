@@ -1,0 +1,776 @@
+[
+  {
+    "slug": "super-real-me",
+    "title": "Super Real Me",
+    "albumType": "mini_album",
+    "releaseDate": "2024-03-25",
+    "description": "The debut mini album, four tracks about everyday teenage thoughts and feelings, led by the single Magnetic. Released by BELIFT LAB on 25 March 2024.",
+    "spotifyUrl": "https://open.spotify.com/album/6irebIc6UO8fN0jl4UlzBS",
+    "sources": [
+      "https://beliftlab.com/artist/discography/ILLIT/8",
+      "https://open.spotify.com/album/6irebIc6UO8fN0jl4UlzBS",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Super_Real_Me"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "My World",
+        "durationSec": 107,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/2Xiaplc23BureS4EDeE8xa",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 2,
+        "title": "Magnetic",
+        "durationSec": 161,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/1aKvZDoLGkNMxoRYgkckZG",
+        "youtubeUrl": "https://www.youtube.com/watch?v=Vk5-c_v4gMU"
+      },
+      {
+        "trackNo": 3,
+        "title": "Midnight Fiction",
+        "durationSec": 168,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/6QqrxJe1iQxwLY6he6FLFo",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 4,
+        "title": "Lucky Girl Syndrome",
+        "durationSec": 140,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/2kIUILBPlz4exX9xIFS275",
+        "youtubeUrl": "https://www.youtube.com/watch?v=UCmgGZbfjmk"
+      }
+    ]
+  },
+  {
+    "slug": "ill-like-you",
+    "title": "I'll Like You",
+    "albumType": "mini_album",
+    "releaseDate": "2024-10-21",
+    "description": "The second mini album, five tracks about the feelings of getting closer to someone, led by the single Cherish (My Love). Released on 21 October 2024.",
+    "spotifyUrl": "https://open.spotify.com/album/7CBwpeVQ27cWwyEYjByVH1",
+    "sources": [
+      "https://beliftlab.com/artist/discography/ILLIT/11",
+      "https://open.spotify.com/album/7CBwpeVQ27cWwyEYjByVH1",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/I%27ll_Like_You"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "I'll Like You",
+        "durationSec": 128,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/2v7aUMUc1kerJyaRmIx9zd",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 2,
+        "title": "Cherish (My Love)",
+        "durationSec": 177,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/2MoUuJhpSO4a0czxvsrSC6",
+        "youtubeUrl": "https://www.youtube.com/watch?v=tbDGl7jEazA"
+      },
+      {
+        "trackNo": 3,
+        "title": "IYKYK (If You Know You Know)",
+        "durationSec": 144,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/31UtyhPu6vu9LJBzoygDiQ",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 4,
+        "title": "Pimple",
+        "durationSec": 160,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/1ZPwN2BYeKssfv4avkzyKI",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 5,
+        "title": "Tick-Tack",
+        "durationSec": 129,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/0znsc67nMhP4X9hjhvoyeP",
+        "youtubeUrl": "https://www.youtube.com/watch?v=-nEGVrzPaiU"
+      }
+    ]
+  },
+  {
+    "slug": "baby-its-both",
+    "title": "Baby It's Both (Tick-Tack English Ver.)",
+    "albumType": "digital_single",
+    "releaseDate": "2024-11-22",
+    "description": "A digital single with the English-language version of Tick-Tack, recorded with the singer Ava Max. Released on 22 November 2024.",
+    "spotifyUrl": "https://open.spotify.com/album/5dbwsmGyS60oSMkh2CwzoD",
+    "sources": [
+      "https://open.spotify.com/album/5dbwsmGyS60oSMkh2CwzoD",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Baby It's Both (Tick-Tack English Ver.) (Feat. Ava Max)",
+        "durationSec": 193,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/26Lm1VpF6behZ8q6DKjI5z",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xiWrbnnRKWQ"
+      }
+    ]
+  },
+  {
+    "slug": "almond-chocolate",
+    "title": "Almond Chocolate",
+    "albumType": "japanese_single",
+    "releaseDate": "2025-02-14",
+    "description": "The group's first original Japanese song, released digitally on Valentine's Day 2025. It is the theme song of the Japanese film adaptation of the manga It Takes More Than a Pretty Face to Fall in Love.",
+    "spotifyUrl": "https://open.spotify.com/album/4ILU2mLs1ZNAXGmqIynhuO",
+    "sources": [
+      "https://beliftlab.com/artist/discography/ILLIT/13",
+      "https://open.spotify.com/album/4ILU2mLs1ZNAXGmqIynhuO",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Almond Chocolate",
+        "durationSec": 202,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/75yAymNsjxzPPNG6LiIQ9P",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "almond-chocolate-korean-ver",
+    "title": "Almond Chocolate (Korean Ver.)",
+    "albumType": "digital_single",
+    "releaseDate": "2025-03-10",
+    "description": "The Korean-language version of the group's first Japanese song, released as a digital single on 10 March 2025.",
+    "spotifyUrl": "https://open.spotify.com/album/775URHH5FqYCkzxswNR7nZ",
+    "sources": [
+      "https://beliftlab.com/artist/discography/ILLIT/13",
+      "https://open.spotify.com/album/775URHH5FqYCkzxswNR7nZ",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Almond Chocolate (Korean Ver.)",
+        "durationSec": 202,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/6L2DSQ4tjyyTnPAOQDVfCr",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "see-u-tonight",
+    "title": "See U Tonight (Kylie Cantrall & ILLIT)",
+    "albumType": "collab_ost",
+    "releaseDate": "2025-05-07",
+    "description": "A song by the American singer Kylie Cantrall that credits ILLIT as a featured artist. It is track 2 of her EP B.O.Y., released on 7 May 2025. This entry covers the song only, not her whole EP.",
+    "spotifyUrl": null,
+    "sources": [
+      "https://open.spotify.com/track/1DFLm3LKaIYZwHsfKpwkQM",
+      "https://open.spotify.com/album/6ITrAoLmu9UBpTW5B89xgW",
+      "https://en.wikipedia.org/wiki/Illit"
+    ],
+    "tracklistComplete": false,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "See U Tonight",
+        "durationSec": 130,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/1DFLm3LKaIYZwHsfKpwkQM",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "bomb",
+    "title": "bomb",
+    "albumType": "mini_album",
+    "releaseDate": "2025-06-16",
+    "description": "The third mini album, five tracks about the nerves and excitement of a new relationship, led by the single Billyeoon Goyangi (Do the Dance). Released on 16 June 2025.",
+    "spotifyUrl": "https://open.spotify.com/album/6tcKWEXikmRDB9KufEHvLp",
+    "sources": [
+      "https://beliftlab.com/artist/discography/ILLIT/15",
+      "https://open.spotify.com/album/6tcKWEXikmRDB9KufEHvLp",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Bomb_(EP)"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "little monster",
+        "durationSec": 149,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/5MaPzLp2vwSqu8YyUZ4zR7",
+        "youtubeUrl": "https://www.youtube.com/watch?v=xRU1XXHIpIc"
+      },
+      {
+        "trackNo": 2,
+        "title": "Billyeoon Goyangi (Do the Dance)",
+        "durationSec": 189,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/4p0uVFAXKUISu8yp9gNtWE",
+        "youtubeUrl": "https://www.youtube.com/watch?v=negtrQu5mTA"
+      },
+      {
+        "trackNo": 3,
+        "title": "jellyous",
+        "durationSec": 163,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/0wFU2pYHZi45Ws1VD6aSJX",
+        "youtubeUrl": "https://www.youtube.com/watch?v=GkG60kISnfc"
+      },
+      {
+        "trackNo": 4,
+        "title": "oops!",
+        "durationSec": 161,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/1tO6hb9Ym7aTV8hJ31tLjr",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 5,
+        "title": "bamsopoong",
+        "durationSec": 139,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/3INETdToKVgt2vfp1wYBFw",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "jellyous-feat-sophie-powers",
+    "title": "jellyous (Feat. Sophie Powers)",
+    "albumType": "digital_single",
+    "releaseDate": "2025-08-01",
+    "description": "A digital single with a new version of jellyous, a track from the mini album bomb, featuring the Canadian singer Sophie Powers. Released in August 2025.",
+    "spotifyUrl": "https://open.spotify.com/album/0XKtGPLlJMTOP4DmhRpOwg",
+    "sources": [
+      "https://open.spotify.com/album/0XKtGPLlJMTOP4DmhRpOwg",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "jellyous",
+        "durationSec": 163,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/51pREVFJeAJGvhJ1rYCKZH",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 2,
+        "title": "jellyous (Feat. Sophie Powers)",
+        "durationSec": 163,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/1hAAuDuBSaoIkgSb7Lyakt",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "topping",
+    "title": "Topping",
+    "albumType": "japanese_single",
+    "releaseDate": "2025-08-11",
+    "description": "A Japanese digital single released ahead of the first Japanese maxi single Toki Yo Tomare, which also contains this song.",
+    "spotifyUrl": "https://open.spotify.com/album/41tisXYtO2LPc1kGG0kEKn",
+    "sources": [
+      "https://open.spotify.com/album/41tisXYtO2LPc1kGG0kEKn",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Topping",
+        "durationSec": 167,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/59vn9z2EUT8GStAdmDNf3y",
+        "youtubeUrl": "https://www.youtube.com/watch?v=2BAXPAkLl88"
+      }
+    ]
+  },
+  {
+    "slug": "toki-yo-tomare",
+    "title": "Toki Yo Tomare",
+    "albumType": "japanese_single",
+    "releaseDate": "2025-09-01",
+    "description": "The first Japanese maxi single, with four songs: the title track, Topping, a Japanese version of Do the Dance and Almond Chocolate. Digital release on 1 September 2025, CD on 3 September 2025.",
+    "spotifyUrl": "https://open.spotify.com/album/34XoGWHnpRwZZieuoUN6sP",
+    "sources": [
+      "https://open.spotify.com/album/34XoGWHnpRwZZieuoUN6sP",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit",
+      "https://en.wikipedia.org/wiki/Toki_Yo_Tomare",
+      "https://www.oricon.co.jp/news/2395522/full/"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Toki Yo Tomare",
+        "durationSec": 188,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/6VedlO2MtaEjAITax6vQyg",
+        "youtubeUrl": "https://www.youtube.com/watch?v=HeqsjDF7Lw0"
+      },
+      {
+        "trackNo": 2,
+        "title": "Topping",
+        "durationSec": 167,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/4YmOpeiAAUG2DZW2IL5vr7",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 3,
+        "title": "Karitekita Neko (Do the Dance) - Japanese Ver.",
+        "durationSec": 189,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/3YK0RZOpEGLw5wS5h11tws",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 4,
+        "title": "Almond Chocolate",
+        "durationSec": 202,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/7EFRt1gVMcGpKyXqxYHedW",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "secret-quest",
+    "title": "Secret Quest (Pokemon OST)",
+    "albumType": "collab_ost",
+    "releaseDate": "2025-11-04",
+    "description": "A digital soundtrack single: the ending theme of the animated series Pokemon Horizons, released on 4 November 2025 with an instrumental version.",
+    "spotifyUrl": "https://open.spotify.com/album/5R9Sb1iPJzh9kfShyNTTjm",
+    "sources": [
+      "https://open.spotify.com/album/5R9Sb1iPJzh9kfShyNTTjm",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Secret Quest",
+        "durationSec": 211,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/6c1O24cKJUobRYCUcTsoOw",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 2,
+        "title": "Secret Quest - Instrumental",
+        "durationSec": 211,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/77i8CfQhxmExGsP5Idu3Ad",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "not-cute-anymore",
+    "title": "Not Cute Anymore",
+    "albumType": "single_album",
+    "releaseDate": "2025-11-24",
+    "description": "The first single album, two songs about wanting to be seen as more than just cute. The title track is a reggae-flavoured pop song. Released on 24 November 2025.",
+    "spotifyUrl": "https://open.spotify.com/album/6wKHLrZczZAhDVsMEG4JXt",
+    "sources": [
+      "https://beliftlab.com/artist/discography/ILLIT/16",
+      "https://open.spotify.com/album/6wKHLrZczZAhDVsMEG4JXt",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Not_Cute_Anymore"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "NOT CUTE ANYMORE",
+        "durationSec": 132,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/1k0JAiH11gHL9dc5dfQjQr",
+        "youtubeUrl": "https://www.youtube.com/watch?v=x_RYZsOfpKY"
+      },
+      {
+        "trackNo": 2,
+        "title": "NOT ME",
+        "durationSec": 154,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/1zEDtR1s5RwARukQ28PHvT",
+        "youtubeUrl": "https://www.youtube.com/watch?v=9nEp9eeGaJk"
+      }
+    ]
+  },
+  {
+    "slug": "all-for-you",
+    "title": "ALL FOR YOU",
+    "albumType": "promo_single",
+    "releaseDate": "2025-12-16",
+    "description": "A promotional digital single made for the 2027 MEGAPASS education campaign, released on 16 December 2025 with an instrumental version.",
+    "spotifyUrl": "https://open.spotify.com/album/1N9oFEpIgZZoOkZZI0FFFg",
+    "sources": [
+      "https://open.spotify.com/album/1N9oFEpIgZZoOkZZI0FFFg",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://www.allkpop.com/video/2025/12/illit-releases-all-for-you-the-2027-megapass-campaign-theme-song",
+      "https://sports.khan.co.kr/article/202512162052377/amp"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "ALL FOR YOU",
+        "durationSec": 170,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/7i3A3RHpnqoOBEX9GcP1Ms",
+        "youtubeUrl": "https://www.youtube.com/watch?v=pZnHampBN0U"
+      },
+      {
+        "trackNo": 2,
+        "title": "ALL FOR YOU - Instrumental",
+        "durationSec": 170,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/0aSkfu1jnXRybjhdbsMh4F",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "sunday-morning",
+    "title": "Sunday Morning",
+    "albumType": "japanese_single",
+    "releaseDate": "2026-01-13",
+    "description": "A Japanese digital single and the opening theme of season 2 of the anime 'Tis Time for \"Torture,\" Princess. Released on 13 January 2026; the song later reappeared on the Japanese single I Got Your Back.",
+    "spotifyUrl": null,
+    "sources": [
+      "https://www.thefirsttimes.jp/?p=749651",
+      "https://open.spotify.com/track/4IwKLwKIWvIRkTM6QqoSYE",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit"
+    ],
+    "tracklistComplete": false,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Sunday Morning",
+        "durationSec": 172,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/4IwKLwKIWvIRkTM6QqoSYE",
+        "youtubeUrl": "https://www.youtube.com/watch?v=-01oDwXKSuE"
+      }
+    ]
+  },
+  {
+    "slug": "bubee",
+    "title": "Bubee",
+    "albumType": "japanese_single",
+    "releaseDate": "2026-04-06",
+    "description": "The third Japanese digital single, the opening theme of the anime Magical Sisters LuluttoLilly. Released on 6 April 2026.",
+    "spotifyUrl": "https://open.spotify.com/album/1Tisomh3VWj3TeI8bFG5Tr",
+    "sources": [
+      "https://open.spotify.com/album/1Tisomh3VWj3TeI8bFG5Tr",
+      "https://sports.khan.co.kr/article/202603220942003",
+      "https://en.wikipedia.org/wiki/Illit_discography"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Bubee",
+        "durationSec": 182,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/3Y2pwdrZKIOUqK0HvsWf0c",
+        "youtubeUrl": "https://www.youtube.com/watch?v=OZ44P4JU87E"
+      }
+    ]
+  },
+  {
+    "slug": "bubee-korean-ver",
+    "title": "Bubee (Korean Ver.)",
+    "albumType": "digital_single",
+    "releaseDate": "2026-04-13",
+    "description": "The Korean-language version of Bubee, released as a digital single on 13 April 2026.",
+    "spotifyUrl": "https://open.spotify.com/album/0fAglFrU95801fwwFiZBri",
+    "sources": [
+      "https://open.spotify.com/album/0fAglFrU95801fwwFiZBri",
+      "https://www.koreaherald.com/article/10715745",
+      "https://en.wikipedia.org/wiki/Illit_discography"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Bubee (Korean Ver.)",
+        "durationSec": 182,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/3FgR1MXFjpkL5HTDRrrFUE",
+        "youtubeUrl": "https://www.youtube.com/watch?v=dLkfa-X_H9E"
+      }
+    ]
+  },
+  {
+    "slug": "mamihlapinatapai",
+    "title": "Mamihlapinatapai",
+    "albumType": "mini_album",
+    "releaseDate": "2026-04-30",
+    "description": "The fourth mini album, five tracks about the in-between feelings after a first date, led by the single It's Me. Released on 30 April 2026.",
+    "spotifyUrl": "https://open.spotify.com/album/5VIt2dA2StboE900mllWdJ",
+    "sources": [
+      "https://beliftlab.com/artist/discography/ILLIT/18",
+      "https://open.spotify.com/album/5VIt2dA2StboE900mllWdJ",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Mamihlapinatapai_(EP)"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "GRWM (Get Ready With Me)",
+        "durationSec": 169,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/06c1p8O0RF26U0jSGJ7Rbc",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 2,
+        "title": "It's Me",
+        "durationSec": 138,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/1D5L58KLBbceOynTP4DQnY",
+        "youtubeUrl": "https://www.youtube.com/watch?v=bMhDJ0S0OBA"
+      },
+      {
+        "trackNo": 3,
+        "title": "paw, paw!",
+        "durationSec": 150,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/16VomaSiUmaRdubMxh4FyY",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 4,
+        "title": "Mamihlapinatapai",
+        "durationSec": 181,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/6WSsc50Hxu1qK3qFpBfekj",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 5,
+        "title": "Love, older you",
+        "durationSec": 158,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/3nGm6agHE598KavgIyATy7",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "iconic-by-mistake",
+    "title": "ICONIC BY MISTAKE (LE SSERAFIM x ILLIT x KATSEYE)",
+    "albumType": "collab_ost",
+    "releaseDate": "2026-06-12",
+    "description": "A collaboration single by three HYBE-family girl groups, LE SSERAFIM, ILLIT and KATSEYE. Released on 12 June 2026.",
+    "spotifyUrl": "https://open.spotify.com/album/7yys068oxBNuFHNbF8HMam",
+    "sources": [
+      "https://open.spotify.com/album/7yys068oxBNuFHNbF8HMam",
+      "https://en.wikipedia.org/wiki/Iconic_by_Mistake",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://www.gmanetwork.com/news/lifestyle/hobbiesandactivities/990641/katseye-le-sserafim-illit-to-drop-collab-single-iconic-by-mistake/story/"
+    ],
+    "tracklistComplete": false,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "ICONIC BY MISTAKE",
+        "durationSec": 178,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/6fl4Gu0lJm5hc8FM5JzCZD",
+        "youtubeUrl": "https://www.youtube.com/watch?v=27C4pfRsf9g"
+      },
+      {
+        "trackNo": 2,
+        "title": "ICONIC BY MISTAKE (Instrumental)",
+        "durationSec": 178,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/33ao7QMxJkGE3ppMOntK2h",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "i-got-your-back",
+    "title": "I Got Your Back",
+    "albumType": "japanese_single",
+    "releaseDate": "2026-07-26",
+    "description": "The second Japanese single, with a title track featuring Jisoo and Momoka of the group HANA. Digital release on 26 July 2026, CD on 29 July 2026; the CD also holds Sunday Morning and the Korean version.",
+    "spotifyUrl": "https://open.spotify.com/album/6vw2GCTaDdPhzCvgMRcIjW",
+    "sources": [
+      "https://open.spotify.com/album/6vw2GCTaDdPhzCvgMRcIjW",
+      "https://www.billboard-japan.com/goods/detail/783367",
+      "https://www.oricon.co.jp/news/2469522/full/",
+      "https://en.wikipedia.org/wiki/Illit_discography"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "I Got Your Back (Feat. JISOO, MOMOKA of HANA)",
+        "durationSec": 143,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/7rDleP2IpI5dpyzEcXcAUr",
+        "youtubeUrl": "https://www.youtube.com/watch?v=_Pk6xfju3l0"
+      },
+      {
+        "trackNo": 2,
+        "title": "Sunday Morning",
+        "durationSec": 172,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/4IwKLwKIWvIRkTM6QqoSYE",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 3,
+        "title": "I Got Your Back (Feat. JISOO, MOMOKA of HANA) (Korean Ver.)",
+        "durationSec": 143,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/5WQXbjIEvVoLazCwTaaKE7",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "i-got-your-back-korean-ver",
+    "title": "I Got Your Back (Korean Ver.)",
+    "albumType": "digital_single",
+    "releaseDate": "2026-08-17",
+    "description": "The Korean-language version of I Got Your Back, again with Jisoo and Momoka of HANA, released as a digital single on 17 August 2026.",
+    "spotifyUrl": "https://open.spotify.com/album/5zWqyu7P02AZnAtvKKYWlR",
+    "sources": [
+      "https://open.spotify.com/album/5zWqyu7P02AZnAtvKKYWlR",
+      "https://www.koreajoongangdaily.com/entertainment/girl-group-illit-releases-korean-version-of-i-got-your-back/12827596",
+      "https://en.wikipedia.org/wiki/Illit_discography"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "I Got Your Back (Feat. JISOO, MOMOKA of HANA) (Korean Ver.)",
+        "durationSec": 143,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/5WQXbjIEvVoLazCwTaaKE7",
+        "youtubeUrl": null
+      }
+    ]
+  },
+  {
+    "slug": "swingin-magic",
+    "title": "Swingin' Magic",
+    "albumType": "japanese_single",
+    "releaseDate": "2026-09-21",
+    "description": "A Japanese digital single with a Japanese and a Korean version, the opening theme of the second part of the anime Magical Sisters LuluttoLilly. Released on 21 September 2026.",
+    "spotifyUrl": "https://open.spotify.com/album/3jxHSMqdk4qxioSWM2YxCT",
+    "sources": [
+      "https://open.spotify.com/album/3jxHSMqdk4qxioSWM2YxCT",
+      "https://sports.khan.co.kr/en/article/202609212154007",
+      "https://en.wikipedia.org/wiki/Illit_discography"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Swingin' Magic",
+        "durationSec": 178,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/50W3sZeFFK36wxa0SHuEcL",
+        "youtubeUrl": "https://www.youtube.com/watch?v=m8wbH22ZEus"
+      },
+      {
+        "trackNo": 2,
+        "title": "Swingin' Magic (Korean Ver.)",
+        "durationSec": 178,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/6r5d4HU9Y21rMboiLHg71P",
+        "youtubeUrl": "https://www.youtube.com/watch?v=6Xr3nCSxs_A"
+      }
+    ]
+  },
+  {
+    "slug": "break-even",
+    "title": "Break Even",
+    "albumType": "mini_album",
+    "releaseDate": "2026-10-26",
+    "description": "The fifth mini album, four connected tracks that follow one story about reaching the break-even point of a relationship, led by the single You're Under Arrest. Released on 26 October 2026.",
+    "spotifyUrl": "https://open.spotify.com/album/4xYpXVSKqRTsL3ucRd8EMM",
+    "sources": [
+      "https://beliftlab.com/artist/discography/ILLIT/22",
+      "https://open.spotify.com/album/4xYpXVSKqRTsL3ucRd8EMM",
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Break_Even_(EP)"
+    ],
+    "tracklistComplete": true,
+    "tracks": [
+      {
+        "trackNo": 1,
+        "title": "Super in Love",
+        "durationSec": 179,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/6CpYN9MxjHzzvcn71aQdMD",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 2,
+        "title": "More",
+        "durationSec": 174,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/6oTEeofndrgN1q7et4xypc",
+        "youtubeUrl": null
+      },
+      {
+        "trackNo": 3,
+        "title": "You're Under Arrest",
+        "durationSec": 182,
+        "isTitleTrack": true,
+        "spotifyUrl": "https://open.spotify.com/track/0pMoUGdpD8nupNP1mSdZUn",
+        "youtubeUrl": "https://www.youtube.com/watch?v=V2V9-9VhYJo"
+      },
+      {
+        "trackNo": 4,
+        "title": "Pop",
+        "durationSec": 144,
+        "isTitleTrack": false,
+        "spotifyUrl": "https://open.spotify.com/track/1mre3HoVD50XwY02NvxKZZ",
+        "youtubeUrl": null
+      }
+    ]
+  }
+]
