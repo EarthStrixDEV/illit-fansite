@@ -18,8 +18,10 @@ export type AdminEvent = {
   timezone: string;
   /** `YYYY-MM-DD` in `timezone`, earliest first. */
   showDates: string[];
-  /** `HH:mm` in `timezone`: the time of the first show. */
+  /** `HH:mm` in `timezone`: the time of the first show. Empty while `timeUnknown` (the stored time is only a placeholder). */
   startTime: string;
+  /** Only the day is known: the public pages show the date and "Time to be announced". */
+  timeUnknown: boolean;
   ticketUrl: string | null;
   sourceUrl: string | null;
   posterId: string | null;

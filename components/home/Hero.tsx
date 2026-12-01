@@ -53,7 +53,7 @@ function Polaroid({
               priority={index < 2}
               className="object-cover"
             />
-            <span className="absolute inset-x-1 bottom-1 truncate rounded bg-[#1e1b3a]/70 px-1.5 py-0.5 text-[10px] text-white">
+            <span className="absolute inset-x-1 bottom-1 rounded bg-[#1e1b3a]/70 px-1.5 py-0.5 text-[10px] leading-tight text-white">
               Photo: {member.avatar.credit}
             </span>
           </>

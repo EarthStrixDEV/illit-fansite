@@ -29,8 +29,8 @@ export async function GET(_request: Request, { params }: Ctx) {
 }
 
 /**
- * PATCH /api/admin/events/[id] (JSON: any event field; showDates, startTime and timezone are sent together and
- * replace every show) -> AdminEvent. 400 when a show time does not exist in the zone or the poster is gone;
+ * PATCH /api/admin/events/[id] (JSON: any event field; showDates, startTime (or `timeUnknown: true`) and timezone
+ * are sent together and replace every show; a start time clears `timeUnknown`) -> AdminEvent. 400 when a show time does not exist in the zone or the poster is gone;
  * 409 when publishing without a source link.
  */
 export async function PATCH(request: Request, { params }: Ctx) {

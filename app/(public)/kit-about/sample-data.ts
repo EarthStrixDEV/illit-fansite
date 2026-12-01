@@ -46,6 +46,8 @@ const EVENTS: AboutData["events"] = [
     city: "Seoul",
     sourceUrl: "https://example.com/notice/seoul",
     shows: [show("2026-03-14", "Asia/Seoul"), show("2026-03-15", "Asia/Seoul")],
+    timeUnknown: false,
+    timeZone: "Asia/Seoul",
   },
   {
     id: "sample-event-tokyo",
@@ -58,6 +60,8 @@ const EVENTS: AboutData["events"] = [
       show("2026-07-25", "Asia/Tokyo"),
       show("2026-07-26", "Asia/Tokyo"),
     ],
+    timeUnknown: false,
+    timeZone: "Asia/Tokyo",
   },
   {
     // Invented: a run that crosses a month end.
@@ -67,6 +71,8 @@ const EVENTS: AboutData["events"] = [
     city: "Seoul",
     sourceUrl: null,
     shows: [show("2026-08-31", "Asia/Seoul"), show("2026-09-01", "Asia/Seoul")],
+    timeUnknown: false,
+    timeZone: "Asia/Seoul",
   },
 ]; // prettier-ignore
 

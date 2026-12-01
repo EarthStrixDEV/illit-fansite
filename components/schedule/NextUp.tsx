@@ -31,10 +31,11 @@ export function NextUp({
         <h2 className="sched-next-title">{event.title}</h2>
         {place && <p>{place}</p>}
         <p>
-          <ShowTime iso={show} />
+          <ShowTime iso={show} event={event} />
         </p>
       </div>
-      <Countdown target={show} />
+      {/* A time-unknown event has no start to count down to: the card shows its date only. */}
+      {!event.timeUnknown && <Countdown target={show} />}
     </section>
   );
 }

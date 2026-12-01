@@ -33,6 +33,13 @@ export const VENUE_TIMEZONES = [
   "Europe/London",
 ] as const;
 
+/**
+ * The start time stored for an event that only has a day (`events.time_unknown`). It is a placeholder for sorting
+ * and for telling past from upcoming, never shown. With `SHOW_LENGTH_MS` it keeps the event "upcoming" until the
+ * end of that day at the venue.
+ */
+export const UNKNOWN_TIME_PLACEHOLDER = "18:00";
+
 export type EventPhase = "upcoming" | "past" | "cancelled";
 
 /** A show counts as still on for this long after it starts, so the page does not call tonight's concert "past" at curtain up. */

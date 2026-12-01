@@ -12,6 +12,7 @@ import {
   EVENT_TYPE_LABEL,
   EVENT_TYPES,
   eventPhase,
+  SHOW_LENGTH_MS,
   type EventType,
 } from "./types";
 
@@ -53,10 +54,33 @@ function byFirstShow(a: ScheduleEvent, b: ScheduleEvent): number {
   return firstShowMs(a) - firstShowMs(b) || a.title.localeCompare(b.title);
 }
 
-/** The distinct Korea days an event plays on, as `YYYY-MM-DD`, earliest first. */
-export function eventDays(event: ScheduleEvent): string[] {
-  return [...new Set(event.shows.map((s) => dayKeyInZone(s, KST)))].sort();
+/**
+ * The calendar day of one show, as `YYYY-MM-DD`. A timed show lands on its Korea day, so one show is on one day for
+ * everyone. A time-unknown event only knows the venue's date, so its day is read in the venue's zone (its placeholder
+ * instant could fall on another Korea day).
+ */
+export function showDay(
+  event: Pick<ScheduleEvent, "timeUnknown" | "timeZone">,
+  show: string,
+): string {
+  return dayKeyInZone(show, event.timeUnknown ? event.timeZone : KST);
 }
+
+/** The distinct calendar days an event plays on (see `showDay`), as `YYYY-MM-DD`, earliest first. */
+export function eventDays(event: ScheduleEvent): string[] {
+  return [...new Set(event.shows.map((s) => showDay(event, s)))].sort();
+}
+
+/** "Sat, Jul 25": the date of a time-unknown show at the venue. Never carries a time. */
+export function showDateLabel(
+  event: Pick<ScheduleEvent, "timeZone">,
+  show: string,
+): string {
+  return formatInZone(show, event.timeZone, "date");
+}
+
+/** The note shown in place of a time. */
+export const TIME_UNKNOWN_NOTE = "Time to be announced";
 
 const monthIndex = (key: string) => Number(key.slice(5, 7)) - 1;
 export const weekdayOf = (dayKey: string) =>
@@ -165,6 +189,8 @@ export function typeOptions(
 /**
  * The next show to count down to: the earliest show that has not started, among events that are still on
  * (not cancelled, not over). Null when there is none.
+ * A time-unknown show has no real start, so it stays "next" until its day is over, and the page shows its date
+ * with no countdown (a countdown would run to the placeholder time).
  */
 export function nextUpcomingShow(
   events: ScheduleEvent[],
@@ -174,7 +200,10 @@ export function nextUpcomingShow(
   for (const event of [...events].sort(byFirstShow)) {
     if (eventPhase(event, now) !== "upcoming") continue;
     for (const show of event.shows) {
-      if (ms(show) < now.getTime()) continue;
+      const over = event.timeUnknown
+        ? ms(show) + SHOW_LENGTH_MS < now.getTime()
+        : ms(show) < now.getTime();
+      if (over) continue;
       if (!best || ms(show) < ms(best.show)) best = { event, show };
     }
   }
@@ -252,7 +281,7 @@ export function shiftMonth(dayKey: string, months: number): string {
 /** Where the calendar opens: the day of the next show, else the last show day on record, else today (Korea). */
 export function initialCalendarDay(events: ScheduleEvent[], now: Date): string {
   const next = nextUpcomingShow(events, now);
-  if (next) return dayKeyInZone(next.show, KST);
+  if (next) return showDay(next.event, next.show);
   const days = events.flatMap(eventDays).sort();
   return days[days.length - 1] ?? dayKeyInZone(now, KST);
 }

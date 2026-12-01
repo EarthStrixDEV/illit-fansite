@@ -27,6 +27,8 @@ const event = (over: Partial<ScheduleEvent> & { shows: string[] }) =>
     ticketUrl: null,
     sourceUrl: "https://example.com/n",
     isCancelled: false,
+    timeUnknown: false,
+    timeZone: "Asia/Seoul",
     ...over,
   }) satisfies ScheduleEvent;
 

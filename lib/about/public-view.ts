@@ -1,8 +1,9 @@
 // Pure view helpers for /about: the merged timeline, the group info cards, and link icons.
-// Calendar days of events are Korea (KST) days, like on /schedule; a release date is a plain calendar date.
+// Calendar days of events are Korea (KST) days, like on /schedule (a time-unknown event uses its venue's date);
+// a release date is a plain calendar date.
 import { ALBUM_TYPE_LABEL } from "../music/types";
+import { showDay } from "../schedule/public-view";
 import { EVENT_TYPE_LABEL } from "../schedule/types";
-import { dayKeyInZone, KST } from "../time";
 import type { AboutEvent, AboutRelease } from "./public-types";
 
 const MONTH_SHORT = [
@@ -80,7 +81,7 @@ function releaseItem(r: AboutRelease): TimelineItem | null {
 
 function eventItem(e: AboutEvent): TimelineItem | null {
   if (e.shows.length === 0) return null;
-  const days = e.shows.map((s) => dayKeyInZone(s, KST)).sort();
+  const days = e.shows.map((s) => showDay(e, s)).sort();
   const day = days[0];
   const endDay = days[days.length - 1];
   const links: TimelineLink[] = [

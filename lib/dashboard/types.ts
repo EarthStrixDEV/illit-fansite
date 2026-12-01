@@ -25,6 +25,8 @@ export type UpcomingEvent = {
   eventType: string;
   startsAt: string;
   timezone: string;
+  /** Only the day is known: `startsAt` is a placeholder, so show the date in `timezone` and no time. */
+  timeUnknown: boolean;
   city: string | null;
   status: string;
   isCancelled: boolean;

@@ -83,6 +83,8 @@ async function readEvents(db: ReadDb): Promise<AboutData["events"]> {
             city: e.city,
             sourceUrl: e.sourceUrl,
             shows: e.shows,
+            timeUnknown: e.timeUnknown,
+            timeZone: e.timeZone,
           },
         ],
   );

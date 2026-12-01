@@ -1,3 +1,4 @@
+import { TIME_UNKNOWN_NOTE } from "../schedule/public-view";
 import { formatKstAndBangkok, formatInZone } from "../time";
 import {
   DRAFT_ENTITIES,
@@ -123,8 +124,13 @@ export function activityHref(entity: string): string | null {
   }
 }
 
-/** Korea and Thailand time like the schedule screens; the event's own zone too when it is a third zone. */
+/**
+ * Korea and Thailand time like the schedule screens; the event's own zone too when it is a third zone.
+ * A time-unknown event gets its date at the venue and a note, never a time.
+ */
 export function eventWhen(event: UpcomingEvent): string {
+  if (event.timeUnknown)
+    return `${formatInZone(event.startsAt, event.timezone, "date")} · ${TIME_UNKNOWN_NOTE}`;
   const { label } = formatKstAndBangkok(event.startsAt);
   if (event.timezone === "Asia/Seoul" || event.timezone === "Asia/Bangkok")
     return label;

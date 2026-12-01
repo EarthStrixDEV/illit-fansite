@@ -21,6 +21,8 @@ export async function readSchedule(db: ReadDb): Promise<ScheduleEvent[]> {
       title: events.title,
       eventType: events.eventType,
       startsAt: events.startsAt,
+      timeUnknown: events.timeUnknown,
+      timezone: events.timezone,
       city: events.city,
       venue: events.venue,
       ticketUrl: events.ticketUrl,
@@ -64,6 +66,8 @@ export async function readSchedule(db: ReadDb): Promise<ScheduleEvent[]> {
       sourceUrl: safeHttpUrl(row.sourceUrl),
       isCancelled: row.isCancelled,
       shows: shows.length > 0 ? shows : [row.startsAt.toISOString()],
+      timeUnknown: row.timeUnknown,
+      timeZone: row.timezone,
     };
     return [event];
   });

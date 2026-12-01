@@ -24,6 +24,9 @@ export type AboutEvent = {
   /** An http(s) link, or null. */
   sourceUrl: string | null;
   shows: string[];
+  /** Only the day is known: `shows` are placeholder instants, and the day is read in `timeZone`. */
+  timeUnknown: boolean;
+  timeZone: string;
 };
 
 /** What the loader reads from the database. The site settings come separately from `getPublicSettings()`. */

@@ -104,6 +104,29 @@ describe("loadUpcomingEvents", () => {
     expect(rows[2]).toMatchObject({ status: "published", isCancelled: true });
     expect(rows[1].startsAt).toBe(at(30));
   });
+
+  it("carries the time-unknown flag so the dashboard can leave the placeholder time out", async () => {
+    expect(
+      (await loadUpcomingEvents(db(), NOW)).map((r) => r.timeUnknown),
+    ).toEqual([false, false, false]);
+
+    // Its own database: an update here would add rows to the activity log the other tests read.
+    const own = await createMigratedDb();
+    try {
+      await own.exec(`
+        insert into events (title, event_type, starts_at, status, source_url, time_unknown) values
+          ('Day only', 'concert', '${at(30)}', 'published', 'https://example.com/d', true),
+          ('With time', 'concert', '${at(40)}', 'published', 'https://example.com/t', false);
+      `);
+      const rows = await loadUpcomingEvents(drizzle(own, { schema }), NOW);
+      expect(rows.map((r) => [r.title, r.timeUnknown])).toEqual([
+        ["Day only", true],
+        ["With time", false],
+      ]);
+    } finally {
+      await own.close();
+    }
+  });
 });
 
 describe("loadActivity", () => {

@@ -66,15 +66,21 @@ async function nextEvents(
     .limit(limit);
 
   return rows.map((e) => {
-    const facts = [
-      `Type: ${humanize(e.eventType)}`,
-      `Starts: ${formatKstAndBangkok(e.startsAt).label}`,
-    ];
-    // The venue's own clock, only when it is a third zone the reader would not already see.
-    if (e.timezone !== KST && e.timezone !== BANGKOK) {
+    const facts = [`Type: ${humanize(e.eventType)}`];
+    if (e.timeUnknown) {
+      // Only the day is known: `starts_at` is a placeholder, so the model gets the venue's date and no time at all.
       facts.push(
-        `Venue local time (${e.timezone}): ${formatInZone(e.startsAt, e.timezone, "datetime")}`,
+        `Date: ${dayKeyInZone(e.startsAt, e.timezone)} (date at the venue)`,
+        "Start time: not announced yet",
       );
+    } else {
+      facts.push(`Starts: ${formatKstAndBangkok(e.startsAt).label}`);
+      // The venue's own clock, only when it is a third zone the reader would not already see.
+      if (e.timezone !== KST && e.timezone !== BANGKOK) {
+        facts.push(
+          `Venue local time (${e.timezone}): ${formatInZone(e.startsAt, e.timezone, "datetime")}`,
+        );
+      }
     }
     const place = [e.venue, e.city, e.country]
       .filter((p): p is string => !!p?.trim())

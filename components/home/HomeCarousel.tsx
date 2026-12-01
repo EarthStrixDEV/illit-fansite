@@ -25,9 +25,9 @@ function heroSlide(slide: HeroSlide, index: number): Slide {
         />
         <Chip
           tone="white"
-          className="absolute top-6 right-6 max-w-[calc(100%-3rem)] text-xs"
+          className="chip-credit absolute top-6 right-6 max-w-[calc(100%-3rem)] text-xs"
         >
-          <span className="truncate">Photo: {slide.image.credit}</span>
+          <span>Photo: {slide.image.credit}</span>
         </Chip>
       </>
     ),

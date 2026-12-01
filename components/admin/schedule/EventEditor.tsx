@@ -306,7 +306,7 @@ export function EventEditor({
         <Field
           id={id("time")}
           label="Start time"
-          required
+          required={!draft.timeUnknown}
           error={errors.startTime}
         >
           <input
@@ -315,10 +315,22 @@ export function EventEditor({
             type="time"
             value={draft.startTime}
             onChange={(e) => update({ startTime: e.target.value })}
+            disabled={draft.timeUnknown}
             aria-invalid={!!errors.startTime}
             aria-describedby={describedBy(id("time"), false, errors.startTime)}
-            data-need={need("start time", draft.startTime) || undefined}
+            data-need={
+              (!draft.timeUnknown && need("start time", draft.startTime)) ||
+              undefined
+            }
           />
+          <label className="adm-check">
+            <input
+              type="checkbox"
+              checked={draft.timeUnknown}
+              onChange={(e) => update({ timeUnknown: e.target.checked })}
+            />
+            Start time not known yet
+          </label>
         </Field>
         <Field id={id("zone")} label="Venue timezone">
           <select
@@ -342,6 +354,8 @@ export function EventEditor({
             <span className="adm-label">First show</span>{" "}
             <span className="adm-mono">{preview}</span>
           </>
+        ) : draft.timeUnknown ? (
+          "The site will show the date only, with “Time to be announced”."
         ) : (
           "Enter a show date and start time to see the Korea and Thailand times."
         )}

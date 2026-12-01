@@ -9,6 +9,7 @@ import {
   eventRowSchema,
   eventsFileSchema,
   importEvents,
+  isDateOnlyShow,
   showToInstant,
   upsertEvents,
   type EventContent,
@@ -39,7 +40,7 @@ const BASE = {
   title: "Test Stop",
   eventType: "concert",
   timezone: "Asia/Tokyo",
-  shows: ["2030-05-01T18:30", "2030-05-02"],
+  shows: ["2030-05-01T18:30", "2030-05-02T18:30"],
   venue: "Test Hall",
   city: "Osaka",
   country: "Japan",
@@ -101,6 +102,15 @@ describe("row validation", () => {
     expect(bad({ shows: ["2030-05-01", "2030-05-01T18:00"] })).toBe(false);
   });
 
+  it("takes a row whose shows all have a time or all have none, never a mix", () => {
+    const ok = (shows: string[]) =>
+      eventRowSchema.safeParse({ ...BASE, shows }).success;
+    expect(ok(["2030-05-01T18:30", "2030-05-02T19:00"])).toBe(true);
+    expect(ok(["2030-05-01", "2030-05-02"])).toBe(true);
+    // The flag is per event: a mixed row would show the placeholder 18:00 as a real time.
+    expect(ok(["2030-05-01T18:30", "2030-05-02"])).toBe(false);
+  });
+
   it("rejects two rows with the same title, first show date and city", () => {
     const dup = [BASE, { ...BASE, shows: ["2030-05-01T20:00"] }];
     expect(eventsFileSchema.safeParse(dup).success).toBe(false);
@@ -146,6 +156,26 @@ describe("importEvents", () => {
       `select count(*)::int as "showCount" from event_shows`,
     );
     expect(showCount).toBe(file.reduce((sum, r) => sum + r.shows.length, 0));
+  });
+
+  it("marks exactly the date-only events of the file as time unknown", async () => {
+    const file = eventsFileSchema.parse(await readJson());
+    const unknown = file.filter((r) => r.shows.every(isDateOnlyShow));
+    expect(unknown).toHaveLength(23);
+
+    const flagged = await rows<{ title: string; city: string | null }>(
+      `select title, city from events where time_unknown order by title, city`,
+    );
+    expect(flagged).toHaveLength(unknown.length);
+    expect(new Set(flagged.map((r) => `${r.title}|${r.city}`))).toEqual(
+      new Set(unknown.map((r) => `${r.title}|${r.city}`)),
+    );
+    // An event with real times is not flagged.
+    const [{ n }] = await rows<{ n: number }>(
+      `select count(*)::int as n from events where title = $1 and not time_unknown`,
+      ["ILLIT LIVE 'PRESS START' ENCORE in JAPAN"],
+    );
+    expect(n).toBe(1);
   });
 
   it("sets starts_at to the first show and ends_at to the last, in the venue's zone", async () => {
@@ -272,6 +302,60 @@ describe("importEvents", () => {
       created: 0,
       updated: 3,
     });
+  });
+
+  it("sets time_unknown for date-only shows, keeps 18:00 local as the stored value, and a rerun updates the flag but never the status", async () => {
+    const flag = async () =>
+      (
+        await rows<{
+          time_unknown: boolean;
+          status: string;
+          starts_at: Date;
+          n: number;
+        }>(
+          `select e.time_unknown, e.status, e.starts_at, (select count(*)::int from event_shows s where s.event_id = e.id) as n
+             from events e where e.title = 'Day Only Stop'`,
+        )
+      )[0];
+
+    const dateOnly = eventRowSchema.parse({
+      ...BASE,
+      title: "Day Only Stop",
+      shows: ["2030-06-01", "2030-06-02"],
+    });
+    expect(await upsertEvents(db(), [dateOnly])).toEqual({
+      created: 1,
+      updated: 0,
+    });
+    let row = await flag();
+    expect(row.time_unknown).toBe(true);
+    expect(row.n).toBe(2);
+    // 18:00 in Tokyo is 09:00 UTC: the internal sort value, not shown anywhere.
+    expect(row.starts_at.toISOString()).toBe("2030-06-01T09:00:00.000Z");
+
+    // An editor publishes it; the next import learns the real time. The flag clears, the status stays.
+    await pg.query(
+      `update events set status = 'published' where title = 'Day Only Stop'`,
+    );
+    const timed = {
+      ...dateOnly,
+      shows: ["2030-06-01T19:00", "2030-06-02T19:00"],
+    };
+    expect(await upsertEvents(db(), [timed])).toEqual({
+      created: 0,
+      updated: 1,
+    });
+    row = await flag();
+    expect(row).toMatchObject({ time_unknown: false, status: "published" });
+    expect(row.starts_at.toISOString()).toBe("2030-06-01T10:00:00.000Z");
+
+    // And back: the file drops the time again.
+    expect(await upsertEvents(db(), [dateOnly])).toEqual({
+      created: 0,
+      updated: 1,
+    });
+    row = await flag();
+    expect(row).toMatchObject({ time_unknown: true, status: "published" });
   });
 
   it("writes nothing when one row is invalid at the database", async () => {

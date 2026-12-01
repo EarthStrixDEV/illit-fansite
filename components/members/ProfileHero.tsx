@@ -74,11 +74,9 @@ export function ProfileHero({
                 />
                 <Chip
                   tone="white"
-                  className="absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)]"
+                  className="chip-credit absolute bottom-3.5 left-3.5 max-w-[calc(100%-1.75rem)]"
                 >
-                  <span className="truncate">
-                    Photo: {member.avatar.credit}
-                  </span>
+                  <span>Photo: {member.avatar.credit}</span>
                 </Chip>
               </>
             )}

@@ -15,6 +15,8 @@ type Stop = {
   zone: string;
   dates: string[];
   cancelled?: boolean;
+  /** Only the day is known: the page shows the date and "Time to be announced". */
+  timeUnknown?: boolean;
 };
 
 const STOPS: Stop[] = [
@@ -32,7 +34,7 @@ const STOPS: Stop[] = [
   // Invented sample events, far in the future so the countdown always has a target.
   { title: "Sample Music Show", type: "broadcast", city: "Seoul", venue: "Sample Studio", zone: "Asia/Seoul", dates: ["2028-03-04"] },
   { title: "Sample Fan Meeting", type: "fanmeet", city: "Bangkok", venue: "Sample Hall", zone: "Asia/Bangkok", dates: ["2028-04-15", "2028-04-16"], cancelled: true },
-  { title: "Sample Festival 2028", type: "festival", city: "Seoul", venue: "Sample Park", zone: "Asia/Seoul", dates: ["2028-05-20", "2028-05-21"] },
+  { title: "Sample Festival 2028", type: "festival", city: "Seoul", venue: "Sample Park", zone: "Asia/Seoul", dates: ["2028-05-20", "2028-05-21"], timeUnknown: true },
 ]; // prettier-ignore
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
@@ -50,5 +52,7 @@ export function sampleEvents(): ScheduleEvent[] {
     shows: stop.dates
       .map((d) => zonedToUtc(d, "18:00", stop.zone).toISOString())
       .sort(),
+    timeUnknown: stop.timeUnknown ?? false,
+    timeZone: stop.zone,
   }));
 }

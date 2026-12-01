@@ -56,7 +56,9 @@ export async function listEvents(
       country: e.country,
       timezone: e.timezone,
       showDates: instants.map((s) => dayKeyInZone(s, e.timezone)),
-      startTime: timeKeyInZone(instants[0], e.timezone),
+      // A time-unknown event stores a placeholder; the form must not show it as if it had been typed.
+      startTime: e.timeUnknown ? "" : timeKeyInZone(instants[0], e.timezone),
+      timeUnknown: e.timeUnknown,
       ticketUrl: e.ticketUrl,
       sourceUrl: e.sourceUrl,
       posterId: e.posterId,

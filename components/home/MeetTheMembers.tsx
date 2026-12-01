@@ -27,9 +27,7 @@ export function MeetTheMembers({ members }: { members: HomeMember[] }) {
               details={memberDetails(m)}
             />
             {m.avatar && (
-              <p className="m-0 truncate text-xs text-muted">
-                Photo: {m.avatar.credit}
-              </p>
+              <p className="m-0 text-xs text-muted">Photo: {m.avatar.credit}</p>
             )}
           </li>
         ))}

@@ -116,6 +116,7 @@ describe("eventWhen", () => {
     title: "T",
     eventType: "concert",
     startsAt: "2026-12-01T09:00:00.000Z",
+    timeUnknown: false,
     city: null,
     status: "published",
     isCancelled: false,
@@ -127,6 +128,23 @@ describe("eventWhen", () => {
     expect(eventWhen({ ...event, timezone: "Asia/Tokyo" })).toMatch(
       /18:00 local/,
     );
+  });
+
+  it("shows only the venue's date for a time-unknown event, never a time", () => {
+    for (const timezone of ["Asia/Seoul", "Asia/Tokyo", "Asia/Bangkok"]) {
+      const when = eventWhen({ ...event, timeUnknown: true, timezone });
+      expect(when, timezone).toBe("Tue, Dec 1 · Time to be announced");
+      expect(when).not.toMatch(/\d:\d\d|KST|ICT|local/);
+    }
+    // The venue's date, not Korea's: 09:00 UTC on Dec 1 is still Nov 30 in Los Angeles.
+    expect(
+      eventWhen({
+        ...event,
+        timeUnknown: true,
+        startsAt: "2026-12-01T02:00:00.000Z",
+        timezone: "America/Los_Angeles",
+      }),
+    ).toBe("Mon, Nov 30 · Time to be announced");
   });
 });
 

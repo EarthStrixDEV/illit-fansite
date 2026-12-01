@@ -25,6 +25,8 @@ const event = (over: Partial<AboutEvent> = {}): AboutEvent => ({
   city: "Tokyo",
   sourceUrl: null,
   shows: ["2026-07-23T09:00:00.000Z"],
+  timeUnknown: false,
+  timeZone: "Asia/Tokyo",
   ...over,
 });
 

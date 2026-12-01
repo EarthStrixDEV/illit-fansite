@@ -195,6 +195,8 @@ export function sampleHome({ empty, carousel }: SampleOptions): HomeData {
     sourceUrl: null,
     isCancelled: false,
     shows: [show],
+    timeUnknown: false,
+    timeZone: "Asia/Seoul",
   };
   return {
     carousel:

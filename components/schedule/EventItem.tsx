@@ -44,7 +44,7 @@ export function EventItem({ event, now }: { event: ScheduleEvent; now: Date }) {
         <ul className="sched-shows" aria-label="Show times">
           {event.shows.map((show) => (
             <li key={show}>
-              <ShowTime iso={show} />
+              <ShowTime iso={show} event={event} />
             </li>
           ))}
         </ul>

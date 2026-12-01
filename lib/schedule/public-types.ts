@@ -16,4 +16,11 @@ export type ScheduleEvent = {
   isCancelled: boolean;
   /** Every show date, earliest first. Never empty: an event with no show rows has one show at its start time. */
   shows: string[];
+  /**
+   * True when only the day is known. Each entry of `shows` is then a placeholder instant that must never be
+   * shown as a time (and never counted down to): pages show the date only, in `timeZone`.
+   */
+  timeUnknown: boolean;
+  /** The venue's IANA zone. It decides which calendar day a time-unknown show falls on. */
+  timeZone: string;
 };

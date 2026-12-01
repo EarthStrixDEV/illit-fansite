@@ -23,6 +23,8 @@ export type EventDraft = {
   country: string;
   dates: DateRow[];
   startTime: string;
+  /** "Start time not known yet": the time input is disabled and no start time is sent. */
+  timeUnknown: boolean;
   timezone: string;
   ticketUrl: string;
   sourceUrl: string;
@@ -39,7 +41,9 @@ export type EventBody = {
   venue: string;
   country: string;
   showDates: string[];
-  startTime: string;
+  /** Left out while `timeUnknown`. Sending one clears the flag on the server. */
+  startTime?: string;
+  timeUnknown: boolean;
   timezone: string;
   ticketUrl: string;
   sourceUrl: string;
@@ -63,6 +67,7 @@ export function emptyDraft(): EventDraft {
     country: "",
     dates: [newDateRow()],
     startTime: "",
+    timeUnknown: false,
     timezone: "Asia/Seoul",
     ticketUrl: "",
     sourceUrl: "",
@@ -83,6 +88,7 @@ export function toDraft(e: AdminEvent): EventDraft {
       ? e.showDates.map((d) => newDateRow(d))
       : [newDateRow()],
     startTime: e.startTime,
+    timeUnknown: e.timeUnknown,
     timezone: e.timezone,
     ticketUrl: e.ticketUrl ?? "",
     sourceUrl: e.sourceUrl ?? "",
@@ -109,7 +115,9 @@ export function toBody(d: EventDraft): EventBody {
     venue: d.venue.trim(),
     country: d.country.trim(),
     showDates: filledDates(d),
-    startTime: d.startTime.trim(),
+    // With "not known yet" no time is sent, so a time left in the (disabled) input cannot reach the server.
+    startTime: d.timeUnknown ? undefined : d.startTime.trim(),
+    timeUnknown: d.timeUnknown,
     timezone: d.timezone,
     ticketUrl: d.ticketUrl.trim(),
     sourceUrl: d.sourceUrl.trim(),
@@ -135,11 +143,14 @@ export type DraftErrors = {
 /** What the notice lists as "Still needed", in form order. */
 export type Missing = string[];
 
-/** The first show's instant, or null while the date or time is missing or the time does not exist there. */
+/**
+ * The first show's instant, or null while the date or time is missing or the time does not exist there.
+ * Always null for "start time not known yet": there is no time to preview.
+ */
 export function firstShow(d: EventDraft): Date | null {
   const first = filledDates(d)[0];
   const time = d.startTime.trim();
-  if (!first || !TIME_RE.test(time)) return null;
+  if (d.timeUnknown || !first || !TIME_RE.test(time)) return null;
   try {
     return zonedToUtc(first, time, d.timezone);
   } catch (e) {
@@ -173,18 +184,21 @@ export function validate(d: EventDraft): {
   }
   if (seen.size === 0) missing.push("a show date");
 
-  if (!d.startTime.trim()) missing.push("start time");
-  else if (!TIME_RE.test(d.startTime.trim()))
-    errors.startTime = "Use a 24-hour time like 18:00";
-  else {
-    // A skipped hour can hit any date of the run, not only the first, so check them all.
-    for (const day of filledDates(d)) {
-      try {
-        zonedToUtc(day, d.startTime.trim(), d.timezone);
-      } catch (e) {
-        if (!(e instanceof RangeError)) throw e;
-        errors.startTime = `${day} ${d.startTime.trim()} does not exist in ${d.timezone} (the clocks skip that hour). Pick another start time.`;
-        break;
+  // "Start time not known yet" needs no time, so nothing about the time is checked.
+  if (!d.timeUnknown) {
+    if (!d.startTime.trim()) missing.push("start time");
+    else if (!TIME_RE.test(d.startTime.trim()))
+      errors.startTime = "Use a 24-hour time like 18:00";
+    else {
+      // A skipped hour can hit any date of the run, not only the first, so check them all.
+      for (const day of filledDates(d)) {
+        try {
+          zonedToUtc(day, d.startTime.trim(), d.timezone);
+        } catch (e) {
+          if (!(e instanceof RangeError)) throw e;
+          errors.startTime = `${day} ${d.startTime.trim()} does not exist in ${d.timezone} (the clocks skip that hour). Pick another start time.`;
+          break;
+        }
       }
     }
   }

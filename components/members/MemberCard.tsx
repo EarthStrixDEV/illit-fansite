@@ -43,9 +43,9 @@ export function MemberCard({
       {member.avatar && (
         <Chip
           tone="white"
-          className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] text-xs"
+          className="chip-credit absolute top-3 left-3 max-w-[calc(100%-1.5rem)] text-xs"
         >
-          <span className="truncate">Photo: {member.avatar.credit}</span>
+          <span>Photo: {member.avatar.credit}</span>
         </Chip>
       )}
       <span className="absolute inset-x-0 bottom-0 block h-[55%] bg-gradient-to-t from-[#1e1b3a]/75 to-transparent" />

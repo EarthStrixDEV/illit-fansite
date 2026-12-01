@@ -73,10 +73,15 @@ describe("the real content files, imported together on a seeded database", () =>
   it("publishes the reviewed rows, keeps the held-back events draft, and is safe to rerun", async () => {
     const r = await publishReviewed(db());
     expect(r.members).toBe(5);
-    expect(r.heldEvents).toBe(23);
-    expect(r.events).toBe(17);
-    expect(await count("from events where status = 'draft'")).toBe(23);
-    expect(await count("from events where status = 'published'")).toBe(17);
+    expect(r.heldEvents).toBe(3);
+    expect(r.events).toBe(37);
+    expect(await count("from events where status = 'draft'")).toBe(3);
+    expect(await count("from events where status = 'published'")).toBe(37);
+    // The 23 events that know only the day are published, flagged so no page shows a made-up time.
+    expect(
+      await count("from events where time_unknown and status = 'published'"),
+    ).toBe(20);
+    expect(await count("from events where time_unknown")).toBe(23);
     expect(await count("from members where status = 'published'")).toBe(5);
     expect(
       await count("from pages where slug = 'about' and status = 'published'"),

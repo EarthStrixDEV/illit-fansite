@@ -84,11 +84,9 @@ export function Gallery({
                   />
                   <Chip
                     tone="white"
-                    className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] text-xs"
+                    className="chip-credit absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] text-xs"
                   >
-                    <span className="truncate">
-                      Photo: {photo.image.credit}
-                    </span>
+                    <span>Photo: {photo.image.credit}</span>
                   </Chip>
                 </button>
               </li>

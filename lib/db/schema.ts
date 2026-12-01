@@ -209,6 +209,8 @@ export const events = pgTable("events", {
   startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
   endsAt: timestamp("ends_at", { withTimezone: true }),
   timezone: text("timezone").notNull().default("Asia/Seoul"),
+  // True when only the day is known: starts_at then holds a placeholder (18:00 local) that pages must not show.
+  timeUnknown: boolean("time_unknown").notNull().default(false),
   venue: text("venue"),
   city: text("city"),
   country: text("country"),

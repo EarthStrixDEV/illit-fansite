@@ -1,10 +1,15 @@
 // Imports data/content/events.json: official ILLIT activities, one row per stop (city and venue) with its show dates.
 // Natural key: title + first show date (in the venue's zone) + city. A new event is a draft; an existing one keeps its
 // status (an editor may have published it) and is never un-cancelled. Its shows are rewritten to match the file.
+// A show given as a date only ("2026-12-23") has no known time: the event is saved with `time_unknown = true` and the
+// 18:00 local instant below is only its sort and past/upcoming value. The flag is rewritten on every run.
 import { and, eq, isNull } from "drizzle-orm";
 import { z } from "zod";
 import { eventShows, events } from "../../lib/db/schema";
-import { EVENT_TYPES } from "../../lib/schedule/types";
+import {
+  EVENT_TYPES,
+  UNKNOWN_TIME_PLACEHOLDER,
+} from "../../lib/schedule/types";
 import { dayKeyInZone, isValidTimeZone, zonedToUtc } from "../../lib/time";
 import {
   readContent,
@@ -13,10 +18,13 @@ import {
   type ImportResult,
 } from "./shared";
 
-/** What a show with no time gets: the brief says to assume 18:00 local. */
-export const DEFAULT_SHOW_TIME = "18:00";
+/** The stored placeholder for a show with no time: 18:00 local. Pages never show it (see `time_unknown`). */
+export const DEFAULT_SHOW_TIME = UNKNOWN_TIME_PLACEHOLDER;
 
 const SHOW = /^(\d{4}-\d{2}-\d{2})(?:T(\d{2}:\d{2}))?$/;
+
+/** A show written as a date only, so its time is not known. */
+export const isDateOnlyShow = (show: string) => !show.includes("T");
 
 /** "2026-12-23T18:30" or "2026-12-23" to the UTC instant, read in the venue's zone. Throws on a time that does not exist. */
 export function showToInstant(show: string, zone: string): Date {
@@ -43,6 +51,15 @@ export const eventRowSchema = z
     notes: z.string().trim().max(600),
   })
   .superRefine((row, ctx) => {
+    // The flag is per event, so a row cannot have some shows with a time and some without.
+    const dateOnly = row.shows.filter(isDateOnlyShow).length;
+    if (dateOnly > 0 && dateOnly < row.shows.length)
+      ctx.addIssue({
+        code: "custom",
+        path: ["shows"],
+        message:
+          "Give every show a time (YYYY-MM-DDTHH:mm) or none of them (YYYY-MM-DD)",
+      });
     const instants = new Set<number>();
     row.shows.forEach((s, i) => {
       try {
@@ -122,6 +139,8 @@ export async function upsertEvents(
         startsAt: first,
         endsAt: instants[instants.length - 1],
         timezone: row.timezone,
+        // Date-only shows (all of them, see the row schema): the stored 18:00 is a placeholder, not a time.
+        timeUnknown: row.shows.every(isDateOnlyShow),
         venue: row.venue,
         city: row.city,
         country: row.country,

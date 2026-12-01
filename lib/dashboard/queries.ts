@@ -85,6 +85,7 @@ export async function loadUpcomingEvents(
       eventType: events.eventType,
       startsAt: events.startsAt,
       timezone: events.timezone,
+      timeUnknown: events.timeUnknown,
       city: events.city,
       status: events.status,
       isCancelled: events.isCancelled,

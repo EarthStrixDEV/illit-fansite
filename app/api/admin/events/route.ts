@@ -17,8 +17,9 @@ export async function GET() {
 }
 
 /**
- * POST /api/admin/events (JSON: title, eventType, city, venue, showDates ["YYYY-MM-DD", ...], startTime "HH:mm",
- * timezone, sourceUrl, optional country, ticketUrl, posterId, isCancelled, status) -> 201 AdminEvent.
+ * POST /api/admin/events (JSON: title, eventType, city, venue, showDates ["YYYY-MM-DD", ...], startTime "HH:mm"
+ * (or `timeUnknown: true` instead of a start time), timezone, sourceUrl, optional country, ticketUrl, posterId,
+ * isCancelled, status) -> 201 AdminEvent.
  * 400 when a show time does not exist in the zone or the poster is gone; 409 when publishing without a source.
  */
 export async function POST(request: Request) {
