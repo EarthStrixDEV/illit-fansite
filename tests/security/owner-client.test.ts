@@ -32,6 +32,10 @@ const sources = walk(ROOT).map((file) => ({
 const OWNER_CLIENT_ALLOWED: Record<string, string> = {
   "lib/db/client.ts": "defines it",
   "scripts/seed.ts": "seed runs as the owner",
+  "scripts/import-content.ts":
+    "the content import runs as the owner (npm run db:import)",
+  "scripts/publish-content.ts":
+    "publishing the reviewed content runs as the owner (npm run db:publish)",
   "app/api/cron/ai-blog/route.ts": "cron, guarded by CRON_SECRET",
   "app/api/cron/build-wrapped/route.ts": "cron, guarded by CRON_SECRET",
   "app/api/cron/match-trades/route.ts": "cron, guarded by CRON_SECRET",
