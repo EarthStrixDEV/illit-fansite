@@ -2,6 +2,10 @@ import type { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import * as schema from "@/lib/db/schema";
+import { mkdtemp, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { publishReviewed } from "@/scripts/content/publish";
 import { runContentImport } from "@/scripts/content/run";
 import { seed } from "@/scripts/seed-core";
 import { createMigratedDb } from "../db/helpers";
@@ -64,6 +68,41 @@ describe("the real content files, imported together on a seeded database", () =>
         "from albums where tracklist_complete and not exists (select 1 from tracks t where t.album_id = albums.id)",
       ),
     ).toBe(0);
+  });
+
+  it("publishes the reviewed rows, keeps the held-back events draft, and is safe to rerun", async () => {
+    const r = await publishReviewed(db());
+    expect(r.members).toBe(5);
+    expect(r.heldEvents).toBe(23);
+    expect(r.events).toBe(17);
+    expect(await count("from events where status = 'draft'")).toBe(23);
+    expect(await count("from events where status = 'published'")).toBe(17);
+    expect(await count("from members where status = 'published'")).toBe(5);
+    expect(
+      await count("from pages where slug = 'about' and status = 'published'"),
+    ).toBe(1);
+    // A guest sees exactly what was published, and the published members' avatar licence rules hold.
+    expect(await count("from media where license = 'todo'")).toBe(0);
+
+    const again = await publishReviewed(db());
+    expect(again).toMatchObject({
+      members: 0,
+      albums: 0,
+      events: 0,
+      pages: 0,
+      photos: 0,
+    });
+  });
+
+  it("refuses a hold entry that matches no event", async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), "hold-"));
+    await writeFile(
+      path.join(dir, "hold.json"),
+      JSON.stringify({
+        events: [{ title: "No such event", date: "2020-01-01" }],
+      }),
+    );
+    await expect(publishReviewed(db(), dir)).rejects.toThrow(/do not exist/);
   });
 
   it("a second run changes nothing", async () => {

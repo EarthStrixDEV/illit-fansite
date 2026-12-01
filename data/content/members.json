@@ -7,7 +7,7 @@
     "birthDate": "2004-01-15",
     "nationality": "South Korean",
     "position": [],
-    "bio": "Yunah is the eldest member of ILLIT. She spent several years as a trainee at different companies before joining the survival show R U Next? in 2023, where she was selected for the group that debuted in March 2024.",
+    "bio": "Yunah is the eldest member of ILLIT and the one with the longest trainee period among the five. She took part in the survival show R U Next? in 2023 and was selected for the group that debuted in March 2024.",
     "facts": [
       {
         "label": "Debut",
@@ -22,28 +22,22 @@
         "sortOrder": 2
       },
       {
-        "label": "Before R U Next?",
-        "value": "Listed as a former trainee of Source Music, Fantagio, Stardium and TS Entertainment when the show started.",
-        "sourceUrl": "https://en.wikipedia.org/wiki/R_U_Next%3F",
-        "sortOrder": 3
-      },
-      {
         "label": "Training",
         "value": "Had the longest trainee period of the five members.",
         "sourceUrl": "https://www.elle.co.kr/article/1862862",
-        "sortOrder": 4
+        "sortOrder": 3
       },
       {
         "label": "Role in the group",
         "value": "The eldest member of ILLIT.",
         "sourceUrl": "https://www.elle.co.kr/article/1862862",
-        "sortOrder": 5
+        "sortOrder": 4
       },
       {
         "label": "Paris Fashion Week",
         "value": "Before debut, the group sat front row at Acne Studios' Paris show and then featured in the brand's Spring/Summer 2024 campaign.",
         "sourceUrl": "https://www.dazeddigital.com/fashion/article/62186/1/meet-illit-your-new-k-pop-obsession-acne-studios-campaign-stars-ss24",
-        "sortOrder": 6
+        "sortOrder": 5
       }
     ]
   },
@@ -72,7 +66,7 @@
       {
         "label": "Before R U Next?",
         "value": "A former trainee of YG Entertainment.",
-        "sourceUrl": "https://en.wikipedia.org/wiki/R_U_Next%3F",
+        "sourceUrl": "https://www.allurekorea.com/2023/10/06/%ed%95%98%ec%9d%b4%eb%b8%8c%ec%9d%98-%ec%83%88%eb%a1%9c%ec%9a%b4-%ea%b1%b8%ea%b7%b8%eb%a3%b9-%ec%95%84%ec%9d%bc%eb%a6%bfill-it/",
         "sortOrder": 3
       },
       {
@@ -86,7 +80,7 @@
   {
     "slug": "moka",
     "stageName": "Moka",
-    "nameNative": "모카 · もか",
+    "nameNative": "모카 · モカ",
     "realName": null,
     "birthDate": "2004-10-08",
     "nationality": "Japanese",
@@ -119,7 +113,7 @@
       },
       {
         "label": "Move to Korea",
-        "value": "In an April 2024 interview she said she had been in Korea for about two years to pursue K-pop.",
+        "value": "An April 2024 ELLE Korea profile reports that she came to Korea about two years earlier to pursue K-pop.",
         "sourceUrl": "https://www.elle.co.kr/article/1862862",
         "sortOrder": 5
       },
@@ -173,7 +167,7 @@
       },
       {
         "label": "Paris Fashion Week",
-        "value": "Before debut, the group sat front row at Acne Studios' Paris show and then featured in the brand's Spring/Summer 2024 campaign; Wonhee said it was the group's first fashion week.",
+        "value": "Before debut, the group sat front row at Acne Studios' Paris show and then featured in the brand's Spring/Summer 2024 campaign.",
         "sourceUrl": "https://www.dazeddigital.com/fashion/article/62186/1/meet-illit-your-new-k-pop-obsession-acne-studios-campaign-stars-ss24",
         "sortOrder": 6
       }
@@ -182,7 +176,7 @@
   {
     "slug": "iroha",
     "stageName": "Iroha",
-    "nameNative": "이로하 · いろは",
+    "nameNative": "이로하 · イロハ",
     "realName": null,
     "birthDate": "2008-02-04",
     "nationality": "Japanese",
@@ -209,13 +203,13 @@
       },
       {
         "label": "Before R U Next?",
-        "value": "Listed as a former JYP Entertainment trainee when the show started.",
-        "sourceUrl": "https://en.wikipedia.org/wiki/R_U_Next%3F",
+        "value": "A former trainee of JYP Entertainment.",
+        "sourceUrl": "https://www.allurekorea.com/2023/10/06/%ed%95%98%ec%9d%b4%eb%b8%8c%ec%9d%98-%ec%83%88%eb%a1%9c%ec%9a%b4-%ea%b1%b8%ea%b7%b8%eb%a3%b9-%ec%95%84%ec%9d%bc%eb%a6%bfill-it/",
         "sortOrder": 4
       },
       {
         "label": "Move to Korea",
-        "value": "Moved to Korea alone at age 11, according to a November 2024 News1 interview.",
+        "value": "Moved to Korea at age 11, according to a November 2024 News1 interview.",
         "sourceUrl": "https://www.news1.kr/amp/entertain/interview/5614813",
         "sortOrder": 5
       },

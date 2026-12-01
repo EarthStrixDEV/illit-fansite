@@ -1,0 +1,31 @@
+{
+  "note": "Rows that stay draft after `npm run db:publish`. 23 events know only the day, not the start time, and the schedule page would show an 18:00 placeholder as a real time; three of them are also weakly sourced. Remove an entry (or publish it in /admin) once its time is confirmed. See the 'Second review' section of docs/content-sources-events.md.",
+  "events": [
+    { "title": "Rakuten GirlsAward 2024 SPRING/SUMMER", "date": "2024-05-03" },
+    { "title": "KCON JAPAN 2024", "date": "2024-05-12" },
+    { "title": "2024 Weverse Con Festival", "date": "2024-06-15" },
+    { "title": "2024 SBS Gayo Daejeon Summer", "date": "2024-07-21" },
+    { "title": "SBS Inkigayo Live in Tokyo 2024", "date": "2024-10-12" },
+    { "title": "2024 MAMA Awards (Los Angeles)", "date": "2024-11-21" },
+    { "title": "75th NHK Kohaku Uta Gassen", "date": "2024-12-31" },
+    { "title": "2025 Weverse Con Festival", "date": "2025-05-31" },
+    { "title": "2025 ILLIT GLITTER DAY IN SEOUL", "date": "2025-06-07" },
+    { "title": "ILLIT 'bomb' Release Showcase", "date": "2025-06-16" },
+    {
+      "title": "ILLIT Japan 1st Single 'Toki yo Tomare' Release Commemoration Showcase",
+      "date": "2025-09-01"
+    },
+    { "title": "ROCK IN JAPAN FESTIVAL 2025", "date": "2025-09-14" },
+    { "title": "2025 ILLIT GLITTER DAY ENCORE", "date": "2025-11-08" },
+    { "title": "2025 FNS Music Festival", "date": "2025-12-10" },
+    { "title": "2025 SBS Gayo Daejeon", "date": "2025-12-25" },
+    { "title": "76th NHK Kohaku Uta Gassen", "date": "2025-12-31" },
+    { "title": "ILLIT LIVE 'PRESS START' in SEOUL", "date": "2026-03-14" },
+    { "title": "2026 Weverse Con Festival", "date": "2026-06-06" },
+    { "title": "KCON LA 2026", "date": "2026-08-15" },
+    { "title": "ILLIT 'BREAK EVEN' Showcase", "date": "2026-10-26" },
+    { "title": "18th Melon Music Awards (MMA2026)", "date": "2026-11-15" },
+    { "title": "2026 MAMA Awards", "date": "2026-11-20" },
+    { "title": "Best Artist 2026", "date": "2026-11-28" }
+  ]
+}

@@ -1,7 +1,7 @@
 [
   {
     "slug": "super-real-me",
-    "title": "Super Real Me",
+    "title": "SUPER REAL ME",
     "albumType": "mini_album",
     "releaseDate": "2024-03-25",
     "description": "The debut mini album, four tracks about everyday teenage thoughts and feelings, led by the single Magnetic. Released by BELIFT LAB on 25 March 2024.",
@@ -50,7 +50,7 @@
   },
   {
     "slug": "ill-like-you",
-    "title": "I'll Like You",
+    "title": "I'LL LIKE YOU",
     "albumType": "mini_album",
     "releaseDate": "2024-10-21",
     "description": "The second mini album, five tracks about the feelings of getting closer to someone, led by the single Cherish (My Love). Released on 21 October 2024.",
@@ -107,7 +107,7 @@
   },
   {
     "slug": "baby-its-both",
-    "title": "Baby It's Both (Tick-Tack English Ver.)",
+    "title": "Baby It's Both (Tick-Tack English Ver.) (Feat. Ava Max)",
     "albumType": "digital_single",
     "releaseDate": "2024-11-22",
     "description": "A digital single with the English-language version of Tick-Tack, recorded with the singer Ava Max. Released on 22 November 2024.",
@@ -184,12 +184,14 @@
     "title": "See U Tonight (Kylie Cantrall & ILLIT)",
     "albumType": "collab_ost",
     "releaseDate": "2025-05-07",
-    "description": "A song by the American singer Kylie Cantrall that credits ILLIT as a featured artist. It is track 2 of her EP B.O.Y., released on 7 May 2025. This entry covers the song only, not her whole EP.",
+    "description": "A song by the American singer Kylie Cantrall that credits ILLIT as a featured artist; BELIFT LAB announced that Yunah and Minju take part. Track 2 of her EP B.O.Y., released 7 May 2025. This entry covers the song only, not her EP.",
     "spotifyUrl": null,
     "sources": [
       "https://open.spotify.com/track/1DFLm3LKaIYZwHsfKpwkQM",
       "https://open.spotify.com/album/6ITrAoLmu9UBpTW5B89xgW",
-      "https://en.wikipedia.org/wiki/Illit"
+      "https://en.wikipedia.org/wiki/Illit",
+      "https://www.koreaherald.com/article/10479581",
+      "https://www.koreatimes.co.kr/entertainment/k-pop/20250502/illit-members-to-feature-rising-us-singer-actors-new-single"
     ],
     "tracklistComplete": false,
     "tracks": [
@@ -199,7 +201,8 @@
         "durationSec": 130,
         "isTitleTrack": true,
         "spotifyUrl": "https://open.spotify.com/track/1DFLm3LKaIYZwHsfKpwkQM",
-        "youtubeUrl": null
+        "youtubeUrl": null,
+        "memberSlugs": ["yunah", "minju"]
       }
     ]
   },
@@ -265,12 +268,13 @@
     "title": "jellyous (Feat. Sophie Powers)",
     "albumType": "digital_single",
     "releaseDate": "2025-08-01",
-    "description": "A digital single with a new version of jellyous, a track from the mini album bomb, featuring the Canadian singer Sophie Powers. Released in August 2025.",
+    "description": "A digital single with a new version of jellyous, a track from the mini album bomb, featuring the Canadian singer Sophie Powers. Released on 1 August 2025.",
     "spotifyUrl": "https://open.spotify.com/album/0XKtGPLlJMTOP4DmhRpOwg",
     "sources": [
       "https://open.spotify.com/album/0XKtGPLlJMTOP4DmhRpOwg",
       "https://en.wikipedia.org/wiki/Illit_discography",
-      "https://en.wikipedia.org/wiki/Illit"
+      "https://en.wikipedia.org/wiki/Illit",
+      "https://music.mxdwn.com/2025/08/01/news/sophie-powers-teams-up-with-illit-for-new-version-of-jellyous/"
     ],
     "tracklistComplete": true,
     "tracks": [
@@ -302,7 +306,8 @@
     "sources": [
       "https://open.spotify.com/album/41tisXYtO2LPc1kGG0kEKn",
       "https://en.wikipedia.org/wiki/Illit_discography",
-      "https://en.wikipedia.org/wiki/Illit"
+      "https://en.wikipedia.org/wiki/Illit",
+      "https://mdpr.jp/k-enta/detail/4624141"
     ],
     "tracklistComplete": true,
     "tracks": [
@@ -368,15 +373,16 @@
   },
   {
     "slug": "secret-quest",
-    "title": "Secret Quest (Pokemon OST)",
+    "title": "Secret Quest (Pokémon OST)",
     "albumType": "collab_ost",
     "releaseDate": "2025-11-04",
-    "description": "A digital soundtrack single: the ending theme of the animated series Pokemon Horizons, released on 4 November 2025 with an instrumental version.",
+    "description": "A digital soundtrack single: the ending theme of the Korean-language broadcast of the animated series Pokémon Horizons, released on 4 November 2025 with an instrumental version.",
     "spotifyUrl": "https://open.spotify.com/album/5R9Sb1iPJzh9kfShyNTTjm",
     "sources": [
       "https://open.spotify.com/album/5R9Sb1iPJzh9kfShyNTTjm",
       "https://en.wikipedia.org/wiki/Illit_discography",
-      "https://en.wikipedia.org/wiki/Illit"
+      "https://en.wikipedia.org/wiki/Illit",
+      "https://kpopjuice.com/en/article/d72f0493ce0d3deeaf6bdfbb921d840f"
     ],
     "tracklistComplete": true,
     "tracks": [
@@ -400,7 +406,7 @@
   },
   {
     "slug": "not-cute-anymore",
-    "title": "Not Cute Anymore",
+    "title": "NOT CUTE ANYMORE",
     "albumType": "single_album",
     "releaseDate": "2025-11-24",
     "description": "The first single album, two songs about wanting to be seen as more than just cute. The title track is a reggae-flavoured pop song. Released on 24 November 2025.",
@@ -433,10 +439,10 @@
   },
   {
     "slug": "all-for-you",
-    "title": "ALL FOR YOU",
+    "title": "ALL FOR YOU, 2027",
     "albumType": "promo_single",
     "releaseDate": "2025-12-16",
-    "description": "A promotional digital single made for the 2027 MEGAPASS education campaign, released on 16 December 2025 with an instrumental version.",
+    "description": "A promotional digital single (Korean title 가장 빛날 너에게) made for the 2027 MegaPass campaign of the online education company Megastudy, released on 16 December 2025 with an instrumental version.",
     "spotifyUrl": "https://open.spotify.com/album/1N9oFEpIgZZoOkZZI0FFFg",
     "sources": [
       "https://open.spotify.com/album/1N9oFEpIgZZoOkZZI0FFFg",
@@ -539,7 +545,7 @@
   },
   {
     "slug": "mamihlapinatapai",
-    "title": "Mamihlapinatapai",
+    "title": "MAMIHLAPINATAPAI",
     "albumType": "mini_album",
     "releaseDate": "2026-04-30",
     "description": "The fourth mini album, five tracks about the in-between feelings after a first date, led by the single It's Me. Released on 30 April 2026.",
@@ -605,7 +611,8 @@
       "https://open.spotify.com/album/7yys068oxBNuFHNbF8HMam",
       "https://en.wikipedia.org/wiki/Iconic_by_Mistake",
       "https://en.wikipedia.org/wiki/Illit_discography",
-      "https://www.gmanetwork.com/news/lifestyle/hobbiesandactivities/990641/katseye-le-sserafim-illit-to-drop-collab-single-iconic-by-mistake/story/"
+      "https://www.gmanetwork.com/news/lifestyle/hobbiesandactivities/990641/katseye-le-sserafim-illit-to-drop-collab-single-iconic-by-mistake/story/",
+      "https://www.koreatimes.co.kr/entertainment/k-pop/20260612/le-sserafim-illit-katseye-release-joint-single"
     ],
     "tracklistComplete": false,
     "tracks": [
@@ -632,13 +639,14 @@
     "title": "I Got Your Back",
     "albumType": "japanese_single",
     "releaseDate": "2026-07-26",
-    "description": "The second Japanese single, with a title track featuring Jisoo and Momoka of the group HANA. Digital release on 26 July 2026, CD on 29 July 2026; the CD also holds Sunday Morning and the Korean version.",
+    "description": "The second Japanese single, with a title track featuring Jisoo and Momoka of HANA. Digital release 26 July 2026 (streaming holds the first two songs), CD on 29 July 2026 with three songs, including the Korean version.",
     "spotifyUrl": "https://open.spotify.com/album/6vw2GCTaDdPhzCvgMRcIjW",
     "sources": [
       "https://open.spotify.com/album/6vw2GCTaDdPhzCvgMRcIjW",
       "https://www.billboard-japan.com/goods/detail/783367",
       "https://www.oricon.co.jp/news/2469522/full/",
-      "https://en.wikipedia.org/wiki/Illit_discography"
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://en.wikipedia.org/wiki/Illit"
     ],
     "tracklistComplete": true,
     "tracks": [
@@ -697,12 +705,13 @@
     "title": "Swingin' Magic",
     "albumType": "japanese_single",
     "releaseDate": "2026-09-21",
-    "description": "A Japanese digital single with a Japanese and a Korean version, the opening theme of the second part of the anime Magical Sisters LuluttoLilly. Released on 21 September 2026.",
+    "description": "A Japanese digital single with a Japanese and a Korean version, the opening theme of season 2 of the anime Magical Sisters LuluttoLilly. Released on 21 September 2026.",
     "spotifyUrl": "https://open.spotify.com/album/3jxHSMqdk4qxioSWM2YxCT",
     "sources": [
       "https://open.spotify.com/album/3jxHSMqdk4qxioSWM2YxCT",
       "https://sports.khan.co.kr/en/article/202609212154007",
-      "https://en.wikipedia.org/wiki/Illit_discography"
+      "https://en.wikipedia.org/wiki/Illit_discography",
+      "https://sports.khan.co.kr/en/article/202609042200007"
     ],
     "tracklistComplete": true,
     "tracks": [
@@ -726,7 +735,7 @@
   },
   {
     "slug": "break-even",
-    "title": "Break Even",
+    "title": "BREAK EVEN",
     "albumType": "mini_album",
     "releaseDate": "2026-10-26",
     "description": "The fifth mini album, four connected tracks that follow one story about reaching the break-even point of a relationship, led by the single You're Under Arrest. Released on 26 October 2026.",

@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "file": "/images/commons/illit-january-2026.png",
+    "path": "commons/illit-january-2026.png",
+    "mimeType": "image/png",
+    "width": 1485,
+    "height": 751,
+    "alt": "The five members of ILLIT in white outfits standing in front of a backdrop at an event in January 2026.",
+    "credit": "TV10 / Wikimedia Commons / CC BY 4.0",
+    "licenceName": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Illit_in_January_2026.png",
+    "kind": "photos",
+    "subjects": ["group"],
+    "takenOn": "2026-01-15",
+    "caption": "ILLIT in January 2026",
+    "use": "gallery"
+  },
+  {
+    "file": "/images/commons/wonhee-2024-04.jpg",
+    "path": "commons/wonhee-2024-04.jpg",
+    "mimeType": "image/jpeg",
+    "width": 512,
+    "height": 793,
+    "alt": "Wonhee of ILLIT, shown from the chest up against a blue backdrop, in April 2024.",
+    "credit": "티비텐 (TV10) / Wikimedia Commons / CC BY 3.0",
+    "licenceName": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ILLIT_Wonhee_April_2024.jpg",
+    "kind": "photos",
+    "subjects": ["wonhee"],
+    "takenOn": "2024-04-23",
+    "caption": "Wonhee in April 2024",
+    "use": "avatar"
+  }
+]

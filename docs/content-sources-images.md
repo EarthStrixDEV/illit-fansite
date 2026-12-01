@@ -81,3 +81,44 @@ There is no usable avatar or cover for Minju or Iroha in the reviewed set. If yo
 - `lib/security-headers.ts`: `img-src 'self' ...` already allows same-origin images.
 - No page code was found that accepts only Blob URLs for member or photo images. `app/api/fan/wrapped/[year]/image/[n]/route.ts` has a Blob-host check, but it is for the stored Wrapped PNG, not for `media.url`.
 - `lib/media/schema.ts` (admin edit form): `sourceUrl` must be http(s); `media.url` itself is not edited there, so a local url survives an edit. `lib/media/blob.ts` `deleteBlob(url)` is also called on replace/delete; for a local url it logs an error and does not throw.
+
+## Second review (2026-12-01)
+
+Status: **blocked at the download step, `data/content/images.json` is still `[]`.** The owner chose to use only the 14 reviewed files with full credit. Step 1 (licence re-check) is done for all 14. Step 2 (download) got 3 of 14 files before Wikimedia answered every request from this machine with HTTP 429. Step 3 (viewing) is done for those 3 only.
+
+### 1. Licence re-check through the MediaWiki API (all 14 pass)
+
+Checked 2026-12-01 with `action=query&prop=imageinfo|revisions|categories`. For every file: licence is CC BY 3.0 or CC BY 4.0 (no NC, ND, GFDL or unclear), the file page carries a completed `{{LicenseReview}}` or `{{YouTubeReview}}` (reviewer and date filled in), and the file sits in `Category:Files from external sources with reviewed licenses`. None is pending. No file dropped at this step.
+
+| Commons file                                                              | Author on file page       | Licence   | Taken      | Review (reviewer, date)                      | Original size |
+| ------------------------------------------------------------------------- | ------------------------- | --------- | ---------- | -------------------------------------------- | ------------- |
+| `Illit in January 2026.png`                                               | TV10 (youtube.com/@_TV10) | CC BY 4.0 | 2026-01-15 | Paper9oll, 2026-01-15                        | 1485x751      |
+| `ILLIT MOKA Estee Lauder.png`                                             | 티비텐 (TV10)             | CC BY 4.0 | 2026-02-26 | Paper9oll, 2026-10-23                        | 1392x1080     |
+| `ILLIT MOKA Estee Lauder (cropped 56% ... CropTool2).png`                 | 티비텐 (TV10)             | CC BY 4.0 | 2026-02-26 | Paper9oll, 2026-10-23                        | 609x651       |
+| `Illit at Canada Goose Photo Call, December 11, 2024.png`                 | 티비텐 (TV10)             | CC BY 3.0 | 2024-12-11 | Hiyyihjaleh727, 2024-12-16 (`YouTubeReview`) | 3840x1943     |
+| `Illit Yunah at Canada Goose Photo Call, December 11, 2024 (cropped).png` | 티비텐 (TV10)             | CC BY 3.0 | 2024-12-11 | Hiyyihjaleh727, 2024-12-16                   | 476x606       |
+| `250221 ILLIT.png`                                                        | K-POPIT 케이팝잇          | CC BY 3.0 | 2024-12-11 | Hiyyihjaleh727, 2025-03-02                   | 1920x971      |
+| `241120 ILLIT.jpg`                                                        | K-POPIT 케이팝잇          | CC BY 3.0 | 2024-11-20 | Hiyyihjaleh727, 2024-12-16                   | 1737x803      |
+| `ILLIT Music Bank 20240329.jpg`                                           | K-POPIT 케이팝잇          | CC BY 3.0 | 2024-03-29 | Hiyyihjaleh727, 2024-12-16                   | 1574x1028     |
+| `ILLIT Wonhee March 2024.jpg`                                             | 티비텐 (TV10)             | CC BY 3.0 | 2024-03-25 | Hiyyihjaleh727, 2025-01-30                   | 607x926       |
+| `ILLIT Wonhee April 2024.jpg`                                             | 티비텐 (TV10)             | CC BY 3.0 | 2024-04-23 | Hiyyihjaleh727, 2025-01-30                   | 512x793       |
+| `아일릿 (ILLIT) 가요광장 출근길 (1).jpg`                                  | 티비텐 (TV10)             | CC BY 3.0 | 2024-03-26 | Hiyyihjaleh727, 2024-10-03                   | 1174x827      |
+| `아일릿 (ILLIT) 가요광장 출근길 (2).jpg`                                  | 티비텐 (TV10)             | CC BY 3.0 | 2024-03-25 | Hiyyihjaleh727, 2024-12-16                   | 1375x1022     |
+| `아일릿 (I'LL-IT) 인천공항 출국 (1).jpg`                                  | 티비텐 (TV10)             | CC BY 3.0 | 2024-02-27 | Hiyyihjaleh727, 2024-12-16                   | 1290x936      |
+| `아일릿 (I'LL-IT) 인천공항 출국 (1) (cropped).jpg`                        | 티비텐 (TV10)             | CC BY 3.0 | 2024-02-27 | Hiyyihjaleh727, 2024-12-16                   | 293x818       |
+
+Correction to the first pass: `ILLIT Music Bank 20240329.jpg`, `241120 ILLIT.jpg` and `250221 ILLIT.png` are credited to K-POPIT on the file page, not TV10. Licence URLs from the API: `https://creativecommons.org/licenses/by/3.0` and `https://creativecommons.org/licenses/by/4.0`. Every file page also carries `{{Personality rights}}` on most files (people shown may have rights over the image).
+
+### 2. Download
+
+Files are downloaded from `upload.wikimedia.org` with an honest User-Agent. Three originals arrived (all under 1.5 MB, none over 1600 px): `illit-january-2026.png`, `illit-music-bank-2024-03-29.jpg`, `wonhee-2024-04.jpg`. Every later request, originals and standard-size thumbnails alike, was refused with HTTP 429, first "Too many requests", later "Your request does not comply with our robot policy". Wikimedia asks automated clients for a User-Agent with contact details; I have none to give, and I did not disguise the client or route around the block. Retries spaced 7 minutes apart over about 20 minutes did not clear it. 11 files are not downloaded yet.
+
+### 3. Visual check (3 files so far)
+
+- `illit-january-2026.png`: five women in white outfits against a Damiani backdrop; matches the Commons description ("Illit in January 2026 at Damiana Event"). No other people, no broadcaster logo or watermark. Usable, group.
+- `illit-music-bank-2024-03-29.jpg`: five women making finger hearts outside a building; matches "ILLIT attending Music Bank". Doubtful: a pink TV10 channel logo is burned into the top-right corner, although the file page credits K-POPIT (the footage may be a re-upload of TV10 video). Keep only if the owner accepts a visible third-party channel logo; otherwise drop.
+- `wonhee-2024-04.jpg`: one woman against a blue backdrop, upper body. Commons description "ILLIT's Wonhee in April 2024" and `Category:Wonhee (singer)` name her; no logo. Usable, subject `wonhee`, 512x793 is small for a cover, fine for an avatar or gallery.
+
+### Still to do once downloads work
+
+Fetch the 11 missing files into `public/images/commons/` (names used so far: `moka-estee-lauder-2026.png`, `moka-estee-lauder-2026-crop.png`, `illit-airport-2024-11-20.jpg`, `illit-canada-goose-k-popit-2024-12-11.png`, `illit-canada-goose-2024-12-11.png`, `wonhee-2024-03.jpg`, `illit-radio-2024-03-26.jpg`, `illit-radio-2024-03-25.jpg`, `illit-airport-2024-02-27.jpg`, `illit-airport-2024-02-27-crop.jpg`, `yunah-canada-goose-2024-12-11-crop.png`), view each, then fill `data/content/images.json`. Credits will read `티비텐 (TV10) / Wikimedia Commons / CC BY 3.0` (or 4.0) and `K-POPIT 케이팝잇 / Wikimedia Commons / CC BY 3.0`. The Yunah crop is named for Yunah only in the file title; its description and categories say just "Illit", so confirm by eye on the title before marking `yunah`. Only `subjects` taken from the title, description or categories may be used.

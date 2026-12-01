@@ -47,3 +47,45 @@ Research for `data/content/members.json` (Yunah, Minju, Moka, Wonhee, Iroha), do
 - Wonhee's scouting date as an official statement (only the Wikipedia contestant table, "February 2023", dates it).
 - Billboard Hot 100 and award facts were left out: the Billboard and Straits Times pages could not be fetched, so they were not verified.
 - Member hiatus news from 2026 appears in Wikipedia and fan pages; it concerns health and is deliberately not used.
+
+## Second review (2026-12-01)
+
+Independent editor pass on `data/content/members.json`. Every cited page was opened again (BELIFT LAB page source, en/ja/ko Wikipedia, JoongAng Daily, Korea Herald, ELLE Korea, Allure Korea, Wikitree, News1 via search, Dazed, ABEMA TIMES). Checked: 5 birth dates, 5 nationalities, 10 native names, 5 bios, 29 facts.
+
+Confirmed unchanged:
+
+- Birth dates 2004-01-15, 2004-05-11, 2004-10-08, 2007-06-26, 2008-02-04. The BELIFT LAB page source pairs each member name with these dates (the heading above them reads "AWARDS", a page glitch). en/ja/ko Wikipedia and ABEMA TIMES give the same dates.
+- Nationality (Yunah, Minju, Wonhee South Korean; Moka, Iroha Japanese): R U Next? contestant table, ja and ko Wikipedia, ABEMA TIMES, JoongAng Daily.
+- Hangul names. Eldest (Yunah): earliest birth date, and ELLE Korea calls her the eldest sister. Youngest (Iroha, born 2008): JoongAng Daily.
+- R U Next?: six winners announced after the finale; Wonhee and Youngseo chosen by fan vote, four by the judges (JoongAng Daily, en Wikipedia); BELIFT LAB's first girl group (Korea Herald).
+- Debut, Hometown (Moka), Dance (Iroha, Allure Korea), scouting at the express bus terminal (Wikitree, her own account on a broadcast), Wonhee short training (ELLE Korea), Yunah longest trainee period (ELLE Korea), Paris show and SS24 campaign (Dazed, 14 March 2024).
+
+### Corrections
+
+| Item                        | Old -> new                                                                                                                                        | Why                                                                                                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Moka nameNative             | "모카 · もか" -> "모카 · モカ"                                                                                                                    | Japanese sources write the name in katakana (ABEMA TIMES, ja Wikipedia). Hiragana appeared only in en Wikipedia.                                                     |
+| Iroha nameNative            | "이로하 · いろは" -> "이로하 · イロハ"                                                                                                            | Same reason.                                                                                                                                                         |
+| Iroha "Move to Korea"       | "Moved to Korea alone at age 11" -> "Moved to Korea at age 11"                                                                                    | "Alone" points at family circumstances and is not needed for a career profile. The age-11 claim stays (News1 headline; a search excerpt of the article text agrees). |
+| Iroha "Before R U Next?"    | source en Wikipedia -> Allure Korea; value now "A former trainee of JYP Entertainment."                                                           | Allure Korea states it directly (en and ja Wikipedia agree).                                                                                                         |
+| Minju "Before R U Next?"    | source en Wikipedia -> Allure Korea                                                                                                               | Allure Korea says she was once a YG trainee (ja Wikipedia agrees).                                                                                                   |
+| Moka "Move to Korea"        | "she said she had been in Korea for about two years" -> "An April 2024 ELLE Korea profile reports that she came to Korea about two years earlier" | The brief rules out member quotes; the claim is now the outlet's report.                                                                                             |
+| Wonhee "Paris Fashion Week" | removed the clause "Wonhee said it was the group's first fashion week"                                                                            | A member statement; no member quotes.                                                                                                                                |
+| Yunah bio                   | "spent several years as a trainee at different companies" -> "the one with the longest trainee period among the five"                             | Follows the ELLE Korea fact; the old wording rested on the removed fact below.                                                                                       |
+
+### Claims removed
+
+- Yunah "Before R U Next?": "Listed as a former trainee of Source Music, Fantagio, Stardium and TS Entertainment". Only the en Wikipedia R U Next? contestant table lists these four companies; a further search found no second source, and the brief asks for two sources for anything surprising. Yunah now has 5 facts (limit 4 to 8).
+
+### Still only weakly sourced (kept)
+
+- Nationality per member: BELIFT LAB says only "multinational"; the values come from reference pages and press.
+- Moka "Before R U Next?" (former HYBE LABELS JAPAN trainee): en and ja Wikipedia only; no press page found that states it.
+- Wonhee "Before R U Next?" (scouted at a bus station in February 2023): the month comes from en Wikipedia only.
+- Iroha "Move to Korea at age 11": the News1 page body could not be read in full; the headline and a search excerpt of the article confirm it.
+- Yunah "Training": one source (ELLE Korea, 3 April 2024).
+- Real names and positions stay null / empty on purpose (not published by BELIFT LAB).
+
+Seed note (outside this review): `scripts/seed-core.ts` still has the hiragana names "모카 · もか" and "이로하 · いろは"; the importer overwrites them with the katakana values.
+
+Hold back from publishing: none.

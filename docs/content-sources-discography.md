@@ -60,4 +60,43 @@ Remix, sped-up, slowed, holiday-remix and instrumental-only releases (Super Real
 
 ## Title styling
 
-Official styling is capitalised on the BELIFT LAB pages (SUPER REAL ME, I'LL LIKE YOU, MAMIHLAPINATAPAI, BREAK EVEN). Album titles keep title case for readability; track titles follow the official or Spotify spelling (little monster, jellyous, paw, paw!, NOT CUTE ANYMORE).
+Album titles follow the official and Spotify casing (SUPER REAL ME, I'LL LIKE YOU, NOT CUTE ANYMORE, MAMIHLAPINATAPAI, BREAK EVEN, bomb), changed in the second review. Track titles follow the official or Spotify spelling (little monster, jellyous, paw, paw!). Korean-version tracks use "(Korean Ver.)" like their album title, where Spotify writes " - Korean Ver.".
+
+## Second review (2026-12-01)
+
+Independent re-check of all 22 releases and 51 tracks. Method: every Spotify album and track URL (69) and every YouTube URL (23) was opened through its oEmbed (name matched; YouTube authors are HYBE LABELS or "ILLIT - Topic"), every album and track page was read for `music:*` tags (track number, duration, release date, artists), the seven BELIFT LAB pages and the Wikipedia discography (en) were re-read, and the dated claims were re-checked against Oricon, Billboard JAPAN, THE FIRST TIMES, Sports Khan, Korea Herald, Korea Times, Korea JoongAng Daily and GMA News. Result: all 22 releases exist and none is a remix or instrumental-only item; all 51 durations, all album types, all title tracks and all 69 Spotify URLs are correct; all 23 YouTube links are the right song on an official channel.
+
+### Corrections
+
+- Album titles SUPER REAL ME, I'LL LIKE YOU, NOT CUTE ANYMORE, MAMIHLAPINATAPAI, BREAK EVEN: title case -> official capitals (BELIFT LAB and Spotify both print them in capitals). Revert if the owner prefers readable case; the seeded mock rows used title case.
+- baby-its-both title: "Baby It's Both (Tick-Tack English Ver.)" -> "Baby It's Both (Tick-Tack English Ver.) (Feat. Ava Max)" (the Spotify album title; the track row already had it).
+- secret-quest title and description: "Pokemon" -> "Pokémon" (Spotify spelling); the description now says the song is the ending theme of the Korean-language broadcast (kpopjuice: "Korean version TV anime"), not of the series in general. Source added: kpopjuice.
+- all-for-you title: "ALL FOR YOU" -> "ALL FOR YOU, 2027" (Spotify album title); the description now names the Korean title and the sponsor (Megastudy's 2027 MegaPass campaign, from Sports Khan).
+- swingin-magic description: "second part of the anime" -> "season 2" (Sports Khan 2026-09-21 and 2026-09-04: Bubee was the opening of season 1, Swingin' Magic is the opening of season 2). Source added: Sports Khan 2026-09-04.
+- jellyous-feat-sophie-powers description: "August 2025" -> "1 August 2025" (mxdwn press piece dated 2025-08-01; Daum: "released on Friday", and 1 August 2025 was a Friday; Spotify 2025-08-01). The date in the JSON did not change. Source added: mxdwn.
+- see-u-tonight: `memberSlugs` ["yunah","minju"] added to the track. Belift Lab's own announcement, relayed by Korea Herald (2025-05-02) and Korea Times/Yonhap (2025-05-02), names Yunah and Minju as the members featured; Wikipedia says the same. Both articles added as sources, description reworded.
+- i-got-your-back description: now says the streaming release (Spotify) holds two songs and the CD of 29 July holds three. The tracklist in the JSON is the CD tracklist (Billboard JAPAN product page: 1 title song, 2 Sunday Morning, 3 title song Korean Ver.), so it stays at three tracks. Track 3 has no number in the Spotify album (its link goes to the separate Korean single, released 2026-08-17 KST, track 1 there). Wikipedia added as a source.
+- topping: source added for the 11 August pre-release date (mdpr.jp 2025-08-11: digital pre-release of Topping from 11 August, ahead of the 1 September single). Spotify shows 08-10 because it uses a US date.
+
+### Removed
+
+None. Nothing that was found could not be confirmed.
+
+### Checked and left as is
+
+- Dates: Spotify's US-time date is one day earlier than the local one for midnight Japanese or Korean releases (Almond Chocolate 02-13 vs 02-14, Topping 08-10 vs 08-11, Toki Yo Tomare 08-31 vs 09-01, Bubee 04-05 vs 04-06, I Got Your Back (Korean Ver.) 08-16 vs 08-17); the local dates are confirmed by BELIFT LAB /13, mdpr, Oricon (2025-07-14: digital 1 September, CD 3 September; 2026-07: digital 26 July at 8 pm JST, CD 29 July), Sports Khan, Korea Herald ("Monday") and JoongAng Daily (17 August). Sunday Morning (13 January 2026) is dated by THE FIRST TIMES ("Japan 2nd digital single"), Iconic by Mistake (12 June 2026, 1 pm) by Korea Times and Oricon.
+- Collabs: Spotify credits ILLIT on See U Tonight ("Kylie Cantrall, ILLIT"), Iconic by Mistake ("LE SSERAFIM, ILLIT, KATSEYE"), Baby It's Both ("ILLIT, Ava Max"), jellyous (Feat. Sophie Powers) and I Got Your Back ("ILLIT, HANA"). The Iconic by Mistake title keeps the group names in brackets and the See U Tonight title keeps the artists, to show whose release it is.
+- Bubee is the "third Japanese digital single" (Sports Khan, quoting BELIFT LAB); Sunday Morning the second (THE FIRST TIMES). The Wikipedia Illit page also calls Sunday Morning the "second Japanese single"; the descriptions avoid ordinals except the Bubee one, which has a direct source.
+- Official BELIFT LAB pages list 'little monster MV' as "Brand Film (little monster MV)"; the YouTube link used (HYBE LABELS, "'bomb' Brand Film (little monster MV)") is that official video.
+
+### Still weakly sourced
+
+- almond-chocolate-korean-ver and the Japanese release dates: no first-party page prints the dates; they rest on Japanese and Korean press plus Spotify.
+- sunday-morning: no standalone Spotify album, no tracklist page; `tracklistComplete` stays false, release `spotifyUrl` null.
+- iconic-by-mistake: Spotify shows three entries (song, a second entry with the same title and the same length 178 s, instrumental). The duplicate is left out and the instrumental is numbered 2 (Spotify: 3), so `tracklistComplete` stays false. The Spotify album page is filed under LE SSERAFIM as main artist.
+- see-u-tonight: album `spotifyUrl` null (the song sits on Kylie Cantrall's EP B.O.Y., where it is track 2, JSON track number 1 is for this single-song entry); `tracklistComplete` false.
+- all-for-you: the allkpop link could not be opened in this review (Cloudflare block); the Sports Khan page and Spotify cover the date and the campaign. Wikipedia lists the song as "All for You" (promotional single), Spotify as "ALL FOR YOU, 2027".
+- almond-chocolate: no official MV on HYBE LABELS found (only a Special Film on 14 February 2025), so no YouTube link; Wikipedia lists an MV by DQM, but no link was confirmed.
+- Duplicate or sibling rows on Spotify that were not imported: a second "Swingin' Magic" song entry and the remix, sped-up and holiday versions.
+
+Hold back from publishing: none. Every release is verified; the only ones with a thinner trail (sunday-morning, iconic-by-mistake, see-u-tonight) are flagged by `tracklistComplete: false` and a null album link, which the public page can show as partial lists.

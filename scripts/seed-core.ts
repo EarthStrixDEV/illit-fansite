@@ -27,7 +27,7 @@ const MEMBERS = [
   {
     slug: "yunah",
     stageName: "Yunah",
-    nameNative: "윤아",
+    nameNative: "ìœ¤ì•„",
     birthDate: "2004-01-15",
     colorHex: "#FFB3D1",
     fact: "Sang in the Chungju MBC Children's Choir; trained the longest, about six years",
@@ -35,7 +35,7 @@ const MEMBERS = [
   {
     slug: "minju",
     stageName: "Minju",
-    nameNative: "민주",
+    nameNative: "ë¯¼ì£¼",
     birthDate: "2004-05-11",
     colorHex: "#B8C8FF",
     fact: "Trained at YG Entertainment about three years before joining Belift Lab in 2021",
@@ -43,7 +43,7 @@ const MEMBERS = [
   {
     slug: "moka",
     stageName: "Moka",
-    nameNative: "모카 · もか",
+    nameNative: "ëª¨ì¹´ Â· ã‚‚ã‹",
     birthDate: "2004-10-08",
     colorHex: "#FFD9A8",
     fact: "Built early experience in dance competitions and crews",
@@ -51,7 +51,7 @@ const MEMBERS = [
   {
     slug: "wonhee",
     stageName: "Wonhee",
-    nameNative: "원희",
+    nameNative: "ì›í¬",
     birthDate: "2007-06-26",
     colorHex: "#A8EBD9",
     fact: "Scouted near Seoul Express Bus Terminal",
@@ -59,7 +59,7 @@ const MEMBERS = [
   {
     slug: "iroha",
     stageName: "Iroha",
-    nameNative: "이로하 · いろは",
+    nameNative: "ì´ë¡œí•˜ Â· ã„ã‚ã¯",
     birthDate: "2008-02-04",
     colorHex: "#E0C4FF",
     fact: "Started dancing very young; moved to Korea at 11 to train",
@@ -149,7 +149,7 @@ const CITY_SPOTS: {
     color: "#8BE8D4",
   },
   {
-    name: "Café",
+    name: "CafÃ©",
     description: "A quiet corner for fan notes.",
     x: 7.4,
     y: 7.2,
@@ -218,7 +218,7 @@ const SETTINGS: Record<string, unknown> = {
   ai_prompt: AI_PROMPT,
   fandom: {
     name: "GLLIT",
-    name_native: "글릿",
+    name_native: "ê¸€ë¦¿",
     color: "#FF8CC0",
     debut_date: "2024-03-25",
   },

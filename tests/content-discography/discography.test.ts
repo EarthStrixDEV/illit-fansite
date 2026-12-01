@@ -227,9 +227,10 @@ describe("importDiscography", () => {
       ),
     ).toBe(2);
 
-    // No memberSlugs key: existing credits stay.
+    // No memberSlugs key: existing credits stay (the real data may already hold credits, so compare with before).
+    const creditsBefore = await count("track_members");
     await importDiscographyRows(db, [{ ...base, tracks: [track] }]);
-    expect(await count("track_members")).toBe(2);
+    expect(await count("track_members")).toBe(creditsBefore);
 
     await expect(
       importDiscographyRows(db, [

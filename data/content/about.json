@@ -24,8 +24,9 @@
       "https://www.koreajoongangdaily.com/entertainment/r-u-next-winners-form-girl-group-ill-it-ahead-of-debut/11253682"
     ],
     "nameMeaning": {
-      "text": "Press coverage of the R U Next? finale described the name as a blend of \"I'll\" and \"it\": anyone with enough will can become anything. This is the meaning reported when the name was shown on the show; no separate official page stating it was found.",
+      "text": "BELIFT LAB's artist profile says the name combines the phrase \"I will\" (an independent spirit and an adventurous will) with the pronoun \"It\" (something unique), pointing to the group's potential and the anticipation for its future. Press coverage of the R U Next? finale described it as a blend of \"I'll\" and \"it\".",
       "sourceUrls": [
+        "https://beliftlab.com/artist/profile/Illit",
         "https://www.koreajoongangdaily.com/entertainment/r-u-next-winners-form-girl-group-ill-it-ahead-of-debut/11253682"
       ]
     },
@@ -54,11 +55,12 @@
         "heading": "Where the group came from",
         "paragraphs": [
           "ILLIT was formed through R U Next?, a ten-episode survival show on JTBC in 2023 where 22 contestants competed for a place in a new BELIFT LAB girl group. At the finale in early September 2023 the first line-up was chosen by a mix of a judges' panel and viewer votes, and the group name was shown on air.",
-          "Press coverage described the name as a blend of \"I'll\" and \"it\": the idea that anyone with enough will can become anything."
+          "BELIFT LAB explains the name as a combination of \"I will\", for an independent spirit and an adventurous will, and \"It\", for something unique."
         ],
         "sourceUrls": [
           "https://www.koreajoongangdaily.com/entertainment/r-u-next-winners-form-girl-group-ill-it-ahead-of-debut/11253682",
-          "https://www.koreaherald.com/article/3138298"
+          "https://www.koreaherald.com/article/3138298",
+          "https://beliftlab.com/artist/profile/Illit"
         ]
       },
       {
@@ -85,8 +87,7 @@
       "label": "YouTube",
       "url": "https://www.youtube.com/@ILLIT_official",
       "verifiedVia": [
-        "Linked from https://beliftlab.com/artist/profile/Illit",
-        "Linked from https://weverse.io/illit (Connect with ILLIT)",
+        "Linked as \"Youtube\" in the social links of https://beliftlab.com/artist/profile/Illit (page source read)",
         "Page title \"ILLIT - YouTube\""
       ]
     },
@@ -94,23 +95,24 @@
       "label": "Instagram",
       "url": "https://www.instagram.com/ILLIT_official/",
       "verifiedVia": [
-        "Page fetched: display name \"ILLIT 아일릿\", marked Verified",
-        "Linked from https://beliftlab.com/artist/profile/Illit and https://weverse.io/illit"
+        "Linked as \"Instagram\" in the social links of https://beliftlab.com/artist/profile/Illit (page source read)"
       ]
     },
     {
-      "label": "X (official)",
+      "label": "X (@ILLIT_official)",
       "url": "https://x.com/ILLIT_official",
       "verifiedVia": [
-        "Linked as the official X account from https://weverse.io/illit and from https://beliftlab.com/artist/profile/Illit",
+        "Listed in the social links of https://beliftlab.com/artist/profile/Illit (page source read, labelled \"X member\" there)",
+        "Reported as the group's official X account by Soompi (2023-09-02) and kbizoom",
         "x.com blocks automated fetches, so the profile itself was not opened"
       ]
     },
     {
-      "label": "X (members)",
+      "label": "X (@ILLIT_twt)",
       "url": "https://x.com/ILLIT_twt",
       "verifiedVia": [
-        "Linked as the members' X account from https://weverse.io/illit and from https://beliftlab.com/artist/profile/Illit",
+        "Listed in the social links of https://beliftlab.com/artist/profile/Illit (page source read, labelled \"X Artist\" there)",
+        "Reported as the members' X account by Soompi (2023-09-02) and kbizoom",
         "x.com blocks automated fetches, so the profile itself was not opened"
       ]
     },
@@ -118,17 +120,17 @@
       "label": "Weverse",
       "url": "https://weverse.io/illit",
       "verifiedVia": [
-        "Page fetched: ILLIT community with notices, artist posts and media",
-        "BELIFT LAB profile links to it via link.weverse.io/illit_hp"
+        "The BELIFT LAB profile links to the ILLIT Weverse community (link.weverse.io/illit_hp)",
+        "weverse.io/illit/notice/22094 (official notice) and weverse.io/illit/artist/... posts are pages of the same community"
       ]
     },
     {
       "label": "Spotify",
       "url": "https://open.spotify.com/artist/36cgvBn0aadzOijnjjwqMN",
       "verifiedVia": [
-        "Page fetched: title \"Listen to ILLIT Songs | Spotify\"",
-        "Same artist ID used by kworb.net/spotify/artist/36cgvBn0aadzOijnjjwqMN.html (ILLIT chart history)",
-        "Not linked from the BELIFT LAB or Weverse pages, so the artist page was matched by name and ID only"
+        "Page title \"Listen to ILLIT Songs | Spotify\"",
+        "The same ID is the Spotify artist ID in Wikidata's entry for the group (property P1902) and on kworb.net/spotify/artist/36cgvBn0aadzOijnjjwqMN.html",
+        "Not linked from the BELIFT LAB page, so the artist page is matched by name and ID only"
       ]
     }
   ],
@@ -140,7 +142,8 @@
       "summary": "The JTBC survival show starts, with 22 contestants competing for a place in a new BELIFT LAB girl group.",
       "sourceUrls": [
         "https://www.koreaherald.com/article/3138298",
-        "https://www.allkpop.com/video/2023/06/hybe-labels-x-belift-lab-survival-program-r-u-next-unveils-profile-films-of-its-22-contestants"
+        "https://www.allkpop.com/video/2023/06/hybe-labels-x-belift-lab-survival-program-r-u-next-unveils-profile-films-of-its-22-contestants",
+        "https://en.wikipedia.org/wiki/R_U_Next%3F"
       ]
     },
     {
@@ -185,7 +188,7 @@
       "date": "2024-11-30",
       "kind": "award",
       "title": "Melon Music Awards: New Artist of the Year",
-      "summary": "ILLIT receives the new artist prize (올해의 신인상) at MMA 2024 in Incheon, accepting by video.",
+      "summary": "ILLIT receives the new artist prize (올해의 신인상, shared with TWS) at MMA 2024 in Incheon.",
       "sourceUrls": ["https://www.mydaily.co.kr/page/view/2024113020025433563"]
     },
     {
@@ -231,7 +234,7 @@
       "date": "2026-03-14",
       "kind": "tour",
       "title": "First tour PRESS START begins in Seoul",
-      "summary": "The first tour opens with two shows at TicketLink Live Arena in Seoul (March 14-15), announced on January 22, 2026, with stops in Japan and Hong Kong later in 2026.",
+      "summary": "The first tour opens with two shows at TicketLink Live Arena in Seoul (March 14-15). BELIFT LAB announced it on January 22, 2026 as a tour of seven cities in Korea, Japan and Hong Kong.",
       "sourceUrls": [
         "https://www.starnewskorea.com/en/music/2026/01/22/2026012214520886780",
         "https://www.allkpop.com/article/2026/01/illit-announces-first-ever-world-tour-kicking-off-in-seoul"

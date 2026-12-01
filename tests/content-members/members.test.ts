@@ -141,7 +141,7 @@ describe("importMembers on a seeded database", () => {
     const moka = await one<{ name_native: string; nationality: string }>(
       "select name_native, nationality from members where slug = 'moka'",
     );
-    expect(moka.name_native).toBe("모카 · もか");
+    expect(moka.name_native).toBe("모카 · モカ");
     expect(moka.nationality).toBe("Japanese");
     expect(
       Number(

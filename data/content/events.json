@@ -10,7 +10,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://weverse.io/illit/notice/17875?hl=ko",
     "isCancelled": false,
-    "notes": "Debut day of the 1st mini album SUPER REAL ME. The 21:00 KST time is from the official Weverse notice for the online and offline fan showcase. Korean press (Tenasia, TF News) also report a media showcase at 16:00 the same day at the same hall."
+    "notes": "Debut day of the 1st mini album SUPER REAL ME. The 21:00 KST time is from the official Weverse notice for the online and offline fan showcase (re-read in the second review). Korean press also report a media showcase at 16:00 the same day at the same hall."
   },
   {
     "title": "Rakuten GirlsAward 2024 SPRING/SUMMER",
@@ -36,7 +36,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://www.soompi.com/article/1649037wpp/kcon-japan-2024-announces-1st-lineup",
     "isCancelled": false,
-    "notes": "KCON JAPAN 2024 ran May 10 to 12 (ZOZO Marine Stadium and Makuhari Messe); ILLIT is listed on May 12 at ZOZO Marine Stadium. Time and stage not confirmed."
+    "notes": "KCON JAPAN 2024 ran May 10 to 12 (ZOZO Marine Stadium and Makuhari Messe); ILLIT is listed on May 12 at ZOZO Marine Stadium. Time and stage not confirmed. No confirmed time: the importer default 18:00 is a placeholder."
   },
   {
     "title": "2024 Weverse Con Festival",
@@ -47,9 +47,9 @@
     "city": "Incheon",
     "country": "South Korea",
     "ticketUrl": null,
-    "sourceUrl": "https://mb.com.ph/2024/6/16/first-day-of-2024-weverse-con-festival-held-in-south-korea",
+    "sourceUrl": "https://magazine.weverse.io/article/view/1139?lang=en",
     "isCancelled": false,
-    "notes": "Festival ran June 15 to 16; ILLIT is on the reported day-one Inspire Arena bill. Time not confirmed."
+    "notes": "Festival ran June 15 to 16. Official Weverse Magazine: ILLIT opened the Con at Inspire Arena on day one (June 15); a Daum report of June 16 says the same. Show start time not confirmed, so the date has the default 18:00 placeholder."
   },
   {
     "title": "THE MUSIC DAY 2024",
@@ -60,9 +60,9 @@
     "city": null,
     "country": "Japan",
     "ticketUrl": null,
-    "sourceUrl": "https://www.oricon.co.jp/news/2332938/full/",
+    "sourceUrl": "https://www.thefirsttimes.jp/?p=449731",
     "isCancelled": false,
-    "notes": "Nippon TV music special, 15:00 to 22:54 JST (programme times, ILLIT's own slot is not published). ILLIT was named in the first 25 performers announced."
+    "notes": "Nippon TV music special, July 6, 2024, 15:00 to 22:54 JST (programme times; ILLIT performed 'Magnetic', its own slot is not published). The 15:00 time is the programme start, not ILLIT's slot."
   },
   {
     "title": "2024 SBS Gayo Daejeon Summer",
@@ -75,7 +75,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://www.starnewskorea.com/stview.php?no=2024071010370395123",
     "isCancelled": false,
-    "notes": "ILLIT is among the 20 acts announced for the first summer edition. Start time not confirmed."
+    "notes": "ILLIT is among the 20 acts announced for the first summer edition. Start time not confirmed. No confirmed time: the importer default 18:00 is a placeholder."
   },
   {
     "title": "SBS Inkigayo Live in Tokyo 2024",
@@ -88,7 +88,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://mdpr.jp/k-enta/4399000",
     "isCancelled": false,
-    "notes": "Two-day live event of the SBS music show (October 12 to 13); ILLIT appeared on October 12. Start time not confirmed."
+    "notes": "Two-day live event of the SBS music show (October 12 to 13); ILLIT appeared on October 12. Start time not confirmed. No confirmed time: the importer default 18:00 is a placeholder."
   },
   {
     "title": "2024 MAMA Awards (Los Angeles)",
@@ -101,7 +101,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://www.koreatimes.co.kr/www/art/2024/11/398_386906.html",
     "isCancelled": false,
-    "notes": "Awards ceremony. The Korea Times report confirms the Dolby Theatre ceremony and ILLIT's Best New Female Artist award; the date November 21 comes from the MAMA Awards reference listing on Wikipedia. Start time not confirmed."
+    "notes": "Awards ceremony at the Dolby Theatre. The Korea Times report (published Nov 22, 2024) confirms the venue and ILLIT's Best New Female Artist award; Oricon (search result) says the award came on the 21st local time, matching the MAMA listing on Wikipedia. No confirmed time: the importer default 18:00 is a placeholder."
   },
   {
     "title": "75th NHK Kohaku Uta Gassen",
@@ -114,20 +114,20 @@
     "ticketUrl": null,
     "sourceUrl": "https://nlab.itmedia.co.jp/nl/articles/2412/31/news076.html",
     "isCancelled": false,
-    "notes": "First Kohaku appearance; ILLIT opened the show. Broadcast date December 31, 2024. Time not confirmed."
+    "notes": "First Kohaku appearance; ILLIT opened the show. Broadcast date December 31, 2024. Time not confirmed. No confirmed time: the importer default 18:00 is a placeholder."
   },
   {
     "title": "2025 Weverse Con Festival",
     "eventType": "festival",
     "timezone": "Asia/Seoul",
-    "shows": ["2025-05-31", "2025-06-01"],
+    "shows": ["2025-05-31"],
     "venue": "Inspire Arena",
     "city": "Incheon",
     "country": "South Korea",
     "ticketUrl": null,
-    "sourceUrl": "https://magazine.weverse.io/article/view/1509?lang=en",
+    "sourceUrl": "https://www.hankyung.com/article/202506018752H",
     "isCancelled": false,
-    "notes": "Festival days are listed; ILLIT's own day is not confirmed. ILLIT took part in the BoA 25th anniversary tribute. Venue per press listings (the Weverse Magazine article does not name it)."
+    "notes": "WEAK on the day: the festival ran May 31 to June 1 at the Inspire Entertainment Resort; one Hankyung report places ILLIT's indoor set at Inspire Arena on May 31 (the first file had both days). Osen confirms ILLIT on the BoA Tribute Stage at the indoor Weverse Con, and Weverse Magazine confirms the BoA tribute (https://magazine.weverse.io/article/view/1509?lang=en), but neither names the day. Time not confirmed (18:00 placeholder)."
   },
   {
     "title": "2025 ILLIT GLITTER DAY IN SEOUL",
@@ -192,7 +192,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://www.thefirsttimes.jp/?p=678628",
     "isCancelled": false,
-    "notes": "First showcase held in Japan, on the release day of the Japanese debut single. Start time not published."
+    "notes": "First showcase held in Japan, on the release day of the Japanese debut single. Start time not published. No confirmed time: the importer default 18:00 is a placeholder."
   },
   {
     "title": "ROCK IN JAPAN FESTIVAL 2025",
@@ -203,9 +203,9 @@
     "city": "Chiba",
     "country": "Japan",
     "ticketUrl": null,
-    "sourceUrl": "https://osen.co.kr/article/G1112657392",
+    "sourceUrl": "https://anime.eiga.com/event/171585/",
     "isCancelled": false,
-    "notes": "ILLIT played the GRASS STAGE on September 14. The article gives the date and stage; the park name is from the festival listing. Start time not confirmed."
+    "notes": "ILLIT played the GRASS STAGE on September 14 (Osen: https://osen.co.kr/article/G1112657392). The eiga.com page confirms the date, the venue (Chiba City Soga Sports Park) and ILLIT on the bill; Osen gives the stage. Start time not confirmed (18:00 placeholder)."
   },
   {
     "title": "2025 ILLIT GLITTER DAY ENCORE",
@@ -231,7 +231,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://sports.khan.co.kr/en/article/202512110853157",
     "isCancelled": false,
-    "notes": "Fuji TV music special broadcast December 10, 2025; ILLIT opened the show (second year on the programme). Time not confirmed."
+    "notes": "Fuji TV music special broadcast December 10, 2025; ILLIT opened the show (second year on the programme). Time not confirmed. No confirmed time: the importer default 18:00 is a placeholder."
   },
   {
     "title": "CDTV Live! Live! Christmas LOVE SONG Fes.",
@@ -255,9 +255,9 @@
     "city": "Incheon",
     "country": "South Korea",
     "ticketUrl": null,
-    "sourceUrl": "https://www.thefirsttimes.jp/?p=742890",
+    "sourceUrl": "https://www.topstarnews.net/news/articleView.html?idxno=15916332",
     "isCancelled": false,
-    "notes": "ILLIT performed (report dated December 27, 2025). The December 25 date and Inspire Arena come from Korean press and the Weverse notices of other acts for the same event. Time not confirmed."
+    "notes": "ILLIT is in the lineup and performed. Topstarnews confirms December 25, 2025 and Inspire Arena, as does the aespa Weverse notice (https://weverse.io/aespa/notice/32563). Broadcast start time not confirmed (18:00 placeholder)."
   },
   {
     "title": "76th NHK Kohaku Uta Gassen",
@@ -270,7 +270,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://sports.khan.co.kr/article/202511142002003",
     "isCancelled": false,
-    "notes": "Second consecutive year on the programme, broadcast on December 31, 2025. Time not confirmed."
+    "notes": "Second consecutive year on the programme (Kyunghyang Sports lineup report; Oricon rehearsal coverage says ILLIT sang 'Almond Chocolate'). Broadcast on December 31, 2025. Time not confirmed (18:00 placeholder)."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' in SEOUL",
@@ -281,100 +281,100 @@
     "city": "Seoul",
     "country": "South Korea",
     "ticketUrl": null,
-    "sourceUrl": "https://www.soompi.com/article/1814078wpp/illit-announces-stops-for-press-start♥︎-tour-in-asia",
+    "sourceUrl": "https://world.nol.com/en/ticket/places/26000075/products/26001049",
     "isCancelled": false,
-    "notes": "Opening stop of the first tour (15 shows in 7 cities in total). Show start time not found, so the default 18:00 is used."
+    "notes": "Opening stop of the first tour (15 shows in 7 cities in total). The official NOL ticket page confirms the title, March 14 to 15, 2026 and the venue; it publishes no show start time, so the date has the default 18:00 placeholder. Press (Newsis) only says the first show was in the afternoon of March 14."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' in AICHI",
     "eventType": "concert",
     "timezone": "Asia/Tokyo",
-    "shows": ["2026-06-13", "2026-06-14"],
+    "shows": ["2026-06-13T17:30", "2026-06-14T17:00"],
     "venue": "Aichi Prefectural Art Theater (Grand Hall)",
     "city": "Nagoya",
     "country": "Japan",
     "ticketUrl": null,
-    "sourceUrl": "https://www.thefirsttimes.jp/?p=754611",
+    "sourceUrl": "https://weverse.io/illit/notice/34015",
     "isCancelled": false,
-    "notes": "Japan leg of the first tour; times not published in the announcement."
+    "notes": "Official Weverse notice (all times JST, subject to change): June 13 doors 16:30, start 17:30; June 14 doors 16:00, start 17:00. Aichi Prefectural Art Theater (Grand Hall, in the Aichi Arts Center, Higashi-ku, Nagoya)."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' in OSAKA",
     "eventType": "concert",
     "timezone": "Asia/Tokyo",
-    "shows": ["2026-06-20", "2026-06-21"],
+    "shows": ["2026-06-20T18:00", "2026-06-21T17:00"],
     "venue": "Orix Theater",
     "city": "Osaka",
     "country": "Japan",
     "ticketUrl": null,
-    "sourceUrl": "https://www.thefirsttimes.jp/?p=754611",
+    "sourceUrl": "https://weverse.io/illit/notice/34015",
     "isCancelled": false,
-    "notes": "Japan leg of the first tour; times not published in the announcement."
+    "notes": "Official Weverse notice (all times JST, subject to change): June 20 doors 17:00, start 18:00; June 21 doors 16:00, start 17:00."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' in FUKUOKA",
     "eventType": "concert",
     "timezone": "Asia/Tokyo",
-    "shows": ["2026-06-29", "2026-06-30"],
+    "shows": ["2026-06-29T18:30", "2026-06-30T18:30"],
     "venue": "Fukuoka Sunpalace",
     "city": "Fukuoka",
     "country": "Japan",
     "ticketUrl": null,
-    "sourceUrl": "https://www.thefirsttimes.jp/?p=754611",
+    "sourceUrl": "https://weverse.io/illit/notice/34015",
     "isCancelled": false,
-    "notes": "Japan leg of the first tour; times not published in the announcement."
+    "notes": "Official Weverse notice (all times JST, subject to change): June 29 and 30 doors 17:30, start 18:30."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' in HYOGO",
     "eventType": "concert",
     "timezone": "Asia/Tokyo",
-    "shows": ["2026-07-18", "2026-07-19"],
+    "shows": ["2026-07-18T17:30", "2026-07-19T17:00"],
     "venue": "GLION ARENA KOBE",
     "city": "Kobe",
     "country": "Japan",
     "ticketUrl": null,
-    "sourceUrl": "https://www.thefirsttimes.jp/?p=754611",
+    "sourceUrl": "https://weverse.io/illit/notice/34015",
     "isCancelled": false,
-    "notes": "Japan leg of the first tour; times not published in the announcement."
+    "notes": "Official Weverse notice (all times JST, subject to change): July 18 doors 16:00, start 17:30; July 19 doors 15:30, start 17:00."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' in TOKYO",
     "eventType": "concert",
     "timezone": "Asia/Tokyo",
-    "shows": ["2026-07-23", "2026-07-25", "2026-07-26"],
+    "shows": ["2026-07-23T18:30", "2026-07-25T17:00", "2026-07-26T17:00"],
     "venue": "TOYOTA ARENA TOKYO",
     "city": "Tokyo",
     "country": "Japan",
     "ticketUrl": null,
-    "sourceUrl": "https://www.thefirsttimes.jp/?p=754611",
+    "sourceUrl": "https://weverse.io/illit/notice/34015",
     "isCancelled": false,
-    "notes": "Last Japan stop of the first tour (July 23, 25 and 26); times not published in the announcement. The July 26 show is confirmed as the Japan finale by Japanese press reports dated July 26 to 27, 2026."
+    "notes": "Official Weverse notice (all times JST, subject to change): July 23 doors 17:00, start 18:30; July 25 and 26 doors 15:30, start 17:00. July 26 was the Japan finale."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' in HONG KONG",
     "eventType": "concert",
     "timezone": "Asia/Hong_Kong",
-    "shows": ["2026-08-22", "2026-08-23"],
+    "shows": ["2026-08-22T19:00", "2026-08-23T19:00"],
     "venue": "AsiaWorld-Expo Hall 10",
     "city": "Hong Kong",
     "country": "Hong Kong",
     "ticketUrl": null,
     "sourceUrl": "https://sports.khan.co.kr/en/article/202608250603007",
     "isCancelled": false,
-    "notes": "Final stop of the first tour. The second day was added after the first sold out (Cineplay, June 14, 2026). Times not found."
+    "notes": "Final stop of the first tour (Khan: AsiaWorld-Expo Hall 10, Aug 22 to 23, 15 shows in 7 cities). Start 19:00 on both days per the AsiaWorld-Expo listing as quoted by The Beat Hong Kong and HK01 (promoter listings, not a Weverse notice). The second day was added after the first sold out."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' ENCORE in KOREA",
     "eventType": "concert",
     "timezone": "Asia/Seoul",
-    "shows": ["2026-10-17", "2026-10-18"],
+    "shows": ["2026-10-17T18:00", "2026-10-18T17:00"],
     "venue": "Inspire Arena",
     "city": "Incheon",
     "country": "South Korea",
     "ticketUrl": null,
-    "sourceUrl": "https://sports.khan.co.kr/en/article/202607271914007",
+    "sourceUrl": "https://nol.yanolja.com/ticket/products/26012865",
     "isCancelled": false,
-    "notes": "Encore announced July 27, 2026 (HYBE JAPAN press release; Kyunghyang Sports names the venue). A report dated October 20, 2026 confirms the shows took place. Times not found."
+    "notes": "Official NOL ticket page: Inspire Arena, Oct 17 at 18:00 and Oct 18 at 17:00 KST (listed as operating hours; sales ended). Announced July 27, 2026 and reported as held on Oct 17 to 18 (Kyunghyang Sports, Oct 20, 2026)."
   },
   {
     "title": "ILLIT LIVE 'PRESS START' ENCORE in JAPAN",
@@ -389,23 +389,23 @@
     "venue": "LaLa arena TOKYO-BAY",
     "city": "Funabashi",
     "country": "Japan",
-    "ticketUrl": "https://illit-official.jp/ticket/d6d185cff566/175106175f07",
+    "ticketUrl": "https://illit-official.jp/news/45f3fab57f90",
     "sourceUrl": "https://illit-official.jp/news/45f3fab57f90",
     "isCancelled": false,
-    "notes": "Upcoming. Official site: doors 17:00 and start 18:30 on December 23 and 24; doors 15:30 and start 17:00 on December 26 and 27 (JST). Times may change without notice. First time the group plays four days in one city."
+    "notes": "Upcoming. Official site and Weverse notice 37977 agree: doors 17:00 and start 18:30 on December 23 and 24; doors 15:30 and start 17:00 on December 26 and 27 (JST). Times may change. Venue LaLa arena TOKYO-BAY is in Funabashi, Chiba. The ticketUrl is the official announcement page: the ticket application page it links (illit-official.jp/ticket/d6d185cff566/175106175f07) is the GLLIT Membership (JP) presale, closed on Aug 16, 2026, and needs a login. A general first-come sale (L-Tike, to Dec 9) appeared in a search result only and was not confirmed."
   },
   {
     "title": "2026 Weverse Con Festival",
     "eventType": "festival",
     "timezone": "Asia/Seoul",
-    "shows": ["2026-06-06", "2026-06-07"],
-    "venue": "KSPO DOME and 88 Lawn Field (Olympic Park)",
+    "shows": ["2026-06-06"],
+    "venue": "88 Lawn Field (Olympic Park)",
     "city": "Seoul",
     "country": "South Korea",
     "ticketUrl": null,
-    "sourceUrl": "https://www.soompi.com/article/1824336wpp/2026-weverse-con-festival-announces-first-lineup",
+    "sourceUrl": "https://news.mtn.co.kr/news-detail/2026060623423166218",
     "isCancelled": false,
-    "notes": "ILLIT is in the first lineup (announced March 11, 2026). Festival days are listed; ILLIT's own day is not confirmed by the source."
+    "notes": "The festival ran June 6 to 7 (KSPO DOME and 88 Lawn Field). MTN reports ILLIT on the first day (June 6) on the outdoor Weverse Park stage at 88 Lawn Field in the evening; the first file listed both days. Exact time not confirmed (18:00 placeholder)."
   },
   {
     "title": "KCON LA 2026",
@@ -418,7 +418,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://www.soompi.com/article/1828181wpp/kcon-la-2026-announces-lineup",
     "isCancelled": false,
-    "notes": "ILLIT is on Day 2 (August 15) of the August 14 to 16 festival. The exact stage and time are not stated by the source."
+    "notes": "WEAK on stage and time: ILLIT is on Day 2 (August 15) of the August 14 to 16 festival (Soompi lineup; a later report says ILLIT performed on Aug 15). Which stage is not settled: one schedule blog gives the Artist Stage at the Los Angeles Convention Center at about 11:20 PT and also lists ILLIT for the evening M Countdown show at Crypto.com Arena, so both venues are named. Time not confirmed (18:00 placeholder is wrong if the 11:20 slot is right)."
   },
   {
     "title": "ILLIT 'BREAK EVEN' Showcase",
@@ -431,7 +431,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://www.khan.co.kr/en/article/202610262000107",
     "isCancelled": false,
-    "notes": "Showcase for the fifth mini album BREAK EVEN, released the same day. Start time not found."
+    "notes": "Showcase for the fifth mini album BREAK EVEN, released the same day. Start time not found. No confirmed time: the importer default 18:00 is a placeholder."
   },
   {
     "title": "18th Melon Music Awards (MMA2026)",
@@ -444,7 +444,7 @@
     "ticketUrl": null,
     "sourceUrl": "https://www.koreatimes.co.kr/entertainment/k-pop/20261014/mma2026-brings-26-k-pop-acts-to-gocheok-dome-for-2-night-spectacle",
     "isCancelled": false,
-    "notes": "Awards show held November 14 to 15; ILLIT is listed among the acts of the second night. Time not confirmed."
+    "notes": "Awards show held November 14 to 15 at Gocheok Sky Dome; ILLIT is on the second night (Korea Times). A Korea Daily report confirms ILLIT took part on Nov 15 and won four awards (Top 10, Global Top 10, Best Performance Female, Global Impact Artist). Time not confirmed (18:00 placeholder)."
   },
   {
     "title": "2026 MAMA Awards",
@@ -457,20 +457,20 @@
     "ticketUrl": null,
     "sourceUrl": "https://sports.khan.co.kr/en/article/202610130901007",
     "isCancelled": false,
-    "notes": "Held November 20 to 21; ILLIT is in the first lineup, on the first night (Chapter 1). Time not confirmed."
+    "notes": "Held November 20 to 21 at Kyocera Dome Osaka; ILLIT is in the first lineup, on the first night (Chapter 1, Kyunghyang Sports). Topstarnews reports ILLIT won three awards there (Fans' Choice Female Top 10, Best Song Top 10 for 'It's Me', Best Dance Performance Female Group). Time not confirmed (18:00 placeholder)."
   },
   {
     "title": "Best Artist 2026",
     "eventType": "broadcast",
     "timezone": "Asia/Tokyo",
-    "shows": ["2026-11-28T19:00"],
+    "shows": ["2026-11-28"],
     "venue": null,
     "city": null,
     "country": "Japan",
     "ticketUrl": null,
     "sourceUrl": "https://illit-official.jp/schedule/6481865dba32",
     "isCancelled": false,
-    "notes": "Nippon TV broadcast, part 2 at 19:00 to 22:54 JST (programme times). Listed on the official Japan site."
+    "notes": "WEAK on time: the official Japan site confirms the Nippon TV appearance on Nov 28, 2026 but does not say which part ILLIT is in (part 1 16:00 to 17:00 in some regions, part 2 19:00 to 22:54). The first file used 19:00 without a source for that, so the time was removed; the 18:00 placeholder is not a real time."
   },
   {
     "title": "CDTV Live! Live!",
@@ -496,20 +496,20 @@
     "ticketUrl": null,
     "sourceUrl": "https://illit-official.jp/schedule/aa2750183efe",
     "isCancelled": false,
-    "notes": "Upcoming. Talk programme, 11:47 to 13:50 JST on December 1, 2026; Yunah, Minju and Iroha are announced on the official Japan site."
+    "notes": "Upcoming. Talk programme, 11:47 to 13:50 JST on December 1, 2026; Yunah, Minju and Iroha are announced on the official Japan site. The 11:47 time is the programme start."
   },
   {
     "title": "2026 FNS Music Festival",
     "eventType": "broadcast",
     "timezone": "Asia/Tokyo",
-    "shows": ["2026-12-02"],
+    "shows": ["2026-12-02T18:30"],
     "venue": null,
     "city": null,
     "country": "Japan",
     "ticketUrl": null,
-    "sourceUrl": "https://www.koreaherald.com/article/10924001",
+    "sourceUrl": "https://www.thefirsttimes.jp/?p=911588",
     "isCancelled": false,
-    "notes": "Upcoming. Fuji TV, first night on December 2, 2026 (third year in a row). Broadcast time not found."
+    "notes": "Upcoming. Fuji TV, first night on Wednesday December 2, 2026 (third year in a row; Korea Herald agrees). Programme time 18:30 to 23:18 JST (18:30 to 19:00 Kanto only, nationwide from 19:00); ILLIT is on the first-night list but its own slot is not published, so 18:30 is the programme start."
   },
   {
     "title": "77th NHK Kohaku Uta Gassen",
@@ -522,6 +522,6 @@
     "ticketUrl": null,
     "sourceUrl": "https://illit-official.jp/schedule/ec7c4134bc63",
     "isCancelled": false,
-    "notes": "Upcoming. Appearance confirmed on the official Japan site (NHK General, from 19:20 JST on December 31, 2026); also reported by Kyunghyang Sports on November 13, 2026. Third year in a row."
+    "notes": "Upcoming. Appearance confirmed on the official Japan site (NHK General, from 19:20 JST on December 31, 2026, the programme start); also reported by Kyunghyang Sports on November 13, 2026. Third year in a row."
   }
 ]

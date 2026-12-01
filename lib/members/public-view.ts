@@ -22,9 +22,17 @@ export function safeColor(hex: string | null | undefined): string {
   return hex && /^#[0-9a-f]{6}$/i.test(hex) ? hex : FALLBACK_COLOR;
 }
 
-/** Only http(s) links are rendered; a bad value in the database never becomes a `javascript:` link. */
+/** A picture the site serves itself from `public/images/` (the openly licensed Commons files): no `..`, no query. */
+const LOCAL_IMAGE = /^\/images\/[A-Za-z0-9][A-Za-z0-9._/-]*$/;
+
+/**
+ * Only http(s) links, or a local `/images/...` path, are rendered; a bad value in the database never becomes a
+ * `javascript:` link. Used for media URLs and for outbound links alike.
+ */
 export function safeHttpUrl(url: string | null | undefined): string | null {
   if (!url) return null;
+  const trimmed = url.trim();
+  if (LOCAL_IMAGE.test(trimmed) && !trimmed.includes("..")) return trimmed;
   try {
     const parsed = new URL(url.trim());
     return parsed.protocol === "https:" || parsed.protocol === "http:"
