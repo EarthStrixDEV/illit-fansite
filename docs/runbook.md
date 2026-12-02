@@ -16,7 +16,7 @@ Set the same names in Vercel (Production and Preview) and in `.env.local`. `.env
 | `AI_API_KEY`, `AI_MODEL`                        | LLM client                       | daily blog cron, notice reader             |
 | `CRON_SECRET`                                   | Bearer secret for `/api/cron/*`  | the 4 crons                                |
 | `GAME_TOKEN_SECRET`                             | Signs quiz round tokens          | `/api/game/*`                              |
-| `NEXT_PUBLIC_SITE_URL`                          | Public origin, no trailing slash | reserved (not read yet)                    |
+| `NEXT_PUBLIC_SITE_URL`                          | Public origin, no trailing slash | canonical URLs, OG, sitemap, robots        |
 | `SEED_ADMIN_EMAIL`                              | First admin's email              | reserved (not read yet)                    |
 
 ## 2. Deploy
@@ -27,7 +27,7 @@ Order: **database first, code second.** Migrations are additive; the old code ke
    ```powershell
    npm run db:migrate
    ```
-   `scripts/migrate.ts` applies `drizzle/*.sql` in filename order (`0001_base`, `0002_fan`, `0003_rate_limits`), each file once in its own transaction, and records it in `_migrations`. Check the app against the branch (`DATABASE_URL_APP` pointed at the same branch) before touching `main`.
+   `scripts/migrate.ts` applies `drizzle/*.sql` in filename order (`0001_base`, `0002_fan`, `0003_rate_limits`, `0004_event_time_unknown`), each file once in its own transaction, and records it in `_migrations`. Check the app against the branch (`DATABASE_URL_APP` pointed at the same branch) before touching `main`.
 2. **Never run migrations against `main` (production) without the owner's approval.** Then repeat step 1 with `main`'s unpooled URL.
 3. **Role `site_app`** (first deploy only). `0001_base.sql` creates it as `nologin` when it does not exist, so it never runs in tests without one; for real use it needs a login and a password, and `DATABASE_URL_APP` must connect as it. Then verify it does **not** bypass RLS:
    ```sql
@@ -35,6 +35,7 @@ Order: **database first, code second.** Migrations are additive; the old code ke
    ```
    **[owner]** If `rolbypassrls` is true, RLS does nothing for request code. Roles made in the Neon console UI belong to `neon_superuser`, which can bypass RLS; create `site_app` with SQL (`create role site_app login password '...'`, or `alter role site_app login password '...'` after the migration made it) instead, and re-check.
 4. **Seed** (empty database only; keeps existing rows): `npm run db:seed` with `DATABASE_URL` set. Seeded content is `draft`; editors publish it in `/admin`.
+   **Real content** (after the seed): `npm run db:import` loads `data/content/*.json` (members, discography, events, the About page, images) as draft rows with their sources, and `npm run db:publish` publishes the reviewed ones (events listed in `data/content/hold.json` stay draft). Both are safe to rerun and only touch draft rows. Cached pages show the new rows after the next deploy or after an editor revalidates (`POST /api/revalidate`). Every file under `public/images/commons/` is deployed with the code; its credit, licence and Commons page are in `data/content/images.json`.
 5. **First admin.** Sign up on the site, then as the owner role: `update profiles set role = 'admin' where id = '<neon auth user id>';` After that, roles are managed in `/admin/users`.
 6. **Deploy the code**: merge to `master`; Vercel builds and promotes. Smoke test: `/`, `/music`, `/game`, `/admin` (signed out redirects to sign-in), `curl -i https://<site>/api/cron/ai-blog` returns 401.
 
