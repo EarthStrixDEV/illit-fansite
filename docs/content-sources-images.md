@@ -122,3 +122,9 @@ Files are downloaded from `upload.wikimedia.org` with an honest User-Agent. Thre
 ### Still to do once downloads work
 
 Fetch the 11 missing files into `public/images/commons/` (names used so far: `moka-estee-lauder-2026.png`, `moka-estee-lauder-2026-crop.png`, `illit-airport-2024-11-20.jpg`, `illit-canada-goose-k-popit-2024-12-11.png`, `illit-canada-goose-2024-12-11.png`, `wonhee-2024-03.jpg`, `illit-radio-2024-03-26.jpg`, `illit-radio-2024-03-25.jpg`, `illit-airport-2024-02-27.jpg`, `illit-airport-2024-02-27-crop.jpg`, `yunah-canada-goose-2024-12-11-crop.png`), view each, then fill `data/content/images.json`. Credits will read `티비텐 (TV10) / Wikimedia Commons / CC BY 3.0` (or 4.0) and `K-POPIT 케이팝잇 / Wikimedia Commons / CC BY 3.0`. The Yunah crop is named for Yunah only in the file title; its description and categories say just "Illit", so confirm by eye on the title before marking `yunah`. Only `subjects` taken from the title, description or categories may be used.
+
+## Import status (2026-12-02)
+
+Imported and published: 4 of the 14 files (illit-january-2026.png, wonhee-2024-04.jpg as Wonhee's avatar, illit-radio-2024-03-26.jpg, illit-canada-goose-k-popit-2024-12-11.png). Wikimedia answered most download requests from this machine with HTTP 429 (bot policy asks for a contact address in the User-Agent, which the owner has not supplied), even with requests spaced 30 seconds apart. The 10 files still missing are listed in `scratchpad/dl.ps1`'s rules and in the "Still to do" section above; once downloaded, rerun the image builder step (fill data/content/images.json, then
+pm run db:import and
+pm run db:publish). The very small airport crop (293x818) is probably unusable. The Music Bank frame has a broadcaster logo in the corner. The Yunah crop is identified by its file title only.

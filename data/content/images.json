@@ -23,7 +23,7 @@
     "width": 512,
     "height": 793,
     "alt": "Wonhee of ILLIT, shown from the chest up against a blue backdrop, in April 2024.",
-    "credit": "티비텐 (TV10) / Wikimedia Commons / CC BY 3.0",
+    "credit": "티비텐 / Wikimedia Commons / CC BY 3.0",
     "licenceName": "CC BY 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:ILLIT_Wonhee_April_2024.jpg",
@@ -32,5 +32,39 @@
     "takenOn": "2024-04-23",
     "caption": "Wonhee in April 2024",
     "use": "avatar"
+  },
+  {
+    "file": "/images/commons/illit-radio-2024-03-26.jpg",
+    "path": "commons/illit-radio-2024-03-26.jpg",
+    "mimeType": "image/jpeg",
+    "width": 960,
+    "height": 676,
+    "alt": "The five members of ILLIT standing in a row outdoors, holding hands, on March 26, 2024.",
+    "credit": "티비텐 / Wikimedia Commons / CC BY 3.0",
+    "licenceName": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:아일릿_(ILLIT)_가요광장_출근길_(1).jpg",
+    "kind": "photos",
+    "subjects": ["group"],
+    "takenOn": "2024-03-26",
+    "caption": "ILLIT on March 26, 2024",
+    "use": "gallery"
+  },
+  {
+    "file": "/images/commons/illit-canada-goose-k-popit-2024-12-11.png",
+    "path": "commons/illit-canada-goose-k-popit-2024-12-11.png",
+    "mimeType": "image/png",
+    "width": 1280,
+    "height": 647,
+    "alt": "The five members of ILLIT in black and white winter outfits at a photo call on December 11, 2024.",
+    "credit": "K-POPIT 케이팝잇 / Wikimedia Commons / CC BY 3.0",
+    "licenceName": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:250221_ILLIT.png",
+    "kind": "photos",
+    "subjects": ["group"],
+    "takenOn": "2024-12-11",
+    "caption": "ILLIT at a photo call, December 11, 2024",
+    "use": "gallery"
   }
 ]
