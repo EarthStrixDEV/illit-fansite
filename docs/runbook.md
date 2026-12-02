@@ -69,11 +69,11 @@ All four are in `vercel.json` (asserted by `tests/security/owner-client.test.ts`
 | Path                        | Schedule (UTC)              | Does                                                                           |
 | --------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
 | `/api/cron/ai-blog`         | `0 2 * * *` daily           | Drafts the day's blog post with the AI (`maxDuration` 120 s)                   |
-| `/api/cron/match-trades`    | `*/15 * * * *` every 15 min | Records new photocard trade matches                                            |
-| `/api/cron/unlock-capsules` | `0 * * * *` hourly          | Counts capsule letters that just opened; purges old live presence at 00:00 UTC |
+| `/api/cron/match-trades`    | `0 1 * * *` daily           | Records new photocard trade matches                                            |
+| `/api/cron/unlock-capsules` | `0 0 * * *` daily           | Counts capsule letters that opened in the last day; purges old live presence   |
 | `/api/cron/build-wrapped`   | `0 0 1 12 *` 1 Dec          | Builds every fan's Wrapped snapshot and slide PNGs                             |
 
-**Plan limit [owner]:** Vercel Hobby only runs crons once a day. `match-trades` (15 min) and `unlock-capsules` (hourly) need Pro; on Hobby the deploy is rejected or the schedule is refused. Either move to Pro or loosen both schedules to daily (editing `vercel.json`, and keep `WINDOW_MINUTES` in `lib/fan/capsule-cron.ts` in step with the hourly one).
+**Plan limit:** Vercel Hobby only runs crons once a day, so all four are daily (Hobby also fires within the hour, not on the minute). On Pro, `match-trades` can go back to `*/15 * * * *` and `unlock-capsules` to `0 * * * *` with `WINDOW_MINUTES` in `lib/fan/capsule-cron.ts` set to 60; keep that constant equal to the `unlock-capsules` interval, or letters are counted twice or missed.
 
 Run one by hand: `curl -H "Authorization: Bearer $CRON_SECRET" https://<site>/api/cron/match-trades`.
 

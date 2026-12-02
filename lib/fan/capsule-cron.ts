@@ -3,10 +3,10 @@ import { sql } from "drizzle-orm";
 import type { Db } from "../db/client";
 
 /**
- * Must match the schedule in vercel.json (`0 * * * *`, hourly): each run looks back exactly one run, so a letter whose
- * open_at is 00:00 KST (15:00 UTC) is found by exactly one run.
+ * Must match the schedule in vercel.json (`0 0 * * *`, daily, the most a Hobby plan allows): each run looks back exactly
+ * one run, so a letter whose open_at is 00:00 KST (15:00 UTC) is found by exactly one run.
  */
-export const WINDOW_MINUTES = 60;
+export const WINDOW_MINUTES = 1440;
 
 /** Letters whose open_at fell in (now - window, now]: the ones that just opened. */
 export async function countLettersDue(

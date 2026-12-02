@@ -133,11 +133,11 @@ Defined in `vercel.json`; each answers `401` without `Authorization: Bearer $CRO
 | Route                       | Schedule (UTC)  | Does                                       |
 | --------------------------- | --------------- | ------------------------------------------ |
 | `/api/cron/ai-blog`         | daily 02:00     | Drafts the day's blog post                 |
-| `/api/cron/match-trades`    | every 15 min    | Records new photocard trade matches        |
-| `/api/cron/unlock-capsules` | hourly          | Counts opened capsules, purges old presence |
+| `/api/cron/match-trades`    | daily 01:00     | Records new photocard trade matches        |
+| `/api/cron/unlock-capsules` | daily 00:00     | Counts opened capsules, purges old presence |
 | `/api/cron/build-wrapped`   | 1 Dec 00:00     | Builds every fan's Wrapped                 |
 
-> Vercel Hobby only runs crons once a day. The 15-minute and hourly jobs need Pro. See the runbook.
+> All crons are daily so the project deploys on Vercel Hobby. On Pro they can run more often; see the runbook.
 
 ---
 

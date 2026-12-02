@@ -10,10 +10,10 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
- * Hourly (`0 * * * *` in vercel.json, which WINDOW_MINUTES must match).
- *  1. Counts the letters whose open_at fell in the last hour. There is no notification channel in this project yet, so
+ * Daily at 00:00 UTC (`0 0 * * *` in vercel.json, which WINDOW_MINUTES must match).
+ *  1. Counts the letters whose open_at fell in the last day. There is no notification channel in this project yet, so
  *     nothing is sent: the route reports `notified: 0` and the count in `due`.
- *  2. At the 00:00 UTC run it also deletes live_presence rows older than a day.
+ *  2. The 00:00 UTC run also deletes live_presence rows older than a day.
  */
 export async function GET(request: Request) {
   const denied = requireCronSecret(request);

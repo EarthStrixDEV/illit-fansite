@@ -34,7 +34,7 @@ import { GET } from "@/app/api/cron/unlock-capsules/route";
 let pg: PGlite;
 const ROOM = "c0000000-0000-4000-8000-000000000001";
 const COUNTDOWN = "c0000000-0000-4000-8000-000000000002";
-/** The run's moment: 00:00 KST on Mar 25 is 15:00 UTC the day before; the hourly run fires a few seconds after. */
+/** The run's moment: 00:00 KST on Mar 25 is 15:00 UTC the day before; the daily run fires a few seconds after. */
 const RUN = new Date("2030-03-24T15:00:05Z");
 const minutesBefore = (m: number) =>
   new Date(RUN.getTime() - m * 60_000).toISOString();
@@ -83,20 +83,23 @@ describe("countLettersDue", () => {
       openAt: new Date(RUN.getTime() + 10 * 60_000).toISOString(),
     }); // still sealed
 
-    expect(await countLettersDue(ownerDb(pg), RUN)).toBe(3);
+    expect(await countLettersDue(ownerDb(pg), RUN, 60)).toBe(3);
     expect(await countLettersDue(ownerDb(pg), RUN, 180)).toBe(4);
-    expect(WINDOW_MINUTES).toBe(60);
+    expect(await countLettersDue(ownerDb(pg), RUN)).toBe(5); // default window: the last 24 hours
+    expect(WINDOW_MINUTES).toBe(1440);
   });
 
-  it("finds a letter in exactly one of two consecutive hourly runs", async () => {
-    // The window is (now - 60 min, now]: a letter due exactly on a run's minute belongs to that run only.
-    const onTheHour = new Date("2030-03-24T15:00:00Z");
-    await ownerLetter(pg, { user: ALICE, openAt: onTheHour.toISOString() });
+  it("finds a letter in exactly one of two consecutive daily runs", async () => {
+    // The window is (now - 24 h, now]: a letter due exactly on a run's minute belongs to that run only.
+    await ownerLetter(pg, {
+      user: ALICE,
+      openAt: new Date("2030-03-24T15:00:00Z").toISOString(),
+    });
     const run = (iso: string) => countLettersDue(ownerDb(pg), new Date(iso));
-    expect(await run("2030-03-24T14:00:00Z")).toBe(0);
-    expect(await run("2030-03-24T15:00:00Z")).toBe(1);
-    expect(await run("2030-03-24T16:00:00Z")).toBe(0);
-    expect(await run("2030-03-24T15:00:04Z")).toBe(1); // the cron fires a few seconds late: still inside
+    expect(await run("2030-03-24T00:00:00Z")).toBe(0); // still sealed
+    expect(await run("2030-03-25T00:00:00Z")).toBe(1);
+    expect(await run("2030-03-25T00:00:04Z")).toBe(1); // the cron fires a few seconds late: still inside
+    expect(await run("2030-03-26T00:00:00Z")).toBe(0); // the next run does not count it again
   });
 });
 
@@ -153,7 +156,7 @@ describe("GET /api/cron/unlock-capsules", () => {
   it("reports the letters that just opened, and notifies nobody (no channel exists)", async () => {
     vi.setSystemTime(new Date("2030-03-24T10:00:05Z")); // not 00:00 UTC
     await ownerLetter(pg, { user: ALICE, openAt: "2030-03-24T09:30:00Z" });
-    await ownerLetter(pg, { user: BOB, openAt: "2030-03-24T08:30:00Z" }); // an earlier run's
+    await ownerLetter(pg, { user: BOB, openAt: "2030-03-23T08:30:00Z" }); // an earlier run's
     await pg.query(
       "insert into live_presence (room_id, anon_id, seen_at) values ($1, 'stale', $2)",
       [ROOM, "2030-03-20T00:00:00Z"],
@@ -164,7 +167,7 @@ describe("GET /api/cron/unlock-capsules", () => {
     expect(await res.json()).toEqual({
       notified: 0,
       due: 1,
-      windowMinutes: 60,
+      windowMinutes: 1440,
       presencePurged: null,
     });
     expect((await pg.query("select 1 from live_presence")).rows).toHaveLength(
